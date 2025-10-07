@@ -27,8 +27,12 @@ import {
   ValidationError,
   MFARequiredError,
 } from '@utils/errors.js';
-import { sign, verify, type JwtPayload } from 'jsonwebtoken';
+import type * as JWT from 'jsonwebtoken';
+const jwt = await import('jsonwebtoken');
+const { sign, verify } = jwt.default;
 import { nanoid } from 'nanoid';
+
+type JwtPayload = JWT.JwtPayload;
 
 export interface AuthCredentials {
   email: string;

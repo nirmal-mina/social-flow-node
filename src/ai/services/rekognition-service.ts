@@ -12,7 +12,7 @@
  */
 
 import {
-  Rekognition Client,
+  RekognitionClient,
   DetectFacesCommand,
   DetectLabelsCommand,
   DetectModerationLabelsCommand,
@@ -31,10 +31,10 @@ import {
   GetPersonTrackingCommand,
   DetectCustomLabelsCommand,
 } from '@aws-sdk/client-rekognition';
-import { config } from '@/config';
-import { logger } from '@/observability/logger';
-import { metricsService } from '@/observability/metrics';
-import { trace } from '@/observability/tracing';
+import { config } from '@config/index.js';
+import { logger } from '@observability/logger.js';
+import { metricsService } from '@observability/metrics.js';
+import { trace } from '@observability/tracing.js';
 
 export interface FaceAnalysis {
   boundingBox: {

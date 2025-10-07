@@ -4,25 +4,43 @@
  */
 
 import { ValidationError } from '@utils/errors.js';
+import { nanoid } from 'nanoid';
 
 // ============ Identifier (ULID-style) ============
 export class Identifier {
-  private constructor(private readonly value: string) {}
+  private static readonly VALID_PATTERN = /^[a-zA-Z0-9_-]+$/;
+  private static readonly MAX_LENGTH = 128;
 
-  static generate(): Identifier {
-    // Generate sortable, URL-safe ID (timestamp + random)
-    const timestamp = Date.now().toString(36);
-    const random = Math.random().toString(36).substring(2, 15);
-    return new Identifier(`${timestamp}${random}`);
-  }
+  readonly value: string;
 
-  static from(value: string): Identifier {
+  constructor(value: string) {
+    // Validation
     if (!value || value.trim().length === 0) {
       throw new ValidationError('Identifier cannot be empty');
     }
-    if (value.length > 50) {
-      throw new ValidationError('Identifier too long');
+    if (value.length > Identifier.MAX_LENGTH) {
+      throw new ValidationError(`Identifier must be <= ${Identifier.MAX_LENGTH} characters`);
     }
+    if (!Identifier.VALID_PATTERN.test(value)) {
+      throw new ValidationError('Identifier can only contain alphanumeric characters, underscores, and hyphens');
+    }
+    
+    this.value = value;
+  }
+
+  static generate(prefix: string = ''): Identifier {
+    // Validate prefix
+    if (prefix && !Identifier.VALID_PATTERN.test(prefix)) {
+      throw new ValidationError('Prefix can only contain alphanumeric characters, underscores, and hyphens');
+    }
+    
+    // Generate sortable, URL-safe ID using nanoid (21 characters by default)
+    const id = nanoid();
+    const fullValue = prefix ? `${prefix}_${id}` : id;
+    return new Identifier(fullValue);
+  }
+
+  static from(value: string): Identifier {
     return new Identifier(value);
   }
 
@@ -30,7 +48,12 @@ export class Identifier {
     return this.value;
   }
 
-  equals(other: Identifier): boolean {
+  toJSON(): string {
+    return this.value;
+  }
+
+  equals(other: Identifier | null | undefined): boolean {
+    if (!other) return false;
     return this.value === other.value;
   }
 }
@@ -39,16 +62,27 @@ export class Identifier {
 export class Email {
   private static readonly EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  private constructor(private readonly value: string) {}
+  readonly value: string;
+
+  private constructor(value: string) {
+    this.value = value;
+  }
 
   static from(value: string): Email {
+    if (!value || value.trim().length === 0) {
+      throw new ValidationError('Email cannot be empty');
+    }
+    
     const trimmed = value.trim().toLowerCase();
+    
     if (!Email.EMAIL_REGEX.test(trimmed)) {
       throw new ValidationError(`Invalid email format: ${value}`);
     }
+    
     if (trimmed.length > 254) {
       throw new ValidationError('Email too long');
     }
+    
     return new Email(trimmed);
   }
 
@@ -56,12 +90,30 @@ export class Email {
     return this.value;
   }
 
-  equals(other: Email): boolean {
+  toJSON(): string {
+    return this.value;
+  }
+
+  equals(other: Email | null | undefined): boolean {
+    if (!other) return false;
     return this.value === other.value;
   }
 
-  getDomain(): string {
+  get domain(): string {
     return this.value.split('@')[1] || '';
+  }
+
+  getDomain(): string {
+    return this.domain;
+  }
+
+  get masked(): string {
+    const [local, domain] = this.value.split('@');
+    if (!local || !domain) return this.value;
+    if (local.length <= 2) {
+      return `${local[0]}*@${domain}`;
+    }
+    return `${local[0]}***@${domain}`;
   }
 }
 
@@ -112,8 +164,8 @@ export class Slug {
 
 // ============ HashtagValue ============
 export class HashtagValue {
-  private static readonly HASHTAG_REGEX = /^[\p{L}\p{N}_]+$/u;
-  private static readonly MAX_LENGTH = 100;
+  private static readonly HASHTAG_REGEX = /^[a-z][a-z0-9_]*$/;
+  private static readonly MAX_LENGTH = 64;
 
   private constructor(private readonly value: string) {}
 
@@ -121,8 +173,8 @@ export class HashtagValue {
     // Remove leading # if present
     const cleaned = value.startsWith('#') ? value.slice(1) : value;
     
-    // Unicode NFKC normalization for consistency
-    const normalized = cleaned.normalize('NFKC').trim();
+    // Normalize to lowercase
+    const normalized = cleaned.toLowerCase().trim();
     
     if (normalized.length === 0) {
       throw new ValidationError('Hashtag cannot be empty');
@@ -132,6 +184,12 @@ export class HashtagValue {
       throw new ValidationError(`Hashtag too long. Maximum ${HashtagValue.MAX_LENGTH} characters`);
     }
     
+    // Must start with letter (not number)
+    if (/^[0-9]/.test(normalized)) {
+      throw new ValidationError('Hashtag must start with a letter');
+    }
+    
+    // Only allow ASCII alphanumeric and underscores
     if (!HashtagValue.HASHTAG_REGEX.test(normalized)) {
       throw new ValidationError('Hashtag contains invalid characters. Only letters, numbers, and underscores allowed');
     }
@@ -391,7 +449,7 @@ export class ContentScore {
   private static readonly MIN_SCORE = 0;
   private static readonly MAX_SCORE = 1000000;
 
-  private constructor(private readonly value: number) {}
+  private constructor(readonly value: number) {}
 
   static from(value: number): ContentScore {
     if (value < ContentScore.MIN_SCORE || value > ContentScore.MAX_SCORE) {
@@ -424,8 +482,34 @@ export class ContentScore {
     return this.value;
   }
 
+  // Comparison methods
+  equals(other: ContentScore): boolean {
+    return this.value === other.value;
+  }
+
+  isLessThan(other: ContentScore): boolean {
+    return this.value < other.value;
+  }
+
+  isGreaterThan(other: ContentScore): boolean {
+    return this.value > other.value;
+  }
+
+  // Arithmetic methods
   add(other: ContentScore): ContentScore {
-    return ContentScore.from(Math.min(this.value + other.value, ContentScore.MAX_SCORE));
+    const result = this.value + other.value;
+    if (result > ContentScore.MAX_SCORE) {
+      throw new ValidationError('Score overflow: result exceeds maximum score');
+    }
+    return ContentScore.from(result);
+  }
+
+  subtract(other: ContentScore): ContentScore {
+    const result = this.value - other.value;
+    if (result < ContentScore.MIN_SCORE) {
+      throw new ValidationError('Score underflow: result below minimum score');
+    }
+    return ContentScore.from(result);
   }
 
   multiply(factor: number): ContentScore {
