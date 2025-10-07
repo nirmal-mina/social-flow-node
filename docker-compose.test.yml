@@ -1,0 +1,100 @@
+# Docker Compose for Local Testing Environment
+version: "3.8"
+
+services:
+  # LocalStack for AWS services
+  localstack:
+    image: localstack/localstack:latest
+    container_name: socialflow-localstack
+    ports:
+      - "4566:4566" # LocalStack Gateway
+      - "4510-4559:4510-4559" # External services port range
+    environment:
+      - SERVICES=s3,dynamodb,sqs,sns,ses,cognito-idp
+      - DEBUG=1
+      - DATA_DIR=/tmp/localstack/data
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - ./test/localstack:/etc/localstack/init/ready.d
+      - localstack-data:/tmp/localstack
+    networks:
+      - test-network
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: socialflow-redis-test
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-test-data:/data
+    networks:
+      - test-network
+
+  # OpenSearch for search functionality
+  opensearch:
+    image: opensearchproject/opensearch:2.11.0
+    container_name: socialflow-opensearch-test
+    environment:
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - DISABLE_SECURITY_PLUGIN=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    volumes:
+      - opensearch-test-data:/usr/share/opensearch/data
+    networks:
+      - test-network
+
+  # ClickHouse for analytics
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: socialflow-clickhouse-test
+    ports:
+      - "8123:8123" # HTTP interface
+      - "9000:9000" # Native client
+    environment:
+      - CLICKHOUSE_DB=test_analytics
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=''
+    volumes:
+      - clickhouse-test-data:/var/lib/clickhouse
+      - ./test/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - test-network
+
+  # PostgreSQL (optional, if needed)
+  postgres:
+    image: postgres:15-alpine
+    container_name: socialflow-postgres-test
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=socialflow_test
+      - POSTGRES_USER=test
+      - POSTGRES_PASSWORD=test123
+    volumes:
+      - postgres-test-data:/var/lib/postgresql/data
+    networks:
+      - test-network
+
+volumes:
+  localstack-data:
+  redis-test-data:
+  opensearch-test-data:
+  clickhouse-test-data:
+  postgres-test-data:
+
+networks:
+  test-network:
+    driver: bridge

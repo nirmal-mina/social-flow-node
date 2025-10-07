@@ -1,0 +1,408 @@
+name: CI Pipeline
+
+on:
+    push:
+        branches: [main, develop]
+    pull_request:
+        branches: [main, develop]
+
+env:
+    NODE_VERSION: "20"
+    PNPM_VERSION: "8"
+
+jobs:
+    # Job 1: Code Quality Checks
+    code-quality:
+        name: Code Quality
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v2
+              with:
+                  version: ${{ env.PNPM_VERSION }}
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: "pnpm"
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Run TypeScript type checking
+              run: pnpm type-check
+
+            - name: Run ESLint
+              run: pnpm lint
+
+            - name: Run Prettier check
+              run: pnpm format:check
+
+            - name: Check for dependency vulnerabilities
+              run: pnpm audit --audit-level=high || true
+
+    # Job 2: Unit Tests
+    unit-tests:
+        name: Unit Tests
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v2
+              with:
+                  version: ${{ env.PNPM_VERSION }}
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: "pnpm"
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Run unit tests with coverage
+              run: pnpm test:unit --coverage --ci
+
+            - name: Upload coverage to Codecov
+              uses: codecov/codecov-action@v3
+              with:
+                  files: ./coverage/lcov.info
+                  flags: unit
+                  name: unit-tests
+                  fail_ci_if_error: false
+
+            - name: Archive coverage report
+              uses: actions/upload-artifact@v3
+              with:
+                  name: coverage-unit
+                  path: coverage/
+                  retention-days: 7
+
+    # Job 3: Integration Tests
+    integration-tests:
+        name: Integration Tests
+        runs-on: ubuntu-latest
+
+        services:
+            localstack:
+                image: localstack/localstack:latest
+                ports:
+                    - 4566:4566
+                env:
+                    SERVICES: s3,dynamodb,sqs,sns,ses,cognito-idp
+                    DEBUG: 1
+                options: >-
+                    --health-cmd "awslocal s3 ls"
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+            redis:
+                image: redis:7-alpine
+                ports:
+                    - 6379:6379
+                options: >-
+                    --health-cmd "redis-cli ping"
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+            opensearch:
+                image: opensearchproject/opensearch:2.11.0
+                ports:
+                    - 9200:9200
+                env:
+                    discovery.type: single-node
+                    DISABLE_SECURITY_PLUGIN: true
+                    OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+                options: >-
+                    --health-cmd "curl -f http://localhost:9200/_cluster/health"
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v2
+              with:
+                  version: ${{ env.PNPM_VERSION }}
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: "pnpm"
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Wait for services to be ready
+              run: |
+                  echo "Waiting for LocalStack..."
+                  timeout 60 bash -c 'until curl -f http://localhost:4566/_localstack/health; do sleep 2; done'
+                  echo "Waiting for Redis..."
+                  timeout 60 bash -c 'until redis-cli ping; do sleep 2; done'
+                  echo "Waiting for OpenSearch..."
+                  timeout 60 bash -c 'until curl -f http://localhost:9200/_cluster/health; do sleep 2; done'
+
+            - name: Run integration tests
+              run: pnpm test:integration --ci
+              env:
+                  DYNAMODB_ENDPOINT: http://localhost:4566
+                  REDIS_HOST: localhost
+                  REDIS_PORT: 6379
+                  OPENSEARCH_ENDPOINT: http://localhost:9200
+
+            - name: Upload test results
+              if: always()
+              uses: actions/upload-artifact@v3
+              with:
+                  name: integration-test-results
+                  path: |
+                      test-results/
+                      coverage/
+                  retention-days: 7
+
+    # Job 4: E2E Tests
+    e2e-tests:
+        name: E2E Tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: [1, 2, 3, 4]
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v2
+              with:
+                  version: ${{ env.PNPM_VERSION }}
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: "pnpm"
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Install Playwright browsers
+              run: pnpx playwright install --with-deps chromium firefox webkit
+
+            - name: Run E2E tests
+              run: pnpm test:e2e --shard=${{ matrix.shard }}/4
+              env:
+                  CI: true
+
+            - name: Upload Playwright report
+              if: always()
+              uses: actions/upload-artifact@v3
+              with:
+                  name: playwright-report-${{ matrix.shard }}
+                  path: playwright-report/
+                  retention-days: 7
+
+            - name: Upload test results
+              if: always()
+              uses: actions/upload-artifact@v3
+              with:
+                  name: e2e-results-${{ matrix.shard }}
+                  path: test-results/
+                  retention-days: 7
+
+    # Job 5: Performance Tests
+    performance-tests:
+        name: Performance Tests
+        runs-on: ubuntu-latest
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v2
+              with:
+                  version: ${{ env.PNPM_VERSION }}
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: "pnpm"
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Setup k6
+              uses: grafana/setup-k6-action@v1
+
+            - name: Start application
+              run: |
+                  pnpm build
+                  pnpm start &
+                  sleep 10
+
+            - name: Run performance tests
+              run: |
+                  k6 run --out json=performance-results.json test/performance/feed-generation.test.js
+                  k6 run --out json=performance-video-results.json test/performance/video-upload.test.js
+
+            - name: Upload performance results
+              uses: actions/upload-artifact@v3
+              with:
+                  name: performance-results
+                  path: |
+                      performance-results.json
+                      performance-video-results.json
+                  retention-days: 30
+
+    # Job 6: Security Scan
+    security-scan:
+        name: Security Scan
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Run Trivy vulnerability scanner
+              uses: aquasecurity/trivy-action@master
+              with:
+                  scan-type: "fs"
+                  scan-ref: "."
+                  format: "sarif"
+                  output: "trivy-results.sarif"
+
+            - name: Upload Trivy results to GitHub Security
+              uses: github/codeql-action/upload-sarif@v2
+              if: always()
+              with:
+                  sarif_file: "trivy-results.sarif"
+
+            - name: Run npm audit
+              run: |
+                  npm audit --audit-level=moderate --json > npm-audit.json || true
+
+            - name: Upload security scan results
+              uses: actions/upload-artifact@v3
+              with:
+                  name: security-scan-results
+                  path: |
+                      trivy-results.sarif
+                      npm-audit.json
+                  retention-days: 30
+
+    # Job 7: Build
+    build:
+        name: Build Application
+        runs-on: ubuntu-latest
+        needs: [code-quality, unit-tests]
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v2
+              with:
+                  version: ${{ env.PNPM_VERSION }}
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: "pnpm"
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Build application
+              run: pnpm build
+
+            - name: Archive production artifacts
+              uses: actions/upload-artifact@v3
+              with:
+                  name: dist
+                  path: dist/
+                  retention-days: 7
+
+    # Job 8: Coverage Report
+    coverage-report:
+        name: Coverage Report
+        runs-on: ubuntu-latest
+        needs: [unit-tests, integration-tests]
+        if: always()
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Download coverage artifacts
+              uses: actions/download-artifact@v3
+              with:
+                  name: coverage-unit
+                  path: coverage/
+
+            - name: Generate coverage summary
+              run: |
+                  echo "## Test Coverage Summary" >> $GITHUB_STEP_SUMMARY
+                  echo "" >> $GITHUB_STEP_SUMMARY
+                  if [ -f coverage/coverage-summary.json ]; then
+                    cat coverage/coverage-summary.json >> $GITHUB_STEP_SUMMARY
+                  fi
+
+            - name: Comment PR with coverage
+              if: github.event_name == 'pull_request'
+              uses: romeovs/lcov-reporter-action@v0.3.1
+              with:
+                  lcov-file: ./coverage/lcov.info
+                  github-token: ${{ secrets.GITHUB_TOKEN }}
+
+    # Job 9: Notification
+    notify:
+        name: Notification
+        runs-on: ubuntu-latest
+        needs: [code-quality, unit-tests, integration-tests, e2e-tests, build]
+        if: always()
+
+        steps:
+            - name: Check job status
+              id: check
+              run: |
+                  if [[ "${{ needs.code-quality.result }}" == "success" && \
+                        "${{ needs.unit-tests.result }}" == "success" && \
+                        "${{ needs.integration-tests.result }}" == "success" && \
+                        "${{ needs.e2e-tests.result }}" == "success" && \
+                        "${{ needs.build.result }}" == "success" ]]; then
+                    echo "status=success" >> $GITHUB_OUTPUT
+                  else
+                    echo "status=failure" >> $GITHUB_OUTPUT
+                  fi
+
+            - name: Send notification
+              run: |
+                  echo "CI Pipeline Status: ${{ steps.check.outputs.status }}"
+                  echo "Workflow: ${{ github.workflow }}"
+                  echo "Branch: ${{ github.ref }}"
+                  echo "Commit: ${{ github.sha }}"

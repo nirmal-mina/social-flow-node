@@ -1,0 +1,89 @@
+name: Release
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+    pull-requests: write
+
+jobs:
+    release:
+        name: Create Release
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v2
+              with:
+                  version: "8"
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Run release-please
+              uses: google-github-actions/release-please-action@v3
+              id: release
+              with:
+                  release-type: node
+                  package-name: social-flow-backend
+                  bump-minor-pre-major: true
+                  bump-patch-for-minor-pre-major: true
+                  changelog-types: |
+                      [
+                        {"type":"feat","section":"Features","hidden":false},
+                        {"type":"fix","section":"Bug Fixes","hidden":false},
+                        {"type":"perf","section":"Performance Improvements","hidden":false},
+                        {"type":"refactor","section":"Code Refactoring","hidden":false},
+                        {"type":"docs","section":"Documentation","hidden":false},
+                        {"type":"test","section":"Tests","hidden":false},
+                        {"type":"chore","section":"Miscellaneous","hidden":true}
+                      ]
+
+            - name: Publish to npm (if release created)
+              if: steps.release.outputs.release_created
+              run: |
+                  echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
+                  pnpm publish --no-git-checks
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+            - name: Create GitHub Release Assets
+              if: steps.release.outputs.release_created
+              run: |
+                  # Create release artifacts
+                  pnpm build
+                  tar -czf social-flow-backend-${{ steps.release.outputs.tag_name }}.tar.gz dist/
+
+                  # Upload to release
+                  gh release upload ${{ steps.release.outputs.tag_name }} \
+                    social-flow-backend-${{ steps.release.outputs.tag_name }}.tar.gz
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Update documentation site
+              if: steps.release.outputs.release_created
+              run: |
+                  # Build and deploy documentation
+                  pnpm docs:build
+                  # Deploy to GitHub Pages or other hosting
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Notify release
+              if: steps.release.outputs.release_created
+              run: |
+                  echo "🎉 New release created: ${{ steps.release.outputs.tag_name }}"
+                  echo "Release notes: ${{ steps.release.outputs.html_url }}"

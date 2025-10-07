@@ -1,0 +1,375 @@
+# Social Flow GraphQL Schema
+# Complete schema for AppSync API
+
+# Scalars
+scalar AWSDateTime
+scalar AWSJSON
+scalar AWSTimestamp
+
+# Enums
+enum PostVisibility {
+  PUBLIC
+  FOLLOWERS
+  PRIVATE
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  FLAGGED
+  REJECTED
+}
+
+enum ReactionType {
+  LIKE
+  LOVE
+  LAUGH
+  WOW
+  SAD
+  ANGRY
+}
+
+enum VideoQuality {
+  QUALITY_240P
+  QUALITY_360P
+  QUALITY_480P
+  QUALITY_720P
+  QUALITY_1080P
+  QUALITY_1440P
+  QUALITY_2160P
+}
+
+enum LiveStreamStatus {
+  IDLE
+  LIVE
+  ENDED
+}
+
+enum NotificationType {
+  LIKE
+  COMMENT
+  MENTION
+  FOLLOW
+  REPLY
+  VIDEO_READY
+  LIVE_STREAM_STARTED
+  MODERATION_ACTION
+}
+
+# Types
+type User
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "id" }
+    { allow: public, operations: [read] }
+  ]) {
+  id: ID!
+  handle: String! @index(name: "byHandle", queryField: "getUserByHandle")
+  email: AWSEmail!
+  displayName: String!
+  bio: String
+  avatarUrl: String
+  followersCount: Int!
+  followingCount: Int!
+  isVerified: Boolean!
+  posts: [Post] @hasMany(indexName: "byAuthor", fields: ["id"])
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type Post
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "authorId", operations: [create, update, delete] }
+    { allow: public, operations: [read] }
+  ]) {
+  id: ID!
+  authorId: ID! @index(name: "byAuthor", sortKeyFields: ["createdAt"], queryField: "getPostsByAuthor")
+  author: User @belongsTo(fields: ["authorId"])
+  text: String!
+  media: [MediaAsset]
+  hashtags: [String!]
+  mentions: [String!]
+  likeCount: Int!
+  commentCount: Int!
+  viewCount: Int!
+  shareCount: Int!
+  visibility: PostVisibility!
+  moderationStatus: ModerationStatus!
+  comments: [Comment] @hasMany(indexName: "byPost", fields: ["id"])
+  reactions: [Reaction] @hasMany(indexName: "byPost", fields: ["id"])
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type Comment
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "authorId", operations: [create, update, delete] }
+    { allow: public, operations: [read] }
+  ]) {
+  id: ID!
+  postId: ID! @index(name: "byPost", sortKeyFields: ["createdAt"], queryField: "getCommentsByPost")
+  post: Post @belongsTo(fields: ["postId"])
+  authorId: ID!
+  author: User @belongsTo(fields: ["authorId"])
+  parentCommentId: ID
+  parentComment: Comment @belongsTo(fields: ["parentCommentId"])
+  replies: [Comment] @hasMany(indexName: "byParent", fields: ["id"])
+  text: String!
+  likeCount: Int!
+  replyCount: Int!
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type Reaction
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "userId" }
+    { allow: public, operations: [read] }
+  ]) {
+  id: ID!
+  userId: ID! @index(name: "byUser", sortKeyFields: ["createdAt"])
+  postId: ID @index(name: "byPost")
+  commentId: ID
+  type: ReactionType!
+  createdAt: AWSDateTime!
+}
+
+type Follow
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "followerId" }
+    { allow: public, operations: [read] }
+  ]) {
+  id: ID!
+  followerId: ID! @index(name: "byFollower", sortKeyFields: ["createdAt"], queryField: "getFollowing")
+  follower: User @belongsTo(fields: ["followerId"])
+  followingId: ID! @index(name: "byFollowing", sortKeyFields: ["createdAt"], queryField: "getFollowers")
+  following: User @belongsTo(fields: ["followingId"])
+  createdAt: AWSDateTime!
+}
+
+type Notification
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "userId" }
+  ]) {
+  id: ID!
+  userId: ID! @index(name: "byUser", sortKeyFields: ["createdAt"], queryField: "getNotificationsByUser")
+  type: NotificationType!
+  actorId: ID
+  actor: User @belongsTo(fields: ["actorId"])
+  resourceId: ID
+  resourceType: String
+  title: String!
+  message: String!
+  isRead: Boolean!
+  metadata: AWSJSON
+  createdAt: AWSDateTime!
+}
+
+type VideoJob
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "userId" }
+    { allow: private, operations: [read] }
+  ]) {
+  id: ID!
+  userId: ID! @index(name: "byUser", sortKeyFields: ["createdAt"])
+  postId: ID!
+  s3Key: String!
+  status: String!
+  mediaConvertJobId: String
+  outputVariants: [VideoVariant]
+  thumbnailUrls: [String]
+  duration: Int
+  error: String
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  completedAt: AWSDateTime
+}
+
+type LiveStream
+  @model
+  @auth(rules: [
+    { allow: owner, ownerField: "userId", operations: [create, update, delete] }
+    { allow: public, operations: [read] }
+  ]) {
+  id: ID!
+  userId: ID! @index(name: "byUser", sortKeyFields: ["createdAt"])
+  channelArn: String!
+  title: String!
+  description: String
+  streamKey: String! @auth(rules: [{ allow: owner, ownerField: "userId" }])
+  playbackUrl: String!
+  status: LiveStreamStatus!
+  viewerCount: Int!
+  chatEnabled: Boolean!
+  recordingEnabled: Boolean!
+  startedAt: AWSDateTime
+  endedAt: AWSDateTime
+  createdAt: AWSDateTime!
+}
+
+type TimelineEdge {
+  post: Post!
+  rank: Float!
+  insertedAt: AWSDateTime!
+}
+
+type Recommendation {
+  post: Post!
+  score: Float!
+  reason: String
+  algorithm: String!
+}
+
+type SearchResults {
+  posts: [Post]
+  users: [User]
+  total: Int!
+  cursor: String
+}
+
+# Nested Types
+type MediaAsset {
+  id: ID!
+  type: String!
+  url: String!
+  thumbnailUrl: String
+  width: Int
+  height: Int
+  duration: Int
+  variants: [VideoVariant]
+}
+
+type VideoVariant {
+  quality: VideoQuality!
+  url: String!
+  codec: String!
+  bitrate: Int!
+  width: Int!
+  height: Int!
+}
+
+# Input Types
+input CreatePostInput {
+  text: String!
+  mediaUploadRefs: [String]
+  hashtags: [String]
+  mentions: [String]
+  visibility: PostVisibility
+}
+
+input UpdatePostInput {
+  text: String
+  visibility: PostVisibility
+}
+
+input CreateCommentInput {
+  postId: ID!
+  text: String!
+  parentCommentId: ID
+}
+
+input ReactToPostInput {
+  postId: ID!
+  commentId: ID
+  type: ReactionType!
+}
+
+input CreateLiveStreamInput {
+  title: String!
+  description: String
+  chatEnabled: Boolean
+  recordingEnabled: Boolean
+}
+
+# Queries
+type Query {
+  # User queries
+  getUser(id: ID!): User
+  getUserByHandle(handle: String!): User
+  searchUsers(query: String!, cursor: String, limit: Int): SearchResults
+
+  # Post queries
+  getPost(id: ID!): Post
+  getPostsByAuthor(authorId: ID!, cursor: String, limit: Int): [Post]
+  getTrendingPosts(cursor: String, limit: Int): [Post]
+  
+  # Timeline queries
+  getTimeline(userId: ID!, cursor: String, limit: Int): [TimelineEdge]
+  getRecommendedFeed(userId: ID!, algorithm: String, limit: Int): [Recommendation]
+  
+  # Search queries
+  search(query: String!, type: String, filters: AWSJSON, cursor: String, limit: Int): SearchResults
+  searchByHashtag(hashtag: String!, cursor: String, limit: Int): [Post]
+  
+  # Notification queries
+  getNotificationsByUser(userId: ID!, cursor: String, limit: Int): [Notification]
+  getUnreadCount(userId: ID!): Int!
+  
+  # Live stream queries
+  getLiveStream(id: ID!): LiveStream
+  getActiveLiveStreams(cursor: String, limit: Int): [LiveStream]
+  
+  # Analytics queries
+  getPostAnalytics(postId: ID!): AWSJSON
+  getUserAnalytics(userId: ID!): AWSJSON
+}
+
+# Mutations
+type Mutation {
+  # Post mutations
+  createPost(input: CreatePostInput!): Post
+  updatePost(id: ID!, input: UpdatePostInput!): Post
+  deletePost(id: ID!): Boolean
+  
+  # Interaction mutations
+  reactToPost(input: ReactToPostInput!): Reaction
+  removeReaction(postId: ID!, commentId: ID): Boolean
+  followUser(userId: ID!): Follow
+  unfollowUser(userId: ID!): Boolean
+  
+  # Comment mutations
+  addComment(input: CreateCommentInput!): Comment
+  updateComment(id: ID!, text: String!): Comment
+  deleteComment(id: ID!): Boolean
+  
+  # Notification mutations
+  markNotificationRead(id: ID!): Notification
+  markAllNotificationsRead(userId: ID!): Boolean
+  
+  # Live stream mutations
+  createLiveStream(input: CreateLiveStreamInput!): LiveStream
+  startLiveStream(id: ID!): LiveStream
+  endLiveStream(id: ID!): LiveStream
+  
+  # Media mutations
+  requestUploadUrl(key: String!, contentType: String!): String
+  requestRecommendations(userId: ID!, algorithm: String, limit: Int): [Recommendation]
+}
+
+# Subscriptions
+type Subscription {
+  # Real-time updates
+  onPostCreated(authorId: ID): Post
+    @aws_subscribe(mutations: ["createPost"])
+  
+  onCommentAdded(postId: ID!): Comment
+    @aws_subscribe(mutations: ["addComment"])
+  
+  onReactionAdded(postId: ID!): Reaction
+    @aws_subscribe(mutations: ["reactToPost"])
+  
+  onNotification(userId: ID!): Notification
+    @aws_subscribe(mutations: ["markNotificationRead"])
+  
+  onLiveStreamStarted(userId: ID): LiveStream
+    @aws_subscribe(mutations: ["startLiveStream"])
+  
+  onLiveStreamUpdate(channelId: ID!): LiveStream
+    @aws_subscribe(mutations: ["startLiveStream", "endLiveStream"])
+}
