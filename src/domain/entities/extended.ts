@@ -7,8 +7,243 @@ import {
   Identifier,
   Money,
   PrivacyLevel,
+  Email,
+  Username,
 } from '../value-objects/index.js';
 import { ValidationError, InvariantViolationError } from '@utils/errors.js';
+
+// ============ User Entity ============
+export type UserId = Identifier;
+
+interface UserProps {
+  email: Email;
+  username: string;
+  handle: string;
+  displayName?: string;
+  bio?: string;
+  avatarUrl?: string;
+  followerCount?: number;
+  followingCount?: number;
+  isVerified?: boolean;
+  isPrivate?: boolean;
+}
+
+export class User {
+  readonly id: UserId;
+  readonly email: Email;
+  readonly username: string;
+  readonly handle: string;
+  private _displayName: string;
+  private _bio: string | undefined;
+  private _avatarUrl: string | undefined;
+  private _followerCount: number;
+  private _followingCount: number;
+  private _isVerified: boolean;
+  private _isPrivate: boolean;
+  readonly createdAt: Date;
+  private _updatedAt: Date;
+
+  private constructor(
+    id: UserId,
+    email: Email,
+    username: string,
+    handle: string,
+    props: {
+      displayName?: string;
+      bio?: string;
+      avatarUrl?: string;
+      followerCount?: number;
+      followingCount?: number;
+      isVerified?: boolean;
+      isPrivate?: boolean;
+      createdAt?: Date;
+      updatedAt?: Date;
+    }
+  ) {
+    this.id = id;
+    this.email = email;
+    // Validate username using Username value object
+    const usernameVO = Username.from(username);
+    this.username = usernameVO.value;
+    this.handle = handle;
+    this._displayName = props.displayName || username;
+    this._bio = props.bio;
+    this._avatarUrl = props.avatarUrl;
+    this._followerCount = props.followerCount || 0;
+    this._followingCount = props.followingCount || 0;
+    this._isVerified = props.isVerified || false;
+    this._isPrivate = props.isPrivate || false;
+    this.createdAt = props.createdAt || new Date();
+    this._updatedAt = props.updatedAt || new Date();
+  }
+
+  static create(props: UserProps): User {
+    const id = Identifier.generate('user');
+    return new User(id, props.email, props.username, props.handle, props);
+  }
+
+  static reconstruct(data: {
+    id: UserId;
+    email: Email;
+    username: string;
+    handle: string;
+    displayName?: string;
+    bio?: string;
+    avatarUrl?: string;
+    followerCount?: number;
+    followingCount?: number;
+    isVerified?: boolean;
+    isPrivate?: boolean;
+    createdAt: Date;
+    updatedAt: Date;
+  }): User {
+    return new User(data.id, data.email, data.username, data.handle, {
+      ...(data.displayName && { displayName: data.displayName }),
+      ...(data.bio && { bio: data.bio }),
+      ...(data.avatarUrl && { avatarUrl: data.avatarUrl }),
+      ...(data.followerCount !== undefined && { followerCount: data.followerCount }),
+      ...(data.followingCount !== undefined && { followingCount: data.followingCount }),
+      ...(data.isVerified !== undefined && { isVerified: data.isVerified }),
+      ...(data.isPrivate !== undefined && { isPrivate: data.isPrivate }),
+      createdAt: data.createdAt,
+      updatedAt: data.updatedAt,
+    });
+  }
+
+  get displayName(): string {
+    return this._displayName;
+  }
+
+  get bio(): string | undefined {
+    return this._bio;
+  }
+
+  get avatarUrl(): string | undefined {
+    return this._avatarUrl;
+  }
+
+  get followerCount(): number {
+    return this._followerCount;
+  }
+
+  get followingCount(): number {
+    return this._followingCount;
+  }
+
+  get isVerified(): boolean {
+    return this._isVerified;
+  }
+
+  get isPrivate(): boolean {
+    return this._isPrivate;
+  }
+
+  get updatedAt(): Date {
+    return this._updatedAt;
+  }
+
+  updateProfile(updates: {
+    displayName?: string;
+    bio?: string;
+    avatarUrl?: string;
+  }): void {
+    if (updates.displayName !== undefined) {
+      if (updates.displayName.length > 50) {
+        throw new ValidationError('Display name must be 50 characters or less');
+      }
+      this._displayName = updates.displayName;
+    }
+
+    if (updates.bio !== undefined) {
+      if (updates.bio.length > 160) {
+        throw new ValidationError('Bio must be 160 characters or less');
+      }
+      this._bio = updates.bio;
+    }
+
+    if (updates.avatarUrl !== undefined) {
+      this._avatarUrl = updates.avatarUrl;
+    }
+
+    // Ensure timestamp is different from previous
+    const now = new Date();
+    this._updatedAt = now.getTime() > this._updatedAt.getTime() ? now : new Date(this._updatedAt.getTime() + 1);
+  }
+
+  verify(): void {
+    this._isVerified = true;
+    this._updatedAt = new Date();
+  }
+
+  setPrivate(isPrivate: boolean): void {
+    this._isPrivate = isPrivate;
+    this._updatedAt = new Date();
+  }
+
+  incrementFollowers(): void {
+    this._followerCount++;
+    this._updatedAt = new Date();
+  }
+
+  decrementFollowers(): void {
+    if (this._followerCount > 0) {
+      this._followerCount--;
+    }
+    this._updatedAt = new Date();
+  }
+
+  incrementFollowing(): void {
+    this._followingCount++;
+    this._updatedAt = new Date();
+  }
+
+  decrementFollowing(): void {
+    if (this._followingCount > 0) {
+      this._followingCount--;
+    }
+    this._updatedAt = new Date();
+  }
+
+  equals(other: User): boolean {
+    return this.id.equals(other.id);
+  }
+
+  toObject(): {
+    id: string;
+    email: string;
+    username: string;
+    handle: string;
+    displayName: string;
+    bio: string | undefined;
+    avatarUrl: string | undefined;
+    followerCount: number;
+    followingCount: number;
+    isVerified: boolean;
+    isPrivate: boolean;
+    createdAt: Date;
+    updatedAt: Date;
+  } {
+    return {
+      id: this.id.value,
+      email: this.email.value,
+      username: this.username,
+      handle: this.handle,
+      displayName: this._displayName,
+      bio: this._bio,
+      avatarUrl: this._avatarUrl,
+      followerCount: this._followerCount,
+      followingCount: this._followingCount,
+      isVerified: this._isVerified,
+      isPrivate: this._isPrivate,
+      createdAt: this.createdAt,
+      updatedAt: this._updatedAt,
+    };
+  }
+
+  toJSON() {
+    return this.toObject();
+  }
+}
 
 // ============ Session ============
 export interface SessionDevice {

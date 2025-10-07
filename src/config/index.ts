@@ -4,6 +4,13 @@ import { z } from 'zod';
 dotenv.config();
 
 // Configuration schemas with strict validation
+const authConfigSchema = z.object({
+  jwtSecret: z.string().default('test-jwt-secret-please-change-in-production'),
+  jwtRefreshSecret: z.string().default('test-refresh-secret-please-change-in-production'),
+  jwtAccessTokenTtl: z.number().default(900), // 15 minutes
+  jwtRefreshTokenTtl: z.number().default(2592000), // 30 days
+});
+
 const cognitoConfigSchema = z.object({
   userPoolId: z.string().min(1, 'COGNITO_USER_POOL_ID is required'),
   clientId: z.string().min(1, 'COGNITO_CLIENT_ID is required'),
@@ -76,9 +83,10 @@ const snsConfigSchema = z.object({
 });
 
 const configSchema = z.object({
-  nodeEnv: z.enum(['development', 'staging', 'production']).default('development'),
+  nodeEnv: z.enum(['development', 'staging', 'production', 'test']).default('development'),
   region: z.string().default('us-east-1'),
   logLevel: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+  auth: authConfigSchema,
   cognito: cognitoConfigSchema,
   dynamodb: dynamodbConfigSchema,
   s3: s3ConfigSchema,
@@ -118,9 +126,15 @@ export type Config = z.infer<typeof configSchema>;
 // Load and validate configuration
 function loadConfig(): Config {
   const rawConfig = {
-    nodeEnv: process.env['NODE_ENV'] as 'development' | 'staging' | 'production',
+    nodeEnv: process.env['NODE_ENV'] as 'development' | 'staging' | 'production' | 'test',
     region: process.env['REGION'],
     logLevel: process.env['LOG_LEVEL'],
+    auth: {
+      jwtSecret: process.env['JWT_SECRET'],
+      jwtRefreshSecret: process.env['JWT_REFRESH_SECRET'],
+      jwtAccessTokenTtl: process.env['JWT_ACCESS_TOKEN_TTL'] ? Number(process.env['JWT_ACCESS_TOKEN_TTL']) : undefined,
+      jwtRefreshTokenTtl: process.env['JWT_REFRESH_TOKEN_TTL'] ? Number(process.env['JWT_REFRESH_TOKEN_TTL']) : undefined,
+    },
     cognito: {
       userPoolId: process.env['COGNITO_USER_POOL_ID'],
       clientId: process.env['COGNITO_CLIENT_ID'],

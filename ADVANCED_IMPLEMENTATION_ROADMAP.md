@@ -118,7 +118,7 @@ const sentiment = await comprehendService.analyzeSentiment(postText);
 
 // Extract entities
 const entities = await comprehendService.detectEntities(postText);
-// [{ text: 'John', type: 'PERSON' }, { text: 'New York', type: 'LOCATION' }]
+// [{ text: 'Nirmal', type: 'PERSON' }, { text: 'New York', type: 'LOCATION' }]
 
 // Detect PII
 const pii = await comprehendService.detectPII(userMessage);

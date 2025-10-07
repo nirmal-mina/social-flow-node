@@ -42,7 +42,7 @@ async function seedUsers(): Promise<SeedUser[]> {
       id: nanoid(),
       handle: 'alice',
       email: 'alice@example.com',
-      displayName: 'Alice Johnson',
+      displayName: 'Alice Nirmalson',
       bio: 'Tech enthusiast and content creator 🚀',
       followersCount: 1250,
       followingCount: 340,

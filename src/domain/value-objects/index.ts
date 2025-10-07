@@ -5,6 +5,7 @@
 
 import { ValidationError } from '@utils/errors.js';
 import { nanoid } from 'nanoid';
+import * as bcrypt from 'bcrypt';
 
 // ============ Identifier (ULID-style) ============
 export class Identifier {
@@ -532,11 +533,13 @@ export class Money {
     if (amount < 0) {
       throw new ValidationError('Money amount cannot be negative');
     }
-    if (!['USD', 'EUR', 'GBP', 'INR'].includes(currency)) {
+    // Normalize currency to uppercase before validation
+    const normalizedCurrency = currency.toUpperCase();
+    if (!['USD', 'EUR', 'GBP', 'INR'].includes(normalizedCurrency)) {
       throw new ValidationError(`Unsupported currency: ${currency}`);
     }
     // Store as integer (cents)
-    return new Money(Math.round(amount), currency.toUpperCase());
+    return new Money(Math.round(amount), normalizedCurrency);
   }
 
   static fromMajor(majorAmount: number, currency = 'USD'): Money {
@@ -577,3 +580,205 @@ export class Money {
     return `${this.toMajor().toFixed(2)} ${this.currency}`;
   }
 }
+
+// ============ Username ============
+export class Username {
+  private static readonly MIN_LENGTH = 3;
+  private static readonly MAX_LENGTH = 30;
+  private static readonly USERNAME_REGEX = /^[a-zA-Z0-9_]+$/;
+
+  readonly value: string;
+
+  private constructor(value: string) {
+    this.value = value;
+  }
+
+  static from(value: string): Username {
+    if (!value || value.trim().length === 0) {
+      throw new ValidationError('Username cannot be empty');
+    }
+
+    const trimmed = value.trim();
+
+    if (trimmed.length < Username.MIN_LENGTH) {
+      throw new ValidationError(`Username must be at least ${Username.MIN_LENGTH} characters`);
+    }
+
+    if (trimmed.length > Username.MAX_LENGTH) {
+      throw new ValidationError(`Username must be at most ${Username.MAX_LENGTH} characters`);
+    }
+
+    if (!Username.USERNAME_REGEX.test(trimmed)) {
+      throw new ValidationError('Username can only contain letters, numbers, and underscores');
+    }
+
+    if (/^[0-9]/.test(trimmed)) {
+      throw new ValidationError('Username cannot start with a number');
+    }
+
+    return new Username(trimmed);
+  }
+
+  toString(): string {
+    return this.value;
+  }
+
+  toJSON(): string {
+    return this.value;
+  }
+
+  equals(other: Username | null | undefined): boolean {
+    if (!other) return false;
+    return this.value === other.value;
+  }
+
+  toDisplayName(): string {
+    return `@${this.value}`;
+  }
+
+  toLowerCase(): string {
+    return this.value.toLowerCase();
+  }
+}
+
+// ============ Password ============
+export class Password {
+  private static readonly MIN_LENGTH = 8;
+  private static readonly MAX_LENGTH = 128;
+  private static readonly SALT_ROUNDS = 10;
+
+  private constructor(readonly hashedValue: string) {}
+
+  static async fromPlaintext(plaintext: string): Promise<Password> {
+    if (!plaintext || plaintext.trim().length === 0) {
+      throw new ValidationError('Password cannot be empty');
+    }
+
+    if (plaintext.length < Password.MIN_LENGTH) {
+      throw new ValidationError(`Password must be at least ${Password.MIN_LENGTH} characters`);
+    }
+
+    if (plaintext.length > Password.MAX_LENGTH) {
+      throw new ValidationError(`Password must be at most ${Password.MAX_LENGTH} characters`);
+    }
+
+    // Check password strength
+    if (!/[a-z]/.test(plaintext)) {
+      throw new ValidationError('Password must contain at least one lowercase letter');
+    }
+
+    if (!/[A-Z]/.test(plaintext)) {
+      throw new ValidationError('Password must contain at least one uppercase letter');
+    }
+
+    if (!/[0-9]/.test(plaintext)) {
+      throw new ValidationError('Password must contain at least one number');
+    }
+
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(plaintext)) {
+      throw new ValidationError('Password must contain at least one special character');
+    }
+
+    const hashed = await bcrypt.hash(plaintext, Password.SALT_ROUNDS);
+    return new Password(hashed);
+  }
+
+  static fromHashed(hashedValue: string): Password {
+    if (!hashedValue || hashedValue.trim().length === 0) {
+      throw new ValidationError('Hashed password cannot be empty');
+    }
+    return new Password(hashedValue);
+  }
+
+  async verify(plaintext: string): Promise<boolean> {
+    if (!plaintext) return false;
+    return bcrypt.compare(plaintext, this.hashedValue);
+  }
+
+  toString(): string {
+    return '[REDACTED]';
+  }
+
+  toJSON(): string {
+    return '[REDACTED]';
+  }
+}
+
+// ============ URL ============
+export class URLValue {
+  private static readonly MAX_LENGTH = 2048;
+  private static readonly ALLOWED_PROTOCOLS = ['http:', 'https:'];
+
+  readonly value: string;
+  private readonly url: URL;
+
+  private constructor(value: string) {
+    this.value = value;
+    this.url = new URL(value);
+  }
+
+  static from(value: string): URLValue {
+    if (!value || value.trim().length === 0) {
+      throw new ValidationError('URL cannot be empty');
+    }
+
+    const trimmed = value.trim();
+
+    if (trimmed.length > URLValue.MAX_LENGTH) {
+      throw new ValidationError(`URL must be at most ${URLValue.MAX_LENGTH} characters`);
+    }
+
+    try {
+      const url = new URL(trimmed);
+
+      if (!URLValue.ALLOWED_PROTOCOLS.includes(url.protocol)) {
+        throw new ValidationError(`URL protocol must be http or https`);
+      }
+
+      return new URLValue(trimmed);
+    } catch (error) {
+      if (error instanceof ValidationError) {
+        throw error;
+      }
+      throw new ValidationError(`Invalid URL format: ${value}`);
+    }
+  }
+
+  get protocol(): string {
+    return this.url.protocol;
+  }
+
+  get hostname(): string {
+    return this.url.hostname;
+  }
+
+  get pathname(): string {
+    return this.url.pathname;
+  }
+
+  get searchParams(): URLSearchParams {
+    return this.url.searchParams;
+  }
+
+  toString(): string {
+    return this.value;
+  }
+
+  toJSON(): string {
+    return this.value;
+  }
+
+  equals(other: URLValue | null | undefined): boolean {
+    if (!other) return false;
+    return this.value === other.value;
+  }
+
+  isSecure(): boolean {
+    return this.protocol === 'https:';
+  }
+
+  getDomain(): string {
+    return this.hostname;
+  }
+}
+

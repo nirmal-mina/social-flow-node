@@ -480,7 +480,7 @@ Entities with automatic expiration:
   "GSI3SK": "USER#2024-01-15T10:30:00Z",
   "handle": "@john_doe",
   "email": "john@example.com",
-  "displayName": "John Doe",
+  "displayName": "Nirmal Mina",
   "bio": "Software Engineer",
   "avatarUrl": "https://cdn.../avatar.jpg",
   "followersCount": 1234,

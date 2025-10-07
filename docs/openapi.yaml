@@ -170,7 +170,7 @@ paths:
               properties:
                 username:
                   type: string
-                  example: johndoe
+                  example: nirmalmina
                 password:
                   type: string
                   format: password
@@ -224,7 +224,7 @@ paths:
                   minLength: 3
                   maxLength: 30
                   pattern: '^[a-zA-Z0-9_]+$'
-                  example: johndoe
+                  example: nirmalmina
                 email:
                   type: string
                   format: email
@@ -238,7 +238,7 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 100
-                  example: John Doe
+                  example: Nirmal Mina
       responses:
         '201':
           description: Registration successful

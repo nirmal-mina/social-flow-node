@@ -474,7 +474,7 @@ ws://chat.socialflow.com/chat?livestreamId=live-123&userId=user-456&token=jwt-to
     id: 'msg-123',
     livestreamId: 'live-456',
     userId: 'user-789',
-    username: 'JohnDoe',
+    username: 'nirmalmina',
     message: 'Great stream!',
     timestamp: '2024-01-15T10:30:00Z',
     isModerator: false,
@@ -487,7 +487,7 @@ ws://chat.socialflow.com/chat?livestreamId=live-123&userId=user-456&token=jwt-to
   type: 'user_joined',
   data: {
     userId: 'user-789',
-    username: 'JohnDoe',
+    username: 'nirmalmina',
     timestamp: '2024-01-15T10:30:00Z',
   }
 }

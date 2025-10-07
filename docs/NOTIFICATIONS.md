@@ -107,12 +107,12 @@ const pushService = new PushNotificationService(sns, cacheService);
 await pushService.send({
   userId: 'user_123',
   title: 'New follower',
-  body: 'John Doe started following you',
+  body: 'Nirmal Mina started following you',
   data: {
     type: 'follow.created',
     actorId: 'user_456',
   },
-  actionUrl: 'https://socialflow.com/@johndoe',
+  actionUrl: 'https://socialflow.com/@nirmalmina',
   badge: 5,
 });
 
@@ -135,7 +135,7 @@ const count = await pushService.getBadgeCount('user_123');
   "aps": {
     "alert": {
       "title": "New follower",
-      "body": "John Doe started following you"
+      "body": "Nirmal Mina started following you"
     },
     "badge": 5,
     "sound": "default",
@@ -144,7 +144,7 @@ const count = await pushService.getBadgeCount('user_123');
   "data": {
     "type": "follow.created",
     "actorId": "user_456",
-    "actionUrl": "https://socialflow.com/@johndoe"
+    "actionUrl": "https://socialflow.com/@nirmalmina"
   }
 }
 ```
@@ -154,8 +154,8 @@ const count = await pushService.getBadgeCount('user_123');
 {
   "notification": {
     "title": "New follower",
-    "body": "John Doe started following you",
-    "click_action": "https://socialflow.com/@johndoe"
+    "body": "Nirmal Mina started following you",
+    "click_action": "https://socialflow.com/@nirmalmina"
   },
   "data": {
     "type": "follow.created",
@@ -330,12 +330,12 @@ const result = await sendNotification.execute({
   userId: 'user_123',
   type: 'post.mentioned',
   priority: 'normal',
-  title: 'John Doe mentioned you',
+  title: 'Nirmal Mina mentioned you',
   body: 'Check out this post!',
   metadata: {
     actorId: 'user_456',
-    actorName: 'John Doe',
-    actorHandle: 'johndoe',
+    actorName: 'Nirmal Mina',
+    actorHandle: 'nirmalmina',
     postId: 'post_789',
     postContent: 'Amazing content!',
     postUrl: 'https://socialflow.com/posts/789',
@@ -502,8 +502,8 @@ eventBus.emit({
   userId: 'user_123',
   metadata: {
     actorId: 'user_456',
-    actorName: 'John Doe',
-    actorHandle: 'johndoe',
+    actorName: 'Nirmal Mina',
+    actorHandle: 'nirmalmina',
     postId: 'post_789',
     postContent: 'Check out @alice amazing post!',
   },
@@ -785,7 +785,7 @@ function getLocalizedTemplate(
 
 ### 1. Advanced Features
 
-- **Smart batching**: Combine similar notifications ("John and 5 others liked your post")
+- **Smart batching**: Combine similar notifications ("Nirmal and 5 others liked your post")
 - **ML-powered timing**: Send at optimal time for each user
 - **Rich media**: Images, videos, GIFs in push notifications
 - **Action buttons**: Reply, like, share directly from notification

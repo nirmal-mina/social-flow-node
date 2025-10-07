@@ -193,7 +193,7 @@ const stripeService = new StripeService(process.env.STRIPE_SECRET_KEY);
 const customer = await stripeService.createCustomer({
   userId: 'user_123',
   email: 'user@example.com',
-  name: 'John Doe',
+  name: 'Nirmal Mina',
 });
 
 // Create subscription
@@ -268,7 +268,7 @@ const createSubscription = new CreateSubscriptionUseCase(
 const result = await createSubscription.execute({
   userId: 'user_123',
   email: 'user@example.com',
-  name: 'John Doe',
+  name: 'Nirmal Mina',
   plan: 'pro',
   paymentMethodId: 'pm_card_visa',
   trialDays: 14,
