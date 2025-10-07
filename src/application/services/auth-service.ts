@@ -27,9 +27,7 @@ import {
   ValidationError,
   MFARequiredError,
 } from '@utils/errors.js';
-import type * as JWT from 'jsonwebtoken';
-const jwt = await import('jsonwebtoken');
-const { sign, verify } = jwt.default;
+import * as JWT from 'jsonwebtoken';
 import { nanoid } from 'nanoid';
 
 type JwtPayload = JWT.JwtPayload;
@@ -186,7 +184,7 @@ export class AuthService {
       // Generate custom JWT tokens with session tracking
       const jti = nanoid();
       const sessionId = nanoid();
-      const deviceFingerprint = this.generateDeviceFingerprint(deviceInfo);
+  const deviceFingerprint = this.generateDeviceFingerprint(deviceInfo);
 
       const accessToken = this.generateAccessToken({
         userId,
@@ -210,9 +208,15 @@ export class AuthService {
         accessToken,
         refreshToken,
         jti,
-        deviceFingerprint,
-        ipAddress: deviceInfo.ipAddress,
-        userAgent: deviceInfo.userAgent,
+        device: {
+          fingerprint: deviceFingerprint,
+          userAgent: deviceInfo.userAgent,
+          ip: deviceInfo.ipAddress,
+          platform: deviceInfo.platform || '',
+          browser: deviceInfo.browser || '',
+        },
+        accessTTL: this.accessTokenTTL,
+        refreshTTL: this.refreshTokenTTL,
       });
 
       await this.sessionRepository.create(session);
@@ -247,14 +251,14 @@ export class AuthService {
       const payload = this.verifyRefreshToken(refreshToken);
 
       // Check if session is still valid
-      const session = await this.sessionRepository.findByJti(payload.jti);
+  const session = await this.sessionRepository.findByJti(payload.jti);
       if (!session || session.status !== 'ACTIVE') {
         throw new UnauthorizedError('Session expired or revoked');
       }
 
       // Verify device fingerprint for security
       const currentFingerprint = this.generateDeviceFingerprint(deviceInfo);
-      if (session.deviceFingerprint !== currentFingerprint) {
+  if (session.device?.fingerprint && session.device.fingerprint !== currentFingerprint) {
         logger.warn(
           { userId: payload.userId, sessionId: session.id },
           'Device fingerprint mismatch during refresh',
@@ -304,7 +308,7 @@ export class AuthService {
    */
   async validateAccessToken(token: string): Promise<JWTPayload> {
     try {
-      const payload = verify(token, this.jwtSecret) as JWTPayload;
+  const payload = JWT.verify(token, this.jwtSecret) as JWTPayload;
 
       if (payload.type !== 'access') {
         throw new TokenInvalidError('Invalid token type');
@@ -436,7 +440,7 @@ export class AuthService {
   // Private helper methods
 
   private generateAccessToken(payload: Omit<JWTPayload, 'type' | 'iat' | 'exp'>): string {
-    return sign(
+  return JWT.sign(
       { ...payload, type: 'access' },
       this.jwtSecret,
       {
@@ -447,7 +451,7 @@ export class AuthService {
   }
 
   private generateRefreshToken(payload: Omit<JWTPayload, 'type' | 'iat' | 'exp'>): string {
-    return sign(
+  return JWT.sign(
       { ...payload, type: 'refresh' },
       this.jwtRefreshSecret,
       {
@@ -459,7 +463,7 @@ export class AuthService {
 
   private verifyRefreshToken(token: string): JWTPayload {
     try {
-      const payload = verify(token, this.jwtRefreshSecret) as JWTPayload;
+  const payload = JWT.verify(token, this.jwtRefreshSecret) as JWTPayload;
 
       if (payload.type !== 'refresh') {
         throw new TokenInvalidError('Invalid token type');
