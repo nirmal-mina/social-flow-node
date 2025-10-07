@@ -1,0 +1,708 @@
+# GraphQL Schema for Social Flow
+# 
+# This schema defines the complete API surface for the Social Flow platform.
+# It follows GraphQL best practices including:
+# - Clear naming conventions
+# - Proper nullability
+# - Cursor-based pagination (Relay spec)
+# - Rich error handling
+# - Real-time subscriptions
+
+# ============================================================================
+# SCALARS
+# ============================================================================
+
+"""ISO 8601 DateTime string"""
+scalar DateTime
+
+"""JSON scalar for arbitrary data"""
+scalar JSON
+
+"""URL scalar for validated URLs"""
+scalar URL
+
+# ============================================================================
+# DIRECTIVES
+# ============================================================================
+
+"""Requires authentication"""
+directive @auth on FIELD_DEFINITION | OBJECT
+
+"""Requires specific subscription plan"""
+directive @subscription(plan: SubscriptionPlan!) on FIELD_DEFINITION
+
+"""Apply rate limiting"""
+directive @rateLimit(
+  max: Int!
+  window: Int!
+) on FIELD_DEFINITION
+
+"""Deprecated field"""
+directive @deprecated(
+  reason: String!
+) on FIELD_DEFINITION | ENUM_VALUE
+
+# ============================================================================
+# USER TYPES
+# ============================================================================
+
+type User {
+  id: ID!
+  username: String!
+  email: String! @auth
+  displayName: String
+  bio: String
+  avatarUrl: URL
+  coverImageUrl: URL
+  
+  # Verification
+  isVerified: Boolean!
+  verificationBadge: VerificationBadge
+  
+  # Stats
+  followerCount: Int!
+  followingCount: Int!
+  postCount: Int!
+  
+  # Relationships
+  followers(first: Int, after: String): UserConnection!
+  following(first: Int, after: String): UserConnection!
+  posts(first: Int, after: String): PostConnection!
+  
+  # Status
+  isFollowing: Boolean!
+  isFollowedBy: Boolean!
+  isBlocked: Boolean!
+  
+  # Subscription
+  subscription: Subscription @auth
+  
+  # Timestamps
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+enum VerificationBadge {
+  NONE
+  VERIFIED
+  PREMIUM
+  ORGANIZATION
+  GOVERNMENT
+}
+
+type UserConnection {
+  edges: [UserEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type UserEdge {
+  node: User!
+  cursor: String!
+}
+
+# ============================================================================
+# POST TYPES
+# ============================================================================
+
+type Post {
+  id: ID!
+  author: User!
+  content: String!
+  
+  # Media
+  media: [Media!]!
+  
+  # Engagement
+  likeCount: Int!
+  commentCount: Int!
+  shareCount: Int!
+  viewCount: Int!
+  
+  # User interactions
+  isLiked: Boolean!
+  isBookmarked: Boolean!
+  
+  # Comments
+  comments(first: Int, after: String): CommentConnection!
+  
+  # Metadata
+  hashtags: [String!]!
+  mentions: [User!]!
+  
+  # Visibility
+  visibility: PostVisibility!
+  
+  # Timestamps
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+enum PostVisibility {
+  PUBLIC
+  FOLLOWERS_ONLY
+  PRIVATE
+}
+
+type PostConnection {
+  edges: [PostEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type PostEdge {
+  node: Post!
+  cursor: String!
+}
+
+# ============================================================================
+# MEDIA TYPES
+# ============================================================================
+
+type Media {
+  id: ID!
+  type: MediaType!
+  url: URL!
+  thumbnailUrl: URL
+  
+  # Dimensions
+  width: Int
+  height: Int
+  
+  # Video specific
+  duration: Int
+  hlsUrl: URL
+  dashUrl: URL
+  
+  # Processing
+  status: MediaStatus!
+  processingProgress: Int
+  
+  # Timestamps
+  createdAt: DateTime!
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  GIF
+}
+
+enum MediaStatus {
+  UPLOADING
+  PROCESSING
+  READY
+  FAILED
+}
+
+# ============================================================================
+# COMMENT TYPES
+# ============================================================================
+
+type Comment {
+  id: ID!
+  author: User!
+  post: Post!
+  content: String!
+  
+  # Engagement
+  likeCount: Int!
+  replyCount: Int!
+  
+  # User interaction
+  isLiked: Boolean!
+  
+  # Replies
+  parentComment: Comment
+  replies(first: Int, after: String): CommentConnection!
+  
+  # Timestamps
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type CommentConnection {
+  edges: [CommentEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type CommentEdge {
+  node: Comment!
+  cursor: String!
+}
+
+# ============================================================================
+# LIVESTREAM TYPES
+# ============================================================================
+
+type Livestream {
+  id: ID!
+  title: String!
+  description: String
+  streamer: User!
+  
+  # Stream info
+  streamKey: String! @auth
+  ingestUrl: URL! @auth
+  playbackUrl: URL!
+  
+  # Status
+  status: LivestreamStatus!
+  viewerCount: Int!
+  
+  # Metadata
+  category: String
+  tags: [String!]!
+  thumbnailUrl: URL
+  
+  # Chat
+  chatEnabled: Boolean!
+  
+  # Timestamps
+  startedAt: DateTime
+  endedAt: DateTime
+  createdAt: DateTime!
+}
+
+enum LivestreamStatus {
+  SCHEDULED
+  LIVE
+  ENDED
+  CANCELLED
+}
+
+type LivestreamConnection {
+  edges: [LivestreamEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type LivestreamEdge {
+  node: Livestream!
+  cursor: String!
+}
+
+# ============================================================================
+# NOTIFICATION TYPES
+# ============================================================================
+
+type Notification {
+  id: ID!
+  type: NotificationType!
+  title: String!
+  body: String!
+  
+  # Related entities
+  actor: User
+  post: Post
+  comment: Comment
+  
+  # Data
+  data: JSON
+  
+  # Status
+  isRead: Boolean!
+  
+  # Timestamps
+  createdAt: DateTime!
+}
+
+enum NotificationType {
+  FOLLOW
+  LIKE
+  COMMENT
+  MENTION
+  REPLY
+  SHARE
+  LIVESTREAM_STARTED
+  SUBSCRIPTION_REMINDER
+  PAYMENT_FAILED
+}
+
+type NotificationConnection {
+  edges: [NotificationEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+  unreadCount: Int!
+}
+
+type NotificationEdge {
+  node: Notification!
+  cursor: String!
+}
+
+# ============================================================================
+# SUBSCRIPTION TYPES
+# ============================================================================
+
+type Subscription {
+  id: ID!
+  user: User!
+  plan: SubscriptionPlan!
+  status: SubscriptionStatus!
+  
+  # Billing
+  currentPeriodStart: DateTime!
+  currentPeriodEnd: DateTime!
+  cancelAtPeriodEnd: Boolean!
+  
+  # Limits
+  limits: SubscriptionLimits!
+  usage: SubscriptionUsage!
+  
+  # Timestamps
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+enum SubscriptionPlan {
+  FREE
+  PRO
+  ENTERPRISE
+  CUSTOM
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  TRIALING
+  INCOMPLETE
+  PAUSED
+}
+
+type SubscriptionLimits {
+  postsPerMonth: Int!
+  videoUploadsPerMonth: Int!
+  storageGB: Int!
+  streamingHoursPerMonth: Int!
+  maxFollowers: Int!
+  apiCallsPerDay: Int!
+  teamMembers: Int!
+  prioritySupport: Boolean!
+}
+
+type SubscriptionUsage {
+  postsThisMonth: Int!
+  videosThisMonth: Int!
+  storageUsedGB: Float!
+  streamingHoursThisMonth: Float!
+  followersCount: Int!
+  apiCallsToday: Int!
+  teamMembersCount: Int!
+}
+
+# ============================================================================
+# SEARCH TYPES
+# ============================================================================
+
+union SearchResult = User | Post | Hashtag
+
+type SearchResultConnection {
+  edges: [SearchResultEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type SearchResultEdge {
+  node: SearchResult!
+  cursor: String!
+  score: Float!
+}
+
+type Hashtag {
+  name: String!
+  postCount: Int!
+  trendingRank: Int
+  posts(first: Int, after: String): PostConnection!
+}
+
+# ============================================================================
+# FEED TYPES
+# ============================================================================
+
+enum FeedType {
+  HOME
+  FOLLOWING
+  TRENDING
+  RECOMMENDED
+  EXPLORE
+}
+
+type Feed {
+  type: FeedType!
+  posts(first: Int, after: String): PostConnection!
+  refreshedAt: DateTime!
+}
+
+# ============================================================================
+# PAGINATION
+# ============================================================================
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+# ============================================================================
+# QUERIES
+# ============================================================================
+
+type Query {
+  # Current user
+  me: User @auth
+  
+  # Users
+  user(id: ID, username: String): User
+  users(
+    query: String
+    first: Int
+    after: String
+  ): UserConnection!
+  
+  # Posts
+  post(id: ID!): Post
+  posts(
+    authorId: ID
+    first: Int
+    after: String
+  ): PostConnection!
+  
+  # Feed
+  feed(
+    type: FeedType!
+    first: Int
+    after: String
+  ): Feed! @auth
+  
+  # Search
+  search(
+    query: String!
+    type: SearchType
+    first: Int
+    after: String
+  ): SearchResultConnection!
+  
+  # Trending
+  trendingHashtags(limit: Int): [Hashtag!]!
+  trendingPosts(first: Int, after: String): PostConnection!
+  
+  # Livestreams
+  livestream(id: ID!): Livestream
+  livestreams(
+    status: LivestreamStatus
+    first: Int
+    after: String
+  ): LivestreamConnection!
+  
+  # Notifications
+  notifications(
+    unreadOnly: Boolean
+    first: Int
+    after: String
+  ): NotificationConnection! @auth
+  
+  # Subscription
+  subscription: Subscription @auth
+  subscriptionPlans: [SubscriptionPlanInfo!]!
+}
+
+enum SearchType {
+  ALL
+  USERS
+  POSTS
+  HASHTAGS
+}
+
+type SubscriptionPlanInfo {
+  plan: SubscriptionPlan!
+  name: String!
+  price: Int!
+  currency: String!
+  billingPeriod: String!
+  limits: SubscriptionLimits!
+  features: [String!]!
+}
+
+# ============================================================================
+# MUTATIONS
+# ============================================================================
+
+type Mutation {
+  # Authentication
+  login(email: String!, password: String!): AuthPayload!
+  signup(input: SignupInput!): AuthPayload!
+  logout: Boolean! @auth
+  refreshToken(refreshToken: String!): AuthPayload!
+  
+  # User
+  updateProfile(input: UpdateProfileInput!): User! @auth
+  uploadAvatar(file: Upload!): User! @auth
+  uploadCoverImage(file: Upload!): User! @auth
+  
+  # Posts
+  createPost(input: CreatePostInput!): Post! @auth @rateLimit(max: 100, window: 3600)
+  updatePost(id: ID!, input: UpdatePostInput!): Post! @auth
+  deletePost(id: ID!): Boolean! @auth
+  
+  # Engagement
+  likePost(postId: ID!): Post! @auth
+  unlikePost(postId: ID!): Post! @auth
+  bookmarkPost(postId: ID!): Boolean! @auth
+  unbookmarkPost(postId: ID!): Boolean! @auth
+  sharePost(postId: ID!): Post! @auth
+  
+  # Comments
+  createComment(input: CreateCommentInput!): Comment! @auth
+  updateComment(id: ID!, content: String!): Comment! @auth
+  deleteComment(id: ID!): Boolean! @auth
+  likeComment(commentId: ID!): Comment! @auth
+  unlikeComment(commentId: ID!): Comment! @auth
+  
+  # Follow
+  followUser(userId: ID!): User! @auth
+  unfollowUser(userId: ID!): User! @auth
+  
+  # Block
+  blockUser(userId: ID!): Boolean! @auth
+  unblockUser(userId: ID!): Boolean! @auth
+  
+  # Livestream
+  createLivestream(input: CreateLivestreamInput!): Livestream! @auth @subscription(plan: PRO)
+  updateLivestream(id: ID!, input: UpdateLivestreamInput!): Livestream! @auth
+  startLivestream(id: ID!): Livestream! @auth
+  endLivestream(id: ID!): Livestream! @auth
+  deleteLivestream(id: ID!): Boolean! @auth
+  
+  # Notifications
+  markNotificationAsRead(id: ID!): Notification! @auth
+  markAllNotificationsAsRead: Boolean! @auth
+  
+  # Subscription
+  createSubscription(input: CreateSubscriptionInput!): SubscriptionPayload! @auth
+  updateSubscription(plan: SubscriptionPlan!): Subscription! @auth
+  cancelSubscription(immediately: Boolean): Subscription! @auth
+  
+  # Media
+  uploadMedia(file: Upload!): Media! @auth @subscription(plan: PRO)
+}
+
+# ============================================================================
+# SUBSCRIPTIONS (WebSocket)
+# ============================================================================
+
+type Subscription {
+  # Real-time notifications
+  notificationReceived: Notification! @auth
+  
+  # Post updates
+  postCreated(authorId: ID): Post!
+  postLiked(postId: ID!): Post!
+  postCommented(postId: ID!): Comment!
+  
+  # Livestream updates
+  livestreamStarted(streamerId: ID): Livestream!
+  livestreamEnded(streamId: ID!): Livestream!
+  livestreamViewerCountChanged(streamId: ID!): LivestreamViewerUpdate!
+  
+  # Chat messages (for livestreams)
+  chatMessageReceived(streamId: ID!): ChatMessage! @auth
+}
+
+type LivestreamViewerUpdate {
+  streamId: ID!
+  viewerCount: Int!
+}
+
+type ChatMessage {
+  id: ID!
+  streamId: ID!
+  user: User!
+  message: String!
+  timestamp: DateTime!
+}
+
+# ============================================================================
+# INPUT TYPES
+# ============================================================================
+
+input SignupInput {
+  username: String!
+  email: String!
+  password: String!
+  displayName: String
+}
+
+input UpdateProfileInput {
+  displayName: String
+  bio: String
+  avatarUrl: URL
+  coverImageUrl: URL
+}
+
+input CreatePostInput {
+  content: String!
+  mediaIds: [ID!]
+  visibility: PostVisibility
+}
+
+input UpdatePostInput {
+  content: String
+  visibility: PostVisibility
+}
+
+input CreateCommentInput {
+  postId: ID!
+  content: String!
+  parentCommentId: ID
+}
+
+input CreateLivestreamInput {
+  title: String!
+  description: String
+  category: String
+  tags: [String!]
+  chatEnabled: Boolean
+  scheduledFor: DateTime
+}
+
+input UpdateLivestreamInput {
+  title: String
+  description: String
+  category: String
+  tags: [String!]
+  chatEnabled: Boolean
+}
+
+input CreateSubscriptionInput {
+  plan: SubscriptionPlan!
+  paymentMethodId: String!
+  trialDays: Int
+}
+
+# ============================================================================
+# PAYLOAD TYPES
+# ============================================================================
+
+type AuthPayload {
+  token: String!
+  refreshToken: String!
+  user: User!
+  expiresIn: Int!
+}
+
+type SubscriptionPayload {
+  subscription: Subscription!
+  clientSecret: String
+  requiresPayment: Boolean!
+}
+
+# ============================================================================
+# ERROR TYPES
+# ============================================================================
+
+"""Upload scalar for file uploads"""
+scalar Upload
