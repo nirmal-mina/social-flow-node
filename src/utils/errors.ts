@@ -356,7 +356,18 @@ export function isValidationError(error: unknown): error is ValidationError {
 }
 
 export function isAuthError(error: unknown): error is AuthError {
-  return error instanceof AuthError;
+  if (error && typeof error === 'object') {
+    const anyErr = error as any;
+    // Treat any 401-class authentication error codes as auth errors for guard convenience
+    return [
+      'AUTH_ERROR',
+      'UNAUTHORIZED',
+      'INVALID_CREDENTIALS',
+      'TOKEN_EXPIRED',
+      'TOKEN_INVALID'
+    ].includes(anyErr.code);
+  }
+  return false;
 }
 
 export function isNotFoundError(error: unknown): error is NotFoundError {

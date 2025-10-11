@@ -14,14 +14,15 @@ export class RedisCacheService implements CacheService {
   private readonly defaultTtl: number;
 
   constructor() {
-    const [host, port] = config.redis.endpoint.split(':');
+  const endpoint = config.redis.endpoint || 'localhost:6379';
+  const [host, port] = endpoint.split(':');
 
     this.client = new Redis({
       host,
       port: Number(port) || 6379,
       password: config.redis.password,
       tls: config.redis.tlsEnabled ? {} : undefined,
-      retryStrategy: (times) => {
+  retryStrategy: (times: number) => {
         const delay = Math.min(times * 50, 2000);
         return delay;
       },
@@ -36,7 +37,7 @@ export class RedisCacheService implements CacheService {
       logger.info('Redis client connected');
     });
 
-    this.client.on('error', (error) => {
+  this.client.on('error', (error: unknown) => {
       logger.error({ error }, 'Redis client error');
     });
 
@@ -169,7 +170,7 @@ export class RedisCacheService implements CacheService {
 
     try {
       const values = await this.client.mget(...keys);
-      return values.map((value) => (value ? (JSON.parse(value) as T) : null));
+  return values.map((value: string | null) => (value ? (JSON.parse(value) as T) : null));
     } catch (error) {
       logger.error({ error, keyCount: keys.length }, 'Failed to mget');
       throw error;

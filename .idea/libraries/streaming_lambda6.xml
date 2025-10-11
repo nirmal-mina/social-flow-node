@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="streaming-lambda6">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/node_modules/.pnpm/@aws-amplify+backend-data@1.6.1_@aws-cdk+cli-plugin-contract@2.181.1_@aws-sdk+types@3.901.0_a_xhlk5vj42fooxizbrc74argmd4/node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/graphql-searchable-transformer/lib/streaming-lambda.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

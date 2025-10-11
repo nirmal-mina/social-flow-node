@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="rds-schema-inspector2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/node_modules/.pnpm/@aws-amplify+graphql-schema-generator@0.11.12_aws-cdk-lib@2.219.0_constructs@10.4.2/node_modules/@aws-amplify/graphql-schema-generator/lib/rds-schema-inspector.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

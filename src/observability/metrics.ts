@@ -73,6 +73,20 @@ export class MetricsService {
   }
 
   /**
+   * Increment a counter metric by 1 (backwards compatibility helper)
+   */
+  async increment(metricName: string, dimensions?: Record<string, string>): Promise<void> {
+    await this.putMetric(metricName, 1, 'Count', dimensions);
+  }
+
+  /**
+   * Record a histogram value (backwards compatibility helper)
+   */
+  async histogram(metricName: string, value: number, dimensions?: Record<string, string>): Promise<void> {
+    await this.putMetric(metricName, value, 'None', dimensions);
+  }
+
+  /**
    * Record API latency
    */
   async recordLatency(operation: string, latencyMs: number, statusCode?: number): Promise<void> {
@@ -175,6 +189,9 @@ export class MetricsService {
 
 // Singleton instance
 export const metricsService = new MetricsService();
+
+// Backwards compatibility export
+export const metrics = metricsService;
 
 // Metrics decorator for automatic timing and error tracking
 export function trackMetrics(metricName: string) {

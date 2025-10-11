@@ -68,7 +68,8 @@ This is a **production-grade, enterprise-ready backend** built with **TypeScript
 - Password breach detection
 - Account recovery & verification badges
 
-####**🎥 Video Platform**
+#### **🎥 Video Platform**
+
 - **Upload & Processing**
   - Chunked upload with resumable transfers
   - Multi-format support (MP4, MOV, AVI, WebM)

@@ -19,6 +19,7 @@ export interface FeedRefreshConfig {
  * Background job that pre-generates feeds for active users
  */
 export class FeedRefreshScheduler {
+  private testMode = false;
   private intervalId?: NodeJS.Timeout;
   private isRunning = false;
 
@@ -54,12 +55,14 @@ export class FeedRefreshScheduler {
       logger.error({ error }, 'Initial feed refresh failed');
     });
 
-    // Schedule periodic refresh
-    this.intervalId = setInterval(() => {
-      this.refreshFeeds().catch(error => {
-        logger.error({ error }, 'Scheduled feed refresh failed');
-      });
-    }, this.config.interval * 1000);
+    // Only schedule interval if not in test mode
+    if (!this.testMode) {
+      this.intervalId = setInterval(() => {
+        this.refreshFeeds().catch(error => {
+          logger.error({ error }, 'Scheduled feed refresh failed');
+        });
+      }, this.config.interval * 1000);
+    }
   }
 
   /**

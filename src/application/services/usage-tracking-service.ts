@@ -169,7 +169,7 @@ export class UsageTrackingService {
 
     for (const metric of metrics) {
       const key = `usage:${userId}:${metric}`;
-      await this.cache.del(key);
+      await this.cache.delete(key);
     }
 
     logger.info({ userId }, 'Monthly usage reset');

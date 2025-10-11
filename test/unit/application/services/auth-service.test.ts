@@ -19,17 +19,20 @@ jest.mock('@aws-sdk/client-cognito-identity-provider', () => {
 });
 
 // Mock jsonwebtoken namespace import
+const jwtState: any = { forceExpire: false };
 jest.mock('jsonwebtoken', () => ({
-  // encode minimal payload pieces so we can reconstruct
-  sign: (p:any, secret:string) => {
-    // type|userId|jti|sessionId|secret
+  sign: (p:any, secret:string, opts?:any) => {
+    // we ignore real exp, but mark refresh vs access
     return `${p.type}|${p.userId}|${p.jti}|${p.sessionId}|${secret}`;
   },
   verify: (t:string, secret:string) => {
-    const parts = t.split('|');
-    const [type,userId,jti,sessionId,sec] = parts;
+    if(jwtState.forceExpire) {
+      const err: any = new Error('jwt expired');
+      err.name = 'TokenExpiredError';
+      throw err;
+    }
+    const [type,userId,jti,sessionId,sec] = t.split('|');
     if(sec !== secret) throw new Error('bad secret');
-    if(!jti) throw new Error('bad token');
     return { type, userId, email: 'e@example.com', handle: 'h', jti, sessionId };
   }
 }));
@@ -133,5 +136,34 @@ describe('AuthService basic flows', () => {
     sendMock.mockRejectedValueOnce(new Error('bad code'));
     const { svc } = createService();
     await expect(svc.confirmForgotPassword('e@example.com', 'c', 'newPw')).rejects.toThrow('Invalid confirmation code or password');
+  });
+
+  test('validateAccessToken throws TokenExpiredError when access token expired', async () => {
+    sendMock.mockResolvedValueOnce({ AuthenticationResult: { AccessToken: 'aws-access', IdToken: 'aws-id' } });
+    sendMock.mockResolvedValueOnce({ UserAttributes: [ { Name: 'sub', Value: 'uid' }, { Name: 'email', Value: 'e@example.com' }, { Name: 'preferred_username', Value: 'handle' } ] });
+    const { svc } = createService();
+    const { tokens } = await svc.signIn({ email: 'e@example.com', password: 'pw' }, { userAgent: 'ua', ipAddress: '1.1.1.1' });
+    jwtState.forceExpire = true;
+    await expect(svc.validateAccessToken(tokens.accessToken)).rejects.toThrow('Access token expired');
+    jwtState.forceExpire = false;
+  });
+
+  test('refreshAccessToken throws UnauthorizedError when refresh token expired', async () => {
+    sendMock.mockResolvedValueOnce({ AuthenticationResult: { AccessToken: 'aws-access', IdToken: 'aws-id' } });
+    sendMock.mockResolvedValueOnce({ UserAttributes: [ { Name: 'sub', Value: 'uid' }, { Name: 'email', Value: 'e@example.com' }, { Name: 'preferred_username', Value: 'handle' } ] });
+    const { svc } = createService();
+    const { tokens } = await svc.signIn({ email: 'e@example.com', password: 'pw' }, { userAgent: 'ua', ipAddress: '1.1.1.1' });
+    jwtState.forceExpire = true;
+    await expect(svc.refreshAccessToken(tokens.refreshToken, { userAgent: 'ua', ipAddress: '1.1.1.1' })).rejects.toThrow('Refresh token expired');
+    jwtState.forceExpire = false;
+  });
+
+  test('validateAccessToken rejects refresh token used as access token', async () => {
+    sendMock.mockResolvedValueOnce({ AuthenticationResult: { AccessToken: 'aws-access', IdToken: 'aws-id' } });
+    sendMock.mockResolvedValueOnce({ UserAttributes: [ { Name: 'sub', Value: 'uid' }, { Name: 'email', Value: 'e@example.com' }, { Name: 'preferred_username', Value: 'handle' } ] });
+    const { svc } = createService();
+    const { tokens } = await svc.signIn({ email: 'e@example.com', password: 'pw' }, { userAgent: 'ua', ipAddress: '1.1.1.1' });
+    // refresh token begins with refresh| pattern; validate should reject with Invalid access token
+    await expect(svc.validateAccessToken(tokens.refreshToken)).rejects.toThrow('Invalid access token');
   });
 });

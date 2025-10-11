@@ -119,6 +119,17 @@ const configSchema = z.object({
     aiModerationEnabled: z.boolean().default(true),
     searchEnabled: z.boolean().default(true),
   }),
+  // Backwards compatibility shim for legacy code expecting config.aws.*
+  aws: z.object({
+    region: z.string().default('us-east-1'),
+    accessKeyId: z.string().default('test'),
+    secretAccessKey: z.string().default('test'),
+    s3: z.object({
+      buckets: z.object({
+        media: z.string().default('socialflow-media-bucket'),
+      }),
+    }),
+  }),
 });
 
 export type Config = z.infer<typeof configSchema>;
@@ -216,9 +227,45 @@ function loadConfig(): Config {
       aiModerationEnabled: process.env['FEATURE_AI_MODERATION_ENABLED'] !== 'false',
       searchEnabled: process.env['FEATURE_SEARCH_ENABLED'] !== 'false',
     },
+    aws: {
+      region: process.env['AWS_REGION'] || 'us-east-1',
+      accessKeyId: process.env['AWS_ACCESS_KEY_ID'] || 'test',
+      secretAccessKey: process.env['AWS_SECRET_ACCESS_KEY'] || 'test',
+      s3: {
+        buckets: {
+          media: process.env['S3_MEDIA_BUCKET'] || 'socialflow-media-bucket',
+        },
+      },
+    },
   };
 
   return configSchema.parse(rawConfig);
 }
 
 export const config = loadConfig();
+
+// Backwards compatibility: some modules expect config.dynamodb.tables.main
+// Provide convenience alias
+export const compat = {
+  dynamodb: {
+    tables: {
+      main: config.dynamodb.tableMain,
+      timelines: config.dynamodb.tableTimelines,
+      gsi1: config.dynamodb.gsi1Name,
+      gsi2: config.dynamodb.gsi2Name,
+      gsi3: config.dynamodb.gsi3Name,
+    },
+  },
+};
+
+// Also expose `config.dynamodb.tables` directly for legacy consumers
+(config as any).dynamodb = {
+  ...config.dynamodb,
+  tables: {
+    main: config.dynamodb.tableMain,
+    timelines: config.dynamodb.tableTimelines,
+    gsi1: config.dynamodb.gsi1Name,
+    gsi2: config.dynamodb.gsi2Name,
+    gsi3: config.dynamodb.gsi3Name,
+  },
+};

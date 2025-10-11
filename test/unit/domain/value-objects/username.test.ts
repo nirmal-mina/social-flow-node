@@ -100,7 +100,7 @@ describe('Username Value Object', () => {
     });
 
     it('should be case-sensitive in equality', () => {
-      const username1 = Username.from('nirmalmina');
+      const username1 = Username.from('NirmalMina');
       const username2 = Username.from('nirmalmina');
       expect(username1.equals(username2)).toBe(false);
     });

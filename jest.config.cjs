@@ -1,0 +1,75 @@
+// CommonJS Jest configuration to stabilize module mapping for tests.
+/** @type {import('jest').Config} */
+const moduleNameMapper = {
+  // explicit .js -> .ts / mocks mapping for alias imports used in tests (must come first)
+  '^@observability/(.*)\\.js$': '<rootDir>/test/mocks/observability/$1.ts',
+  '^@config/(.*)\\.js$': '<rootDir>/src/config/$1.ts',
+  '^@domain/(.*)\\.js$': '<rootDir>/src/domain/$1.ts',
+  '^@utils/(.*)\\.js$': '<rootDir>/src/utils/$1.ts',
+  '^@application/(.*)\\.js$': '<rootDir>/src/application/$1.ts',
+  '^@infrastructure/(.*)\\.js$': '<rootDir>/src/infrastructure/$1.ts',
+  '^@interfaces/(.*)\\.js$': '<rootDir>/src/interfaces/$1.ts',
+  '^@security/(.*)\\.js$': '<rootDir>/src/security/$1.ts',
+  '^@config$': '<rootDir>/src/config/index.ts',
+  '^@/ai/services/rekognition-service$': '<rootDir>/test/mocks/rekognition-service.cjs',
+  '^@/ai/services/comprehend-service$': '<rootDir>/test/mocks/comprehend-service.cjs',
+  '^@ai/services/rekognition-service$': '<rootDir>/test/mocks/rekognition-service.cjs',
+  '^@ai/services/comprehend-service$': '<rootDir>/test/mocks/comprehend-service.cjs',
+  '^@clickhouse/client$': '<rootDir>/test/mocks/clickhouse-client.ts',
+  '^@ai/(.*)$': '<rootDir>/test/mocks/$1',
+  '^@/(.*)$': '<rootDir>/src/$1',
+  '^@domain/(.*)$': '<rootDir>/src/domain/$1',
+  '^@application/(.*)$': '<rootDir>/src/application/$1',
+  '^@infrastructure/(.*)$': '<rootDir>/src/infrastructure/$1',
+  '^@interfaces/(.*)$': '<rootDir>/src/interfaces/$1',
+  '^@config/(.*)$': '<rootDir>/src/config/$1',
+  '^@utils/(.*)$': '<rootDir>/src/utils/$1',
+  '^@security/(.*)$': '<rootDir>/src/security/$1',
+  '^@observability/(.*)$': '<rootDir>/test/mocks/observability/$1',
+  '^@observability/metrics$': '<rootDir>/test/mocks/observability/metrics.cjs',
+  '^@observability/logger$': '<rootDir>/test/mocks/observability/logger.cjs',
+  '^@/observability/metrics$': '<rootDir>/test/mocks/observability/metrics.cjs',
+  '^@/observability/logger$': '<rootDir>/test/mocks/observability/logger.cjs',
+  '^(?:\.\./){1,10}src/observability/logger\.js$': '<rootDir>/test/mocks/observability/logger.ts',
+    '^(?:\.\./){1,10}src/observability/metrics\.js$': '<rootDir>/test/mocks/observability/metrics.cjs',
+    '^(?:\.\./){1,10}src/observability/logger\.js$': '<rootDir>/test/mocks/observability/logger.cjs',
+  '^(\\.{1,2}/.*)\\.js$': '$1',
+  '^nanoid$': '<rootDir>/test/mocks/nanoid.ts',
+  '^uuid$': '<rootDir>/test/mocks/uuid.ts',
+  '^ioredis$': '<rootDir>/test/mocks/ioredis.ts',
+  '^redis$': '<rootDir>/test/mocks/redis.ts',
+  '^@infrastructure/cache/redis-cache$': '<rootDir>/test/mocks/redis-cache.ts',
+};
+
+const config = {
+  projects: [
+    {
+      displayName: 'unit',
+      preset: 'ts-jest/presets/default-esm',
+      testEnvironment: 'node',
+      testMatch: ['**/test/unit/**/*.test.ts'],
+      extensionsToTreatAsEsm: ['.ts'],
+      moduleNameMapper,
+      transform: {
+        '^.+\\.[tj]sx?$': [
+          'ts-jest',
+          { useESM: true, tsconfig: { module: 'ES2022', moduleResolution: 'node' } },
+        ],
+      },
+      setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
+      transformIgnorePatterns: ['/node_modules/(?!(nanoid|bcrypt)/)'],
+      clearMocks: true,
+      resetMocks: true,
+      restoreMocks: true,
+    },
+  ],
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'mjs', 'cjs', 'json', 'node'],
+  testTimeout: 30000,
+  collectCoverageFrom: ['src/**/*.ts', '!src/**/*.test.ts', '!src/**/*.spec.ts', '!src/**/*.d.ts', '!src/**/index.ts'],
+  coverageDirectory: 'coverage',
+  coverageReporters: ['text', 'lcov', 'html'],
+  coverageThreshold: { global: { branches: 70, functions: 70, lines: 70, statements: 70 } },
+  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/cdk.out/'],
+};
+
+module.exports = config;
