@@ -1,1564 +1,2918 @@
-# 🚀 Social Flow Backend - TypeScript/Node.js + AWS# 🚀 Social Flow Backend - TypeScript/Node.js + AWS
+# 🚀 Social Flow Backend – Production-Grade Social Media Platform# 🚀 Social Flow Backend - TypeScript/Node.js + AWS# 🚀 Social Flow Backend - TypeScript/Node.js + AWS
 
 
 
-[![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)<div align="center">
+[![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 
-[![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/)![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)
+[![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/)[![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)<div align="center">
 
-[![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/cdk/)![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue?style=for-the-badge&logo=typescript)
+[![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/cdk/)
 
-[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](https://github.com/features/actions)![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](https://github.com/features/actions)[![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 
-[![Coverage](https://img.shields.io/badge/Coverage-85%25+-success?style=for-the-badge)](https://jestjs.io/)![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)
+[![Coverage](https://img.shields.io/badge/Coverage-85%25+-success?style=for-the-badge)](https://jestjs.io/)
 
-![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)
-
-## 🎉 Production-Ready Social Media Platform Backend![Coverage](https://img.shields.io/badge/Coverage-80%25+-success?style=for-the-badge)
+[![Tests](https://img.shields.io/badge/Tests-272%20Passing-success?style=for-the-badge)](https://jestjs.io/)[![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/)![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)
 
 
 
-> A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.**🎉 Production-Ready Social Media Platform Backend - Complete & Fully Tested**
+> **A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.**[![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/cdk/)![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue?style=for-the-badge&logo=typescript)
 
 
 
-**Quick Links:** [Features](#features) • [Quick Start](#getting-started) • [Documentation](./docs/) • [Architecture](#architecture) • [API Docs](#api-documentation)A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.
+**Quick Links:** [Features](#features) • [Architecture](#architecture) • [Getting Started](#getting-started) • [Documentation](./docs/) • [API Reference](./docs/API_ENDPOINTS.md)[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](https://github.com/features/actions)![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)
 
 
 
----[Features](#-features) • [Quick Start](#-getting-started) • [Documentation](#-documentation) • [Architecture](#-architecture) • [API Docs](#-api-documentation)
+---[![Coverage](https://img.shields.io/badge/Coverage-85%25+-success?style=for-the-badge)](https://jestjs.io/)![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)
 
 
 
-## 📋 Table of Contents</div>
+## 📋 Table of Contents![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)
 
 
 
-- [Overview](#overview)---
+- [Overview](#overview)## 🎉 Production-Ready Social Media Platform Backend![Coverage](https://img.shields.io/badge/Coverage-80%25+-success?style=for-the-badge)
+
+- [What Makes It Special](#what-makes-it-special)
 
 - [Architecture](#architecture)
 
+- [Features](#features)
+
+- [Technology Stack](#technology-stack)> A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.**🎉 Production-Ready Social Media Platform Backend - Complete & Fully Tested**
+
+- [Project Structure](#project-structure)
+
+- [Prerequisites](#prerequisites)
+
+- [Getting Started](#getting-started)
+
+- [Environment Setup](#environment-setup)**Quick Links:** [Features](#features) • [Quick Start](#getting-started) • [Documentation](./docs/) • [Architecture](#architecture) • [API Docs](#api-documentation)A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.
+
+- [Development Workflow](#development-workflow)
+
+- [Testing](#testing)
+
+- [Deployment](#deployment)
+
+- [API Documentation](#api-documentation)---[Features](#-features) • [Quick Start](#-getting-started) • [Documentation](#-documentation) • [Architecture](#-architecture) • [API Docs](#-api-documentation)
+
+- [Observability & Monitoring](#observability--monitoring)
+
+- [Documentation](#documentation)
+
+- [Contributing](#contributing)
+
+- [License](#license)## 📋 Table of Contents</div>
+
+- [Support](#support)
+
+
+
+---
+
+- [Overview](#overview)---
+
+## 🎯 Overview
+
+- [Architecture](#architecture)
+
+**Social Flow** is a production-grade, enterprise-ready backend built with **TypeScript**, **Node.js 20+**, and **25+ AWS services**. It implements **Clean Architecture** principles with a hexagonal design pattern, ensuring maximum maintainability, testability, and scalability.
+
 - [Features](#features)## 📋 Table of Contents
+
+This platform combines the best features of major social media platforms:
 
 - [Tech Stack](#tech-stack)
 
-- [Project Structure](#project-structure)- [Overview](#-overview)
+- 🎥 **YouTube-style** video platform with multi-quality streaming
 
-- [Prerequisites](#prerequisites)- [Architecture](#-architecture)
+- 🐦 **Twitter-style** social feeds with real-time updates- [Project Structure](#project-structure)- [Overview](#-overview)
+
+- 📡 **Twitch-style** live streaming with interactive features
+
+- 🤖 **AI-powered** content moderation and recommendations- [Prerequisites](#prerequisites)- [Architecture](#-architecture)
+
+- 💰 **Complete monetization** with subscriptions and payments
 
 - [Getting Started](#getting-started)- [Features](#-features)
 
+### What Makes It Special
+
 - [Environment Setup](#environment-setup)- [Tech Stack](#-tech-stack)
 
-- [Development](#development)- [Project Structure](#-project-structure)
+- ✅ **Clean Architecture**: Domain-Driven Design (DDD) with CQRS patterns
 
-- [Testing](#testing)- [Prerequisites](#-prerequisites)
+- ✅ **Type Safety**: Strict TypeScript with comprehensive type coverage- [Development](#development)- [Project Structure](#-project-structure)
 
-- [Deployment](#deployment)- [Getting Started](#-getting-started)
+- ✅ **AWS Native**: Leverages 25+ AWS managed services for scalability
 
-- [API Documentation](#api-documentation)- [Environment Setup](#-environment-setup)
+- ✅ **Event-Driven**: Async workflows with SQS, SNS, and EventBridge- [Testing](#testing)- [Prerequisites](#-prerequisites)
 
-- [Observability](#observability)- [Development](#-development)
+- ✅ **Serverless-First**: Auto-scaling Lambda functions
 
-- [Documentation](#documentation)- [Testing](#-testing)
+- ✅ **Observable**: Built-in logging, metrics, and distributed tracing- [Deployment](#deployment)- [Getting Started](#-getting-started)
 
-- [License](#license)- [Deployment](#-deployment)
+- ✅ **Tested**: 272 tests with 85%+ code coverage
 
-- [API Documentation](#-api-documentation)
+- ✅ **Secure**: Bank-level security with OAuth 2.0, 2FA, JWT encryption- [API Documentation](#api-documentation)- [Environment Setup](#-environment-setup)
 
----- [AWS Services](#-aws-services)
 
-- [Observability](#-observability)
 
-## 🎯 Overview
+---- [Observability](#observability)- [Development](#-development)
 
----
 
-This is a **production-grade, enterprise-ready backend** built with **TypeScript, Node.js 20+, AWS Amplify CLI, and CDK**. It implements clean architecture principles with a hexagonal design, ensuring maintainability, testability, and scalability.
 
-## 🎯 Overview
+## 🏗️ Architecture- [Documentation](#documentation)- [Testing](#-testing)
 
-### What Makes It Special?
 
-This is a **production-grade, enterprise-ready backend** built with **TypeScript, Node.js 20+, AWS Amplify CLI, and CDK**. It implements clean architecture principles with a hexagonal design, ensuring maintainability, testability, and scalability.
 
-- 🎥 **Advanced Video Platform**: Multi-quality streaming, live broadcasting, adaptive bitrate
+### Layered Clean Architecture- [License](#license)- [Deployment](#-deployment)
 
-- 🤖 **23 AI/ML Models**: Content moderation, video analysis, recommendations, sentiment analysis, trend prediction### **What Makes It Special?**
 
-- 🧠 **8 Recommendation Algorithms**: Collaborative, content-based, transformers, neural CF, graph-based, smart bandit
 
-- 💰 **Complete Monetization**: Subscriptions, ads, creator payouts, donations- 🎥 **Advanced Video Platform**: Multi-quality streaming, live broadcasting, adaptive bitrate
+```text- [API Documentation](#-api-documentation)
 
-- 🔄 **Real-Time Features**: WebSocket support, live streaming, instant notifications- 🤖 **23 AI/ML Models**: Content moderation, video analysis, recommendations, sentiment analysis, trend prediction
+┌─────────────────────────────────────────────────────────┐
 
-- 🏗️ **Clean Architecture**: DDD, CQRS patterns, domain-driven design- 🧠 **8 Recommendation Algorithms**: Collaborative, content-based, transformers, neural CF, graph-based, smart bandit
+│              INTERFACES LAYER                           │---- [AWS Services](#-aws-services)
 
-- 📊 **Enterprise-Grade**: Comprehensive analytics, monitoring, observability- 💰 **Complete Monetization**: Subscriptions, ads, creator payouts, donations
+│  GraphQL (AppSync) | REST (API Gateway) | Events (S3)   │
 
-- 🔒 **Bank-Level Security**: OAuth 2.0, 2FA, JWT, encryption at rest/transit- 🔄 **Real-Time Features**: WebSocket support, live streaming, instant notifications
+└───────────────────────┬─────────────────────────────────┘- [Observability](#-observability)
 
-- 🏗️ **Clean Architecture**: DDD, CQRS patterns, domain-driven design
+                        │
 
-### Platform Vision- 📊 **Enterprise-Grade**: Comprehensive analytics, monitoring, observability
+┌───────────────────────▼─────────────────────────────────┐## 🎯 Overview
 
-- 🔒 **Bank-Level Security**: OAuth 2.0, 2FA, JWT, encryption at rest/transit
+│              APPLICATION LAYER                          │
 
-A social media platform combining:
+│   Use Cases | Services | DTOs | Validators              │---
 
----
+└───────────────────────┬─────────────────────────────────┘
 
-- **Short & long-form videos** (YouTube-style)
+                        │This is a **production-grade, enterprise-ready backend** built with **TypeScript, Node.js 20+, AWS Amplify CLI, and CDK**. It implements clean architecture principles with a hexagonal design, ensuring maintainability, testability, and scalability.
 
-- **Real-time social feeds** (Twitter-style)## ✨ **Key Features**
+┌───────────────────────▼─────────────────────────────────┐
 
-- **Live streaming** (Twitch-style)
+│              DOMAIN LAYER                               │## 🎯 Overview
 
-- **AI-powered recommendations**### 🎯 **Core Platform**
+│   Entities | Value Objects | Domain Services | Rules    │
 
-- **Advanced moderation**
+└───────────────────────┬─────────────────────────────────┘### What Makes It Special?
 
-- **Real-time notifications**#### **👤 User Management & Authentication**
+                        │
+
+┌───────────────────────▼─────────────────────────────────┐This is a **production-grade, enterprise-ready backend** built with **TypeScript, Node.js 20+, AWS Amplify CLI, and CDK**. It implements clean architecture principles with a hexagonal design, ensuring maintainability, testability, and scalability.
+
+│              INFRASTRUCTURE LAYER                       │
+
+│   DynamoDB | S3 | Redis | SQS | ML Services | Auth      │- 🎥 **Advanced Video Platform**: Multi-quality streaming, live broadcasting, adaptive bitrate
+
+└─────────────────────────────────────────────────────────┘
+
+```- 🤖 **23 AI/ML Models**: Content moderation, video analysis, recommendations, sentiment analysis, trend prediction### **What Makes It Special?**
+
+
+
+### Data Flow Architecture- 🧠 **8 Recommendation Algorithms**: Collaborative, content-based, transformers, neural CF, graph-based, smart bandit
+
+
+
+```text- 💰 **Complete Monetization**: Subscriptions, ads, creator payouts, donations- 🎥 **Advanced Video Platform**: Multi-quality streaming, live broadcasting, adaptive bitrate
+
+┌──────────┐     ┌──────────┐     ┌─────────┐     ┌──────────┐
+
+│  Client  │────▶│ CloudFront│────▶│AppSync/ │────▶│  Lambda  │- 🔄 **Real-Time Features**: WebSocket support, live streaming, instant notifications- 🤖 **23 AI/ML Models**: Content moderation, video analysis, recommendations, sentiment analysis, trend prediction
+
+│  (Web/   │     │   (CDN)   │     │API GTW  │     │Functions │
+
+│  Mobile) │     └──────────┘     └─────────┘     └─────┬────┘- 🏗️ **Clean Architecture**: DDD, CQRS patterns, domain-driven design- 🧠 **8 Recommendation Algorithms**: Collaborative, content-based, transformers, neural CF, graph-based, smart bandit
+
+└──────────┘                                             │
+
+                                                         │- 📊 **Enterprise-Grade**: Comprehensive analytics, monitoring, observability- 💰 **Complete Monetization**: Subscriptions, ads, creator payouts, donations
+
+              ┌──────────────────────────────────────────┤
+
+              │                                          │- 🔒 **Bank-Level Security**: OAuth 2.0, 2FA, JWT, encryption at rest/transit- 🔄 **Real-Time Features**: WebSocket support, live streaming, instant notifications
+
+              ▼                                          ▼
+
+     ┌─────────────────┐                      ┌──────────────────┐- 🏗️ **Clean Architecture**: DDD, CQRS patterns, domain-driven design
+
+     │   DynamoDB      │                      │  EventBridge     │
+
+     │ (Single-Table)  │                      │  (Event Bus)     │### Platform Vision- 📊 **Enterprise-Grade**: Comprehensive analytics, monitoring, observability
+
+     └─────────────────┘                      └────────┬─────────┘
+
+              │                                        │- 🔒 **Bank-Level Security**: OAuth 2.0, 2FA, JWT, encryption at rest/transit
+
+              │                                        ▼
+
+              │                              ┌─────────────────────┐A social media platform combining:
+
+              │                              │  SQS Queues         │
+
+              │                              │  • Timeline Fanout  │---
+
+              ▼                              │  • Search Index     │
+
+     ┌─────────────────┐                     │  • Notifications    │- **Short & long-form videos** (YouTube-style)
+
+     │  ElastiCache    │                     └─────────────────────┘
+
+     │   (Redis)       │- **Real-time social feeds** (Twitter-style)## ✨ **Key Features**
+
+     └─────────────────┘                      ┌─────────────────────┐
+
+              │                               │  Media Services     │- **Live streaming** (Twitch-style)
+
+              │                               │  • MediaConvert     │
+
+              ▼                               │  • Amazon IVS       │- **AI-powered recommendations**### 🎯 **Core Platform**
+
+     ┌─────────────────┐                     │  • Rekognition      │
+
+     │  OpenSearch     │                     └─────────────────────┘- **Advanced moderation**
+
+     │  (Full-Text)    │
+
+     └─────────────────┘- **Real-time notifications**#### **👤 User Management & Authentication**
+
+```
 
 - JWT-based authentication with refresh tokens
 
+### Single-Table DynamoDB Design
+
 ### Key Differentiators- OAuth2 social login (Google, Facebook, Twitter, GitHub)
+
+Our DynamoDB schema uses a single-table design for optimal performance:
 
 - Two-factor authentication (TOTP/SMS)
 
-- ✅ **Clean Architecture**: Domain-driven design with clear layer separation- Email & phone verification
+```text
 
-- ✅ **Type Safety**: Strict TypeScript with comprehensive type coverage- Multi-device session management
+PK                    SK                          EntityType    GSI1PK           GSI1SK- ✅ **Clean Architecture**: Domain-driven design with clear layer separation- Email & phone verification
 
-- ✅ **AWS Native**: Leverages AWS managed services for scalability- Password breach detection
+──────────────────────────────────────────────────────────────────────────────────────
 
-- ✅ **Observability**: Built-in logging, metrics, and distributed tracing- Account recovery & verification badges
+USER#<userId>         PROFILE                     USER          -                -- ✅ **Type Safety**: Strict TypeScript with comprehensive type coverage- Multi-device session management
 
-- ✅ **Multi-Environment**: Dev, staging, production environments
+USER#<userId>         FOLLOWING#<targetId>        FOLLOW        -                -
 
-- ✅ **Event-Driven**: Async workflows with SQS, SNS, EventBridge#### **🎥 Video Platform**
+USER#<userId>         FOLLOWER#<sourceId>         FOLLOW        -                -- ✅ **AWS Native**: Leverages AWS managed services for scalability- Password breach detection
 
-- ✅ **Serverless-First**: Lambda functions with auto-scaling
+POST#<postId>         METADATA                    POST          POST             <createdAt>
 
-- **Upload & Processing**
+POST#<postId>         COMMENT#<commentId>         COMMENT       -                -- ✅ **Observability**: Built-in logging, metrics, and distributed tracing- Account recovery & verification badges
 
----  - Chunked upload with resumable transfers
+POST#<postId>         REACTION#<userId>           REACTION      -                -
 
-  - Multi-format support (MP4, MOV, AVI, WebM)
+TIMELINE#<userId>     POSTREF#<postId>#<ts>       TIMELINE      -                -- ✅ **Multi-Environment**: Dev, staging, production environments
 
-## 🏗️ Architecture  - Automatic transcoding (240p - 4K)
+HASHTAG#<tag>         POSTREF#<postId>#<ts>       HASHTAG       HASHTAG#<tag>    <createdAt>
 
-  - Thumbnail generation
+VIDEO#<videoId>       METADATA                    VIDEO         USER#<authorId>  <createdAt>- ✅ **Event-Driven**: Async workflows with SQS, SNS, EventBridge#### **🎥 Video Platform**
+
+LIVESTREAM#<id>       METADATA                    LIVESTREAM    -                -
+
+```- ✅ **Serverless-First**: Lambda functions with auto-scaling
+
+
+
+**Access Patterns Supported:**- **Upload & Processing**
+
+
+
+- Get user profile---  - Chunked upload with resumable transfers
+
+- Get user's followers/following
+
+- Get post with comments and reactions  - Multi-format support (MP4, MOV, AVI, WebM)
+
+- Get user's timeline (home feed)
+
+- Get posts by hashtag## 🏗️ Architecture  - Automatic transcoding (240p - 4K)
+
+- Get trending posts
+
+- Get user's videos  - Thumbnail generation
+
+- Get active livestreams
 
 ### Layered Architecture  - Background processing queue
 
+---
 
+
+
+## ✨ Features
 
 ```text- **Streaming & Playback**
 
+### 🎯 Core Platform
+
 ┌─────────────────────────────────────────────────┐  - Adaptive bitrate streaming (HLS/DASH)
+
+#### User Management & Authentication
 
 │         Interfaces (API/GraphQL/Events)         │  - Multiple quality options
 
-│  GraphQL (AppSync) | REST (API Gateway+Lambda)  │  - CDN integration (CloudFront)
+- **Authentication**: JWT-based with refresh tokens (15min access, 30d refresh)
 
-│       DynamoDB Streams | S3 Events              │  - Subtitle & caption support
+- **OAuth2**: Google, Facebook, Twitter, GitHub social login│  GraphQL (AppSync) | REST (API Gateway+Lambda)  │  - CDN integration (CloudFront)
 
-└─────────────────────┬───────────────────────────┘  - Video chapters & timestamps
+- **Multi-Factor**: TOTP/SMS two-factor authentication
 
-                      │  - Offline download (premium)
+- **Verification**: Email & phone verification, verification badges│       DynamoDB Streams | S3 Events              │  - Subtitle & caption support
 
-┌─────────────────────▼───────────────────────────┐
+- **Session Management**: Multi-device sessions with device metadata
 
-│         Application (Use Cases/Services)        │- **Live Streaming**
+- **Security**: Password breach detection, account recovery, session revocation└─────────────────────┬───────────────────────────┘  - Video chapters & timestamps
 
-│   Post Service | User Service | Video Service   │  - Real-time video streaming (AWS IVS)
 
-│  Timeline Fanout | Search Index | Moderation    │  - Live chat via WebSocket
 
-└─────────────────────┬───────────────────────────┘  - Interactive features (polls, Q&A, donations)
+#### Social Networking                      │  - Offline download (premium)
 
-                      │  - Stream recording & DVR
 
-┌─────────────────────▼───────────────────────────┐  - Multi-camera support
 
-│          Domain (Entities/Services)             │
+- **Posts**: Rich text, images, videos, hashtags, mentions, reactions┌─────────────────────▼───────────────────────────┐
 
-│  User | Post | Comment | VideoJob | LiveStream  │#### **📱 Social Networking**
+- **Comments**: Nested threading with infinite depth, reactions on comments
 
-│    Value Objects | Domain Services | Rules      │- Rich text posts with media galleries
+- **Reactions**: Multiple reaction types (like, love, laugh, wow, sad, angry)│         Application (Use Cases/Services)        │- **Live Streaming**
+
+- **Reposting**: Quote posts and simple reposts
+
+- **Hashtags**: Trending topics, hashtag following│   Post Service | User Service | Video Service   │  - Real-time video streaming (AWS IVS)
+
+- **Mentions**: User mentions with notifications
+
+- **Bookmarks**: Save posts for later│  Timeline Fanout | Search Index | Moderation    │  - Live chat via WebSocket
+
+- **Follow System**: Follow/unfollow with follower/following counts
+
+- **Blocking**: User blocking and muting└─────────────────────┬───────────────────────────┘  - Interactive features (polls, Q&A, donations)
+
+
+
+### 🎥 Video Platform                      │  - Stream recording & DVR
+
+
+
+#### Upload & Processing┌─────────────────────▼───────────────────────────┐  - Multi-camera support
+
+
+
+- **Chunked Upload**: Resumable uploads for large files│          Domain (Entities/Services)             │
+
+- **Multi-Format**: MP4, MOV, AVI, WebM, MKV support
+
+- **Transcoding**: Automatic multi-quality (240p, 360p, 480p, 720p, 1080p, 4K)│  User | Post | Comment | VideoJob | LiveStream  │#### **📱 Social Networking**
+
+- **Formats**: HLS and DASH adaptive streaming
+
+- **Thumbnails**: Auto-generation with multiple preview frames│    Value Objects | Domain Services | Rules      │- Rich text posts with media galleries
+
+- **Processing Queue**: Background job queue with retry logic
 
 └─────────────────────┬───────────────────────────┘- Nested comments with threading
 
+#### Streaming & Playback
+
                       │- Reactions & likes system
 
-┌─────────────────────▼───────────────────────────┐- Repost & quote functionality
+- **Adaptive Bitrate**: Automatic quality switching based on bandwidth
 
-│        Infrastructure (Adapters/Ports)          │- Hashtag support & trending topics
+- **CDN Delivery**: CloudFront global content delivery┌─────────────────────▼───────────────────────────┐- Repost & quote functionality
 
-│  DynamoDB | S3 | Redis | SQS | SNS | OpenSearch │- User mentions with notifications
+- **Subtitles**: Support for VTT/SRT caption files
 
-│  MediaConvert | IVS | Personalize | Rekognition │- Content bookmarking/saving
+- **Chapters**: Video chapters with timestamps│        Infrastructure (Adapters/Ports)          │- Hashtag support & trending topics
 
-└─────────────────────────────────────────────────┘- Follow/unfollow system
+- **Speed Control**: Playback speed adjustment (0.5x - 2x)# 🚀 Social Flow Backend – TypeScript/Node.js + AWS
 
-```- User blocking & mutingYou are assisting in completing a production-grade TypeScript Node.js backend: "Social Flow" (hybrid YouTube + Twitter). Stack: Node.js 20+, TypeScript, AWS (AppSync GraphQL + API Gateway REST + Lambda + DynamoDB single-table + S3 + MediaConvert + IVS + OpenSearch + Redis (ElastiCache) + Cognito + SNS + SQS + EventBridge + Personalize + Rekognition + Comprehend + Transcribe + CloudFront + WAF + CloudWatch + X-Ray + Secrets Manager). Clean Architecture (Domain -> Application -> Infrastructure -> Interfaces). Goal: implement missing features, harden security, add comprehensive tests, optimize performance, finalize pipelines.
+- **Offline Mode**: Download for offline viewing (premium feature)│  DynamoDB | S3 | Redis | SQS | SNS | OpenSearch │- User mentions with notifications
 
 
 
-### Single-Table DynamoDB DesignDELIVERABLES (generate or complete):
+#### Live Streaming│  MediaConvert | IVS | Personalize | Rekognition │- Content bookmarking/saving
 
-1. Source files for any missing modules adhering to structure from README.
 
-```text2. Complete domain entities: User, Session, Post, Video, Comment, Reaction, Follow, Notification, Hashtag, FeedItem, Livestream, SubscriptionPlan, BillingEvent, AbuseReport, RecommendationSnapshot.
+
+- **Real-Time**: Low-latency streaming (<3 seconds) via Amazon IVS└─────────────────────────────────────────────────┘- Follow/unfollow system
+
+- **Live Chat**: WebSocket-based real-time chat
+
+- **Interactive**: Polls, Q&A, donations during stream```- User blocking & mutingYou are assisting in completing a production-grade TypeScript Node.js backend: "Social Flow" (hybrid YouTube + Twitter). Stack: Node.js 20+, TypeScript, AWS (AppSync GraphQL + API Gateway REST + Lambda + DynamoDB single-table + S3 + MediaConvert + IVS + OpenSearch + Redis (ElastiCache) + Cognito + SNS + SQS + EventBridge + Personalize + Rekognition + Comprehend + Transcribe + CloudFront + WAF + CloudWatch + X-Ray + Secrets Manager). Clean Architecture (Domain -> Application -> Infrastructure -> Interfaces). Goal: implement missing features, harden security, add comprehensive tests, optimize performance, finalize pipelines.
+
+- **Recording**: Automatic stream recording and DVR
+
+- **Multi-Camera**: Support for multiple camera angles
+
+- **Stream Key**: Secure stream key management### Single-Table DynamoDB DesignDELIVERABLES (generate or complete):
+
+
+
+### 🤖 AI/ML Features1. Source files for any missing modules adhering to structure from README.
+
+
+
+#### Content Moderation
 
 PK                    SK                          EntityType    GSI1PK    GSI1SK        GSI3PK           GSI3SK3. Repositories (interfaces + DynamoDB adapters) using single-table pattern (PK/SK design provided).
 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────4. GraphQL schema (users, auth, posts, comments, reactions, hashtags, feeds, videos, livestream, notifications, recommendations, analytics).
+- **Image Analysis**: NSFW detection, violence, graphic content (Rekognition)
 
-USER#<userId>         PROFILE                     USER          -         -             -                -5. REST endpoints (media workflow, admin, health, internal webhooks, live streaming control).
+- **Video Analysis**: Frame-by-frame content analysis
 
-USER#<userId>         FOLLOWING#<targetId>        FOLLOW        -         -             -                -6. Video pipeline: initiate upload (presigned S3), ingest event -> create MediaConvert job -> store renditions (240p...4K) -> thumbnail gen -> status updates -> CloudFront invalidation -> notification.
+- **Text Moderation**: Toxicity, profanity, hate speech detection (Comprehend)
 
-USER#<userId>         FOLLOWER#<sourceId>         FOLLOW        -         -             -                -7. Live streaming: IVS channel provisioning, start/stop, playback tokens, chat event handling (SQS/WebSocket).
+- **Sentiment Analysis**: Comment sentiment scoring9. Recommendation service:
 
-POST#<postId>         METADATA                    POST          POST      <createdAt>   USER#<authorId>  <createdAt>8. Feeds:
+- **Auto-Moderation**: Automatic content flagging and blocking
 
-POST#<postId>         COMMENT#<commentId>         COMMENT       -         -             -                -   - Home timeline (fused personalized + following + trending).
+- **Manual Review**: Queue for human moderator review### Event-Driven Workflows   - Personalize integration fallback to heuristic blend (recency, engagement, social proximity).
 
-POST#<postId>         REACTION#<userId>           REACTION      -         -             -                -   - Video feed (ranked by watch history, freshness, CTR, diversity).
 
-TIMELINE#<userId>     POSTREF#<postId>#<ts>       TIMELINE      -         -             -                -   - Hashtag feed.
 
-HASHTAG#<tag>         POSTREF#<postId>#<ts>       HASHTAG       HASHTAG#  <createdAt>   -                -   - User profile feed.
+#### Recommendations   - Cold-start strategies for new users & new content.
 
-```   - Pagination: cursor-based (time+ULID) with robust backfill.
 
-9. Recommendation service:
 
-### Event-Driven Workflows   - Personalize integration fallback to heuristic blend (recency, engagement, social proximity).
+- **Collaborative Filtering**: User-user and item-item based```text   - Diversity & repetition suppression.
 
-   - Cold-start strategies for new users & new content.
+- **Content-Based**: Video features, hashtags, categories
 
-```text   - Diversity & repetition suppression.
+- **Neural Collaborative**: Deep learning-based CFUser Upload → S3 Event → EventBridge → Video Ingest λ10. Search indexing (OpenSearch) triggers on post/video publish/update/delete + hashtag fanout.
 
-User Upload → S3 Event → EventBridge → Video Ingest λ10. Search indexing (OpenSearch) triggers on post/video publish/update/delete + hashtag fanout.
+- **Graph-Based**: Social graph proximity recommendations
 
-    → MediaConvert → Completion Event → Transcode Complete λ11. Caching:
+- **Transformer Models**: BERT-based content understanding    → MediaConvert → Completion Event → Transcode Complete λ11. Caching:
 
-    → Update DynamoDB + Invalidate CloudFront + Send Notification   - Redis keys: feed:{userId}:v1, user:profile:{id}, video:meta:{id}, post:meta:{id}, rec:personal:{userId}.
+- **Contextual Bandits**: Multi-armed bandit for exploration
+
+- **Cold Start**: Strategies for new users and new content    → Update DynamoDB + Invalidate CloudFront + Send Notification   - Redis keys: feed:{userId}:v1, user:profile:{id}, video:meta:{id}, post:meta:{id}, rec:personal:{userId}.
+
+- **Diversity**: Repetition suppression, category diversity
 
 ```   - Invalidation strategy & TTL table.
 
+#### Video Analysis
+
 12. Rate limiting & abuse controls:
 
----   - Sliding window + token bucket (Redis LUA) for auth, posting, comments, reactions, search.
+- **Object Detection**: Automatic labeling and tagging
 
-   - Adaptive penalty for abusive spikes.
+- **Face Recognition**: Celebrity detection, face tracking---   - Sliding window + token bucket (Redis LUA) for auth, posting, comments, reactions, search.
 
-## ✨ Features13. Security:
+- **Scene Detection**: Scene boundaries and keyframes
 
-   - Cognito + Google OAuth (federation) + optional TOTP MFA.
+- **Text Extraction**: OCR from video frames   - Adaptive penalty for abusive spikes.
 
-### Core Features   - Signed JWT (access 15m, refresh 30d rotation).
+- **Audio Transcription**: Speech-to-text with timestamps (Transcribe)### Core Features   - Signed JWT (access 15m, refresh 30d rotation).
 
-   - Session store with device metadata + revocation.
+- **Language Detection**: Multi-language support   - Session store with device metadata + revocation.
 
-- ✅ **GraphQL API** (AppSync) - Real-time subscriptions, optimistic UI   - Input sanitation (HTML, hashtags, mentions).
 
-- ✅ **REST API** (API Gateway + Lambda) - Media workflows, admin operations   - Media validation (MIME, size, duration).
 
-- ✅ **User Authentication** (Cognito) - JWT, MFA, social login   - Principle of least privilege (IAM policies stubs).
+### 🔔 Notifications- ✅ **GraphQL API** (AppSync) - Real-time subscriptions, optimistic UI   - Input sanitation (HTML, hashtags, mentions).
 
-- ✅ **Post Management** - Text, images, videos, hashtags, mentions   - Content moderation pipeline (Rekognition, Comprehend toxicity, block decisions).
 
-- ✅ **Social Graph** - Follow/unfollow, timelines, reactions14. Notifications engine:
+
+**21+ Notification Types:**
 
 - ✅ **Comments** - Nested threading, reactions   - Types: follow, mention, reply, reaction, video_published, livestream_start, recommendation_digest.
 
-- ✅ **Search** (OpenSearch) - Full-text search, autocomplete, hashtags   - Batch digest generator.
+- New follower- ✅ **Notifications** - Real-time, 21+ notification types15. Analytics events (Kinesis Firehose stub): impression, view_start, view_complete, like, repost, follow, search_query.
 
-- ✅ **Notifications** - Real-time, 21+ notification types15. Analytics events (Kinesis Firehose stub): impression, view_start, view_complete, like, repost, follow, search_query.
+- Post like/reaction
 
-- ✅ **Analytics** - User engagement, post metrics, trending16. Observability:
+- Comment on post### 👤 User Management & Authentication   - Metrics abstraction (custom dimensions).
 
-   - Pino logger wrapper (correlationId).
+- Comment reply
 
-### 👤 User Management & Authentication   - Metrics abstraction (custom dimensions).
+- Mention in post/comment- OAuth2 social login (Google, Facebook, Twitter, GitHub)   - DomainError, ValidationError, AuthError, RateLimitError, NotFoundError, ConflictError.
 
-   - Tracing decorators for use-cases & repository calls.
+- Video published- Two-factor authentication (TOTP/SMS)   - Unified API error translator (GraphQL + REST).
 
-- JWT-based authentication with refresh tokens17. Error model:
+- Livestream started
 
-- OAuth2 social login (Google, Facebook, Twitter, GitHub)   - DomainError, ValidationError, AuthError, RateLimitError, NotFoundError, ConflictError.
+- Donation received- Email & phone verification18. Validation schemas (Zod) for all inbound DTOs.
 
-- Two-factor authentication (TOTP/SMS)   - Unified API error translator (GraphQL + REST).
+- Subscription expiring
 
-- Email & phone verification18. Validation schemas (Zod) for all inbound DTOs.
+- Content moderation- Multi-device session management19. Migration/seed scripts (users, posts, videos, hashtags).
 
-- Multi-device session management19. Migration/seed scripts (users, posts, videos, hashtags).
+- Achievement unlocked
 
 - Password breach detection20. Background jobs (SQS handlers):
 
+**Delivery Channels:**
+
 - Account recovery & verification badges   - timeline-fanout
 
-   - search-index
+- In-app real-time (WebSocket)
 
-### 🎥 Video Platform   - recommendation-refresh
+- Push notifications (SNS)   - search-index
 
-   - notification-dispatch
+- Email digests
 
-#### Upload & Processing   - moderation-review
+- SMS (urgent only)### 🎥 Video Platform   - recommendation-refresh
 
-21. EventBridge detail-types & payload contracts (versioned).
 
-- Chunked upload with resumable transfers22. Testing:
 
-- Multi-format support (MP4, MOV, AVI, WebM)   - Unit: 95%+ critical logic (entities, services, ranking).
+### 📊 Analytics   - notification-dispatch
 
-- Automatic transcoding (240p - 4K)   - Integration: auth flow, posting, feed assembly, video pipeline (mock MediaConvert), recommendation fallback.
 
-- Thumbnail generation   - Contract tests: GraphQL & REST schemas.
 
-- Background processing queue   - Property-based tests: feed pagination invariants (no dupes, stable ordering).
+- **User Engagement**: Views, likes, comments, shares, watch time#### Upload & Processing   - moderation-review
 
-   - Fuzz tests: validator robustness (malformed inputs).
+- **Post Performance**: Impressions, reach, engagement rate
+
+- **Video Metrics**: Views, completion rate, retention curve21. EventBridge detail-types & payload contracts (versioned).
+
+- **Trending**: Real-time trending calculation
+
+- **Demographics**: Age, location, device analytics- Chunked upload with resumable transfers22. Testing:
+
+- **A/B Testing**: Experiment framework for features
+
+
+
+### 💰 Monetization- Automatic transcoding (240p - 4K)   - Integration: auth flow, posting, feed assembly, video pipeline (mock MediaConvert), recommendation fallback.
+
+
+
+- **Subscriptions**: Tiered plans with Stripe integration- Thumbnail generation   - Contract tests: GraphQL & REST schemas.
+
+- **Ads**: Pre-roll, mid-roll, display ads
+
+- **Creator Payouts**: Revenue sharing for content creators- Background processing queue   - Property-based tests: feed pagination invariants (no dupes, stable ordering).
+
+- **Donations**: Viewer-to-creator tipping
+
+- **Premium Features**: Ad-free, offline, HD streaming   - Fuzz tests: validator robustness (malformed inputs).
+
+- **Channel Memberships**: Exclusive perks for subscribers
 
 #### Streaming & Playback   - Load test stubs (k6) for feed latency & publish throughput.
 
+---
+
    - Security tests: rate limiting, replay attack attempt, JWT tamper.
+
+## 🛠️ Technology Stack
 
 - Adaptive bitrate streaming (HLS/DASH)23. Performance targets (document as constants + metrics):
 
+### Core Technologies
+
 - Multiple quality options   - P95 feed assembly < 180ms (warm).
 
-- CDN integration (CloudFront)   - P99 write path (create post) < 220ms.
+| Technology | Version | Purpose |
 
-- Subtitle & caption support   - Video publish pipeline median < 3m (4K).
+|------------|---------|---------|- CDN integration (CloudFront)   - P99 write path (create post) < 220ms.
 
-- Video chapters & timestamps24. Edge cases list (implement handling):
+| **Node.js** | 20+ | Runtime environment |
+
+| **TypeScript** | 5.3+ | Type-safe development |- Subtitle & caption support   - Video publish pipeline median < 3m (4K).
+
+| **pnpm** | 8.15+ | Fast, efficient package manager |
+
+| **AWS Amplify CLI** | 12+ | Managed backend infrastructure |- Video chapters & timestamps24. Edge cases list (implement handling):
+
+| **AWS CDK** | 2.120+ | Custom infrastructure as code |
 
 - Offline download (premium)   - Deleted author content lingering in feeds.
 
-   - Race: simultaneous reactions same user/post.
+### AWS Services (25+)
 
-#### Live Streaming   - Partial transcoding failure (auto retry up to N).
 
-   - Orphaned uploads (cleanup TTL).
 
-- Real-time video streaming (AWS IVS)   - Hashtag normalization (case + Unicode).
+| Category | Services | Purpose |#### Live Streaming   - Partial transcoding failure (auto retry up to N).
 
-- Live chat via WebSocket   - Replay protection (nonce / jti in refresh token).
+|----------|----------|---------|
 
-- Interactive features (polls, Q&A, donations)   - Cold cache stampede (single-flight lock).
+| **API** | AppSync, API Gateway | GraphQL & REST APIs |
 
-- Stream recording & DVR   - Feed backfill when follow added mid-window.
+| **Compute** | Lambda | Serverless functions |
 
-- Multi-camera support   - Personalize outage fallback path metric flag.
+| **Database** | DynamoDB | NoSQL data store |- Multi-camera support   - Personalize outage fallback path metric flag.
 
-25. Code style: strict TS, no implicit any, eslint config (import/order, sonar best practices), absolute imports via tsconfig paths.
+| **Storage** | S3 | Object storage for media |
 
-### 📱 Social Networking26. Provide incremental commits suggestions (logical grouping).
+| **Cache** | ElastiCache (Redis) | High-speed caching |25. Code style: strict TS, no implicit any, eslint config (import/order, sonar best practices), absolute imports via tsconfig paths.
 
-27. Provide any missing package.json scripts (build, lint, type-check, test:unit, test:integration, test:watch, seed, localstack:start, coverage, cdk:deploy).
+| **Search** | OpenSearch | Full-text search engine |
 
-- Rich text posts with media galleries28. Provide SECURITY.md and high-level threat model summary.
+| **Media** | MediaConvert, IVS | Video processing & streaming |### 📱 Social Networking26. Provide incremental commits suggestions (logical grouping).
 
-- Nested comments with threading29. Provide README deltas for newly added advanced functionality.
+| **Auth** | Cognito | User authentication |
+
+| **Messaging** | SQS, SNS, EventBridge | Async messaging & events |27. Provide any missing package.json scripts (build, lint, type-check, test:unit, test:integration, test:watch, seed, localstack:start, coverage, cdk:deploy).
+
+| **AI/ML** | Personalize, Rekognition, Comprehend, Transcribe | ML services |
+
+| **Monitoring** | CloudWatch, X-Ray | Logging, metrics, tracing |- Rich text posts with media galleries28. Provide SECURITY.md and high-level threat model summary.
+
+| **CDN** | CloudFront | Content delivery |
+
+| **Security** | WAF, Shield, Secrets Manager | Security & secrets |- Nested comments with threading29. Provide README deltas for newly added advanced functionality.
+
+| **Analytics** | Kinesis Firehose | Real-time analytics |
 
 - Reactions & likes system
 
+### Development Tools
+
 - Repost & quote functionalityINSTRUCTIONS FOR GENERATION:
 
-- Hashtag support & trending topics- Use functional core / imperative shell.
+| Tool | Purpose |
 
-- User mentions with notifications- Keep business logic pure & testable.
+|------|---------|- Hashtag support & trending topics- Use functional core / imperative shell.
 
-- Content bookmarking/saving- Avoid over-coupling AWS SDK calls inside domain layer (use adapters).
+| **ESLint** | Code linting |
 
-- Follow/unfollow system- Prefer async/await; no unhandled promises.
+| **Prettier** | Code formatting |- User mentions with notifications- Keep business logic pure & testable.
 
-- User blocking & muting- Return idempotent handlers (safe retries).
+| **Husky** | Git hooks |
 
-- Provide code in TypeScript with explicit types.
+| **Jest** | Unit & integration testing |- Content bookmarking/saving- Avoid over-coupling AWS SDK calls inside domain layer (use adapters).
 
-### 🤖 AI/ML Features- Keep files small & cohesive.
+| **Playwright** | End-to-end testing |
 
-- Add TODO comments only where external service config is required.
+| **k6** | Performance & load testing |- Follow/unfollow system- Prefer async/await; no unhandled promises.
 
-- ✅ **Content Moderation** (Rekognition + Comprehend) - NSFW, toxicity, violence- For large sections output in batches if necessary.
+| **LocalStack** | Local AWS emulation |
 
-- ✅ **Video Analysis** (Rekognition) - Labels, faces, objects
+| **Docker** | Containerization |- User blocking & muting- Return idempotent handlers (safe retries).
 
-- ✅ **Recommendations** (Personalize) - Personalized feeds, collaborative filteringSTART NOW by:
 
-- ✅ **Sentiment Analysis** (Comprehend) - Comment sentiment, emotion detection1. Listing gaps vs current README.
 
-- ✅ **Transcription** (Transcribe) - Auto-captions, subtitles2. Proposing a prioritized implementation roadmap (milestones).
+---- Provide code in TypeScript with explicit types.
 
-3. Scaffolding missing critical interfaces & base entities.
 
-### 🔒 Security & InfrastructureThen proceed through the list systematically.You are assisting in completing a production-grade TypeScript Node.js backend: "Social Flow" (hybrid YouTube + Twitter). Stack: Node.js 20+, TypeScript, AWS (AppSync GraphQL + API Gateway REST + Lambda + DynamoDB single-table + S3 + MediaConvert + IVS + OpenSearch + Redis (ElastiCache) + Cognito + SNS + SQS + EventBridge + Personalize + Rekognition + Comprehend + Transcribe + CloudFront + WAF + CloudWatch + X-Ray + Secrets Manager). Clean Architecture (Domain -> Application -> Infrastructure -> Interfaces). Goal: implement missing features, harden security, add comprehensive tests, optimize performance, finalize pipelines.
 
+## 📁 Project Structure### 🤖 AI/ML Features- Keep files small & cohesive.
 
 
-- ✅ **Multi-Environment** - Dev, staging, productionDELIVERABLES (generate or complete):
 
-- ✅ **Auto-Scaling** - Lambda, DynamoDB, ElastiCache1. Source files for any missing modules adhering to structure from README.
+```text- Add TODO comments only where external service config is required.
 
-- ✅ **Caching** (Redis) - Timeline, recommendations, rate limiting2. Complete domain entities: User, Session, Post, Video, Comment, Reaction, Follow, Notification, Hashtag, FeedItem, Livestream, SubscriptionPlan, BillingEvent, AbuseReport, RecommendationSnapshot.
-
-- ✅ **CDN** (CloudFront) - Global content delivery3. Repositories (interfaces + DynamoDB adapters) using single-table pattern (PK/SK design provided).
-
-- ✅ **Queue Processing** (SQS) - Timeline fanout, media processing4. GraphQL schema (users, auth, posts, comments, reactions, hashtags, feeds, videos, livestream, notifications, recommendations, analytics).
-
-- ✅ **Pub/Sub** (SNS) - Event broadcasting, notifications5. REST endpoints (media workflow, admin, health, internal webhooks, live streaming control).
-
-- ✅ **Monitoring** (CloudWatch + X-Ray) - Logs, metrics, traces6. Video pipeline: initiate upload (presigned S3), ingest event -> create MediaConvert job -> store renditions (240p...4K) -> thumbnail gen -> status updates -> CloudFront invalidation -> notification.
-
-- ✅ **Security** (WAF) - Rate limiting, bot protection7. Live streaming: IVS channel provisioning, start/stop, playback tokens, chat event handling (SQS/WebSocket).
-
-8. Feeds:
-
----   - Home timeline (fused personalized + following + trending).
-
-   - Video feed (ranked by watch history, freshness, CTR, diversity).
-
-## 🛠️ Tech Stack   - Hashtag feed.
-
-   - User profile feed.
-
-### Core Technologies   - Pagination: cursor-based (time+ULID) with robust backfill.
-
-9. Recommendation service:
-
-| Technology | Version | Purpose |   - Personalize integration fallback to heuristic blend (recency, engagement, social proximity).
-
-|------------|---------|---------|   - Cold-start strategies for new users & new content.
-
-| **Node.js** | 20+ | Runtime environment |   - Diversity & repetition suppression.
-
-| **TypeScript** | 5.3+ | Type-safe development |10. Search indexing (OpenSearch) triggers on post/video publish/update/delete + hashtag fanout.
-
-| **pnpm** | 8+ | Fast package manager |11. Caching:
-
-| **AWS Amplify CLI** | 12+ | Backend infrastructure |   - Redis keys: feed:{userId}:v1, user:profile:{id}, video:meta:{id}, post:meta:{id}, rec:personal:{userId}.
-
-| **AWS CDK** | 2.120+ | Custom infrastructure |   - Invalidation strategy & TTL table.
-
-12. Rate limiting & abuse controls:
-
-### AWS Services   - Sliding window + token bucket (Redis LUA) for auth, posting, comments, reactions, search.
-
-   - Adaptive penalty for abusive spikes.
-
-| Service | Purpose |13. Security:
-
-|---------|---------|   - Cognito + Google OAuth (federation) + optional TOTP MFA.
-
-| **Cognito** | Authentication & authorization |   - Signed JWT (access 15m, refresh 30d rotation).
-
-| **AppSync** | GraphQL API with real-time subscriptions |   - Session store with device metadata + revocation.
-
-| **API Gateway** | REST API endpoints |   - Input sanitation (HTML, hashtags, mentions).
-
-| **Lambda** | Serverless compute |   - Media validation (MIME, size, duration).
-
-| **DynamoDB** | NoSQL database (single-table design) |   - Principle of least privilege (IAM policies stubs).
-
-| **S3** | Object storage for media |   - Content moderation pipeline (Rekognition, Comprehend toxicity, block decisions).
-
-| **MediaConvert** | Video transcoding |14. Notifications engine:
-
-| **Amazon IVS** | Live streaming |   - Types: follow, mention, reply, reaction, video_published, livestream_start, recommendation_digest.
-
-| **OpenSearch** | Full-text search |   - Batch digest generator.
-
-| **ElastiCache (Redis)** | High-performance caching |15. Analytics events (Kinesis Firehose stub): impression, view_start, view_complete, like, repost, follow, search_query.
-
-| **Amazon Personalize** | ML-powered recommendations |16. Observability:
-
-| **Rekognition** | Image/video analysis |   - Pino logger wrapper (correlationId).
-
-| **Comprehend** | NLP & sentiment analysis |   - Metrics abstraction (custom dimensions).
-
-| **Transcribe** | Speech-to-text |   - Tracing decorators for use-cases & repository calls.
-
-| **SQS** | Message queues |17. Error model:
-
-| **SNS** | Pub/sub messaging |   - DomainError, ValidationError, AuthError, RateLimitError, NotFoundError, ConflictError.
-
-| **EventBridge** | Event bus |   - Unified API error translator (GraphQL + REST).
-
-| **Kinesis** | Real-time data streaming |18. Validation schemas (Zod) for all inbound DTOs.
-
-| **CloudWatch** | Logging & metrics |19. Migration/seed scripts (users, posts, videos, hashtags).
-
-| **X-Ray** | Distributed tracing |20. Background jobs (SQS handlers):
-
-| **CloudFront** | CDN |   - timeline-fanout
-
-| **WAF** | Web application firewall |   - search-index
-
-| **Secrets Manager** | Secrets management |   - recommendation-refresh
-
-   - notification-dispatch
-
-### Development Tools   - moderation-review
-
-21. EventBridge detail-types & payload contracts (versioned).
-
-- **ESLint + Prettier** - Code quality & formatting22. Testing:
-
-- **Husky** - Git hooks   - Unit: 95%+ critical logic (entities, services, ranking).
-
-- **Jest** - Testing framework (272 tests, 85%+ coverage)   - Integration: auth flow, posting, feed assembly, video pipeline (mock MediaConvert), recommendation fallback.
-
-- **Playwright** - E2E testing   - Contract tests: GraphQL & REST schemas.
-
-- **k6** - Performance testing   - Property-based tests: feed pagination invariants (no dupes, stable ordering).
-
-- **LocalStack** - Local AWS emulation   - Fuzz tests: validator robustness (malformed inputs).
-
-- **Docker** - Containerization   - Load test stubs (k6) for feed latency & publish throughput.
-
-   - Security tests: rate limiting, replay attack attempt, JWT tamper.
-
----23. Performance targets (document as constants + metrics):
-
-   - P95 feed assembly < 180ms (warm).
-
-## 📁 Project Structure   - P99 write path (create post) < 220ms.
-
-   - Video publish pipeline median < 3m (4K).
-
-```text24. Edge cases list (implement handling):
-
-social-flow-node-backend/   - Deleted author content lingering in feeds.
-
-├── amplify/                      # Amplify configuration   - Race: simultaneous reactions same user/post.
-
-│   ├── backend/   - Partial transcoding failure (auto retry up to N).
-
-│   │   ├── api/                  # GraphQL API (AppSync)   - Orphaned uploads (cleanup TTL).
-
-│   │   │   └── socialflow/   - Hashtag normalization (case + Unicode).
-
-│   │   │       ├── schema.graphql   - Replay protection (nonce / jti in refresh token).
-
-│   │   │       └── resolvers/    # Custom VTL/JS resolvers   - Cold cache stampede (single-flight lock).
-
-│   │   ├── auth/                 # Cognito configuration   - Feed backfill when follow added mid-window.
-
-│   │   ├── storage/              # S3 buckets   - Personalize outage fallback path metric flag.
-
-│   │   └── function/             # Amplify Lambda functions25. Code style: strict TS, no implicit any, eslint config (import/order, sonar best practices), absolute imports via tsconfig paths.
-
-│   └── team-provider-info.json   # Environment config26. Provide incremental commits suggestions (logical grouping).
-
-│27. Provide any missing package.json scripts (build, lint, type-check, test:unit, test:integration, test:watch, seed, localstack:start, coverage, cdk:deploy).
-
-├── infrastructure/               # CDK infrastructure28. Provide SECURITY.md and high-level threat model summary.
-
-│   ├── bin/29. Provide README deltas for newly added advanced functionality.
-
-│   │   └── app.ts                # CDK app entry
-
-│   ├── stacks/INSTRUCTIONS FOR GENERATION:
-
-│   │   ├── media-stack.ts        # MediaConvert + video pipeline- Use functional core / imperative shell.
-
-│   │   ├── search-stack.ts       # OpenSearch domain- Keep business logic pure & testable.
-
-│   │   └── ...                   # Other CDK stacks- Avoid over-coupling AWS SDK calls inside domain layer (use adapters).
-
-│   └── cdk.json- Prefer async/await; no unhandled promises.
-
-│- Return idempotent handlers (safe retries).
-
-├── src/- Provide code in TypeScript with explicit types.
-
-│   ├── config/                   # Configuration management- Keep files small & cohesive.
-
-│   │   └── index.ts              # Environment config with Zod validation- Add TODO comments only where external service config is required.
-
-│   │- For large sections output in batches if necessary.
-
-│   ├── domain/                   # Domain layer (business logic)
-
-│   │   ├── entities/             # Domain entitiesSTART NOW by:
-
-│   │   │   └── index.ts          # User, Post, Comment, etc.1. Listing gaps vs current README.
-
-│   │   ├── repositories/         # Repository interfaces (ports)2. Proposing a prioritized implementation roadmap (milestones).
-
-│   │   │   └── index.ts3. Scaffolding missing critical interfaces & base entities.
-
-│   │   └── services/             # Domain servicesThen proceed through the list systematically.
-
-│   │       └── index.ts
-
-│   │
-
-│   ├── application/              # Application layer (use cases)### Platform Vision
-
-│   │   ├── use-cases/
-
-│   │   │   ├── create-post.tsA social media platform combining:
-
-│   │   │   ├── follow-user.ts- **Short & long-form videos** (YouTube-style)
-
-│   │   │   └── upload-video.ts- **Real-time social feeds** (Twitter-style)
-
-│   │   ├── services/             # Application services- **Live streaming** (Twitch-style)
-
-│   │   │   ├── post-service.ts- **AI-powered recommendations**
-
-│   │   │   ├── user-service.ts- **Advanced moderation**
-
-│   │   │   └── video-service.ts- **Real-time notifications**
-
-│   │   └── container.ts          # Dependency injection
-
-│   │### Key Differentiators
-
-│   ├── infrastructure/           # Infrastructure layer (adapters)
-
-│   │   ├── persistence/✅ **Clean Architecture**: Domain-driven design with clear layer separation  
-
-│   │   │   └── dynamodb-repository.ts✅ **Type Safety**: Strict TypeScript with comprehensive type coverage  
-
-│   │   ├── storage/✅ **AWS Native**: Leverages AWS managed services for scalability  
-
-│   │   │   └── s3-storage.ts✅ **Observability**: Built-in logging, metrics, and distributed tracing  
-
-│   │   ├── cache/✅ **Multi-Environment**: Dev, staging, production environments  
-
-│   │   │   └── redis-cache.ts✅ **Event-Driven**: Async workflows with SQS, SNS, EventBridge  
-
-│   │   ├── search/✅ **Serverless-First**: Lambda functions with auto-scaling  
-
-│   │   │   └── opensearch-client.ts
-
-│   │   ├── media/---
-
-│   │   │   ├── mediaconvert-service.ts
-
-│   │   │   └── ivs-service.ts## 🏗️ Architecture
-
-│   │   └── ml/
-
-│   │       ├── personalize-service.ts### Layered Architecture
-
-│   │       ├── rekognition-service.ts
-
-│   │       └── comprehend-service.ts```
-
-│   │┌─────────────────────────────────────────────────┐
-
-│   ├── interfaces/               # Interface layer (API)│         Interfaces (API/GraphQL/Events)         │
-
-│   │   ├── graphql/              # GraphQL resolvers│  GraphQL (AppSync) | REST (API Gateway+Lambda)  │
-
-│   │   │   ├── resolvers/│       DynamoDB Streams | S3 Events              │
-
-│   │   │   └── custom-resolvers/└─────────────────────┬───────────────────────────┘
-
-│   │   ├── rest/                 # REST API handlers                      │
-
-│   │   │   ├── handlers/┌─────────────────────▼───────────────────────────┐
-
-│   │   │   ├── middleware/│         Application (Use Cases/Services)        │
-
-│   │   │   └── server.ts│   Post Service | User Service | Video Service   │
-
-│   │   └── events/               # Event processors│  Timeline Fanout | Search Index | Moderation    │
-
-│   │       ├── video-ingest-handler.ts└─────────────────────┬───────────────────────────┘
-
-│   │       ├── timeline-fanout-handler.ts                      │
-
-│   │       └── notification-dispatcher-handler.ts┌─────────────────────▼───────────────────────────┐
-
-│   ││          Domain (Entities/Services)             │
-
-│   ├── observability/            # Observability layer│  User | Post | Comment | VideoJob | LiveStream  │
-
-│   │   ├── logger.ts             # Structured logging (pino)│    Value Objects | Domain Services | Rules      │
-
-│   │   ├── metrics.ts            # CloudWatch metrics (EMF)└─────────────────────┬───────────────────────────┘
-
-│   │   └── tracing.ts            # X-Ray tracing                      │
-
-│   │┌─────────────────────▼───────────────────────────┐
-
-│   └── utils/                    # Shared utilities│        Infrastructure (Adapters/Ports)          │
-
-│       ├── errors.ts│  DynamoDB | S3 | Redis | SQS | SNS | OpenSearch │
-
-│       ├── validators.ts│  MediaConvert | IVS | Personalize | Rekognition │
-
-│       └── helpers.ts└─────────────────────────────────────────────────┘
-
-│```
-
-├── test/                         # Tests
-
-│   ├── unit/### Single-Table DynamoDB Design
-
-│   ├── integration/
-
-│   ├── e2e/```
-
-│   ├── performance/PK                    SK                          EntityType    GSI1PK    GSI1SK        GSI3PK           GSI3SK
-
-│   └── setup.ts─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-│USER#<userId>         PROFILE                     USER          -         -             -                -
-
-├── docs/                         # DocumentationUSER#<userId>         FOLLOWING#<targetId>        FOLLOW        -         -             -                -
-
-│   ├── ARCHITECTURE_DIAGRAMS.md  # Visual representationsUSER#<userId>         FOLLOWER#<sourceId>         FOLLOW        -         -             -                -
-
-│   ├── API_ENDPOINTS.md          # Complete API referencePOST#<postId>         METADATA                    POST          POST      <createdAt>   USER#<authorId>  <createdAt>
-
-│   ├── TESTING_COMMANDS.md       # Testing guidePOST#<postId>         COMMENT#<commentId>         COMMENT       -         -             -                -
-
-│   ├── DEPLOYMENT_COMMANDS.md    # Deployment proceduresPOST#<postId>         REACTION#<userId>           REACTION      -         -             -                -
-
-│   ├── PROJECT_SUMMARY.md        # Quick referenceTIMELINE#<userId>     POSTREF#<postId>#<ts>       TIMELINE      -         -             -                -
-
-│   ├── GRAPHQL_API.mdHASHTAG#<tag>         POSTREF#<postId>#<ts>       HASHTAG       HASHTAG#  <createdAt>   -                -
-
-│   ├── SECURITY.md```
-
-│   └── ...
-
-│### Event-Driven Workflows
-
-├── scripts/                      # Utility scripts
-
-│   ├── seed-data.ts```mermaid
-
-│   └── deploy.tsgraph LR
-
-│    A[User Upload] --> B[S3 Event]
-
-├── .env.example                  # Environment variables template    B --> C[EventBridge]
-
-├── package.json    C --> D[Video Ingest λ]
-
-├── tsconfig.json    D --> E[MediaConvert]
-
-├── jest.config.ts    E --> F[Completion Event]
-
-├── docker-compose.yml            # LocalStack + DynamoDB local    F --> G[Transcode Complete λ]
-
-└── README.md    G --> H[Update DynamoDB]
-
-```    G --> I[Invalidate CloudFront]
-
-    G --> J[Send Notification]
-
----```
-
-
-
-## 📋 Prerequisites---
-
-
-
-Before you begin, ensure you have the following installed:## ✨ Features
-
-
-
-- **Node.js** >= 20.0.0 ([Download](https://nodejs.org/))### Core Features
-
-- **pnpm** >= 8.0.0 (`npm install -g pnpm`)
-
-- **AWS CLI** >= 2.0 ([Install Guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html))- ✅ **GraphQL API** (AppSync) - Real-time subscriptions, optimistic UI
-
-- **AWS Amplify CLI** >= 12.0 (`npm install -g @aws-amplify/cli`)- ✅ **REST API** (API Gateway + Lambda) - Media workflows, admin operations
-
-- **AWS CDK CLI** >= 2.120 (`npm install -g aws-cdk`)- ✅ **User Authentication** (Cognito) - JWT, MFA, social login
-
-- **Docker** (for LocalStack) ([Download](https://www.docker.com/))- ✅ **Post Management** - Text, images, videos, hashtags, mentions
-
-- **Git**- ✅ **Social Graph** - Follow/unfollow, timelines, reactions
-
-- ✅ **Comments** - Nested threading, reactions
-
-### AWS Account Setup- ✅ **Search** (OpenSearch) - Full-text search, autocomplete, hashtags
-
-- ✅ **Notifications** - Real-time, 21+ notification types
-
-1. Create an AWS account if you don't have one- ✅ **Analytics** - User engagement, post metrics, trending
-
-2. Configure AWS CLI with credentials:
-
-### Video Platform
-
-   ```powershell
-
-   aws configure- ✅ **Video Upload** - Presigned URLs, resumable uploads
-
-   ```- ✅ **Transcoding** (MediaConvert) - Multi-quality (240p-4K), HLS/DASH
-
-- ✅ **Adaptive Streaming** - Quality selection, bandwidth optimization
-
-3. Set up Amplify CLI:- ✅ **Thumbnails** - Auto-generation, multiple frames
-
-- ✅ **Live Streaming** (Amazon IVS) - Low-latency (<3s), recording
-
-   ```powershell
-
-   amplify configure### AI/ML Features
-
-   ```
-
-- ✅ **Content Moderation** (Rekognition + Comprehend) - NSFW, toxicity, violence
-
----- ✅ **Video Analysis** (Rekognition) - Labels, faces, objects
-
-- ✅ **Recommendations** (Personalize) - Personalized feeds, collaborative filtering
-
-## 🚀 Getting Started- ✅ **Sentiment Analysis** (Comprehend) - Comment sentiment, emotion detection
-
-- ✅ **Transcription** (Transcribe) - Auto-captions, subtitles
-
-### 1. Clone the Repository
-
-### Infrastructure
-
-```powershell
-
-cd c:\Users\nirma\Downloads\- ✅ **Multi-Environment** - Dev, staging, production
-
-cd social-flow-node-backend- ✅ **Auto-Scaling** - Lambda, DynamoDB, ElastiCache
-
-```- ✅ **Caching** (Redis) - Timeline, recommendations, rate limiting
-
-- ✅ **CDN** (CloudFront) - Global content delivery
-
-### 2. Install Dependencies- ✅ **Queue Processing** (SQS) - Timeline fanout, media processing
-
-- ✅ **Pub/Sub** (SNS) - Event broadcasting, notifications
-
-```powershell- ✅ **Monitoring** (CloudWatch + X-Ray) - Logs, metrics, traces
-
-pnpm install- ✅ **Security** (WAF) - Rate limiting, bot protection
-
-```
-
----
-
-### 3. Configure Environment
-
-## 🛠️ Tech Stack
-
-```powershell
-
-cp .env.example .env### Core Technologies
-
-# Edit .env with your configuration
-
-```| Technology | Version | Purpose |
-
-|------------|---------|---------|
-
-### 4. Initialize Amplify| **Node.js** | 20+ | Runtime environment |
-
-| **TypeScript** | 5.3+ | Type-safe development |
-
-```powershell| **pnpm** | 8+ | Fast package manager |
-
-# Initialize Amplify backend| **AWS Amplify CLI** | 12+ | Backend infrastructure |
-
-amplify init| **AWS CDK** | 2.120+ | Custom infrastructure |
-
-
-
-# Follow the prompts:### AWS Services
-
-# - Environment name: dev
-
-# - Default editor: VS Code| Service | Purpose |
-
-# - AWS Profile: default (or your profile name)|---------|---------|
-
-```| **Cognito** | Authentication & authorization |
-
-| **AppSync** | GraphQL API with real-time subscriptions |
-
-### 5. Add Amplify Categories| **API Gateway** | REST API endpoints |
-
-| **Lambda** | Serverless compute |
-
-```powershell| **DynamoDB** | NoSQL database (single-table design) |
-
-# Add authentication (Cognito)| **S3** | Object storage for media |
-
-amplify add auth| **MediaConvert** | Video transcoding |
-
-| **Amazon IVS** | Live streaming |
-
-# Add GraphQL API (AppSync)| **OpenSearch** | Full-text search |
-
-amplify add api| **ElastiCache (Redis)** | High-performance caching |
-
-| **Amazon Personalize** | ML-powered recommendations |
-
-# Add storage (S3 buckets)| **Rekognition** | Image/video analysis |
-
-amplify add storage| **Comprehend** | NLP & sentiment analysis |
-
-| **Transcribe** | Speech-to-text |
-
-# Push to create cloud resources| **SQS** | Message queues |
-
-amplify push| **SNS** | Pub/sub messaging |
-
-```| **EventBridge** | Event bus |
-
-| **Kinesis** | Real-time data streaming |
-
-### 6. Bootstrap CDK (First Time Only)| **CloudWatch** | Logging & metrics |
-
-| **X-Ray** | Distributed tracing |
-
-```powershell| **CloudFront** | CDN |
-
-cdk bootstrap aws://ACCOUNT-ID/REGION| **WAF** | Web application firewall |
-
-```| **Secrets Manager** | Secrets management |
-
-
-
-### 7. Deploy CDK Stacks### Development Tools
-
-
-
-```powershell- **ESLint + Prettier** - Code quality & formatting
-
-# Deploy all custom infrastructure- **Husky** - Git hooks
-
-pnpm cdk:deploy- **Jest** - Testing framework
-
-```- **LocalStack** - Local AWS emulation
-
-- **Docker** - Containerization
-
-### 8. Generate GraphQL Types
-
----
-
-```powershell
-
-pnpm generate:graphql## 📁 Project Structure
-
-```
-
-```
-
----social-flow-node-backend/
-
-├── amplify/                      # Amplify configuration
-
-## ⚙️ Environment Setup│   ├── backend/
-
-│   │   ├── api/                  # GraphQL API (AppSync)
-
-### Environment Variables│   │   │   └── socialflow/
-
-│   │   │       ├── schema.graphql
-
-Copy `.env.example` to `.env` and configure:│   │   │       └── resolvers/    # Custom VTL/JS resolvers
-
-│   │   ├── auth/                 # Cognito configuration
-
-```env│   │   ├── storage/              # S3 buckets
-
-# Core│   │   └── function/             # Amplify Lambda functions
-
-NODE_ENV=development│   └── team-provider-info.json   # Environment config
-
-REGION=us-east-1│
-
-LOG_LEVEL=info├── infrastructure/               # CDK infrastructure
-
-│   ├── bin/
-
-# Cognito (from Amplify)│   │   └── app.ts                # CDK app entry
-
-COGNITO_USER_POOL_ID=│   ├── stacks/
-
-COGNITO_CLIENT_ID=│   │   ├── media-stack.ts        # MediaConvert + video pipeline
-
-COGNITO_IDENTITY_POOL_ID=│   │   ├── search-stack.ts       # OpenSearch domain
-
-│   │   ├── personalization-stack.ts
-
-# DynamoDB│   │   ├── monitoring-stack.ts   # Alarms & dashboards
-
-DYNAMODB_TABLE_MAIN=SocialFlow-Main-dev│   │   └── networking-stack.ts   # VPC, subnets, security groups
-
-│   └── cdk.json
-
-# S3 Buckets│
-
-S3_BUCKET_UPLOADS=socialflow-uploads-dev├── src/
-
-S3_BUCKET_TRANSCODED=socialflow-transcoded-dev│   ├── config/                   # Configuration management
-
-│   │   └── index.ts              # Environment config with Zod validation
-
-# ... (see .env.example for full list)│   │
-
-```│   ├── domain/                   # Domain layer (business logic)
-
-│   │   ├── entities/             # Domain entities
-
-### Multi-Environment Setup│   │   │   └── index.ts          # User, Post, Comment, etc.
-
-│   │   ├── repositories/         # Repository interfaces (ports)
-
-```powershell│   │   │   └── index.ts
-
-# Create staging environment│   │   └── services/             # Domain services
-
-amplify env add staging│   │       └── index.ts          # Timeline, validation, moderation
-
-│   │
-
-# Create production environment│   ├── application/              # Application layer (use cases)
-
-amplify env add prod│   │   ├── use-cases/
-
-│   │   │   ├── create-post.ts
-
-# Switch between environments│   │   │   ├── follow-user.ts
-
-amplify env checkout dev│   │   │   └── upload-video.ts
-
-amplify env checkout staging│   │   ├── services/             # Application services
-
-amplify env checkout prod│   │   │   ├── post-service.ts
-
-```│   │   │   ├── user-service.ts
-
-│   │   │   └── video-service.ts
-
----│   │   └── container.ts          # Dependency injection
-
-│   │
-
-## 💻 Development│   ├── infrastructure/           # Infrastructure layer (adapters)
-
-│   │   ├── persistence/
-
-### Local Development│   │   │   └── dynamodb-repository.ts
-
-│   │   ├── storage/
-
-```powershell│   │   │   └── s3-storage.ts
-
-# Start API server in watch mode│   │   ├── cache/
-
-pnpm dev│   │   │   └── redis-cache.ts
-
-│   │   ├── queues/
-
-# Run TypeScript compiler in watch mode│   │   │   ├── sqs-queue.ts
-
-pnpm dev:watch│   │   │   └── sns-pubsub.ts
-
-│   │   ├── search/
-
-# Start LocalStack for AWS emulation│   │   │   └── opensearch-client.ts
-
-docker-compose up -d│   │   ├── media/
-
-```│   │   │   ├── mediaconvert-service.ts
-
-│   │   │   └── ivs-service.ts
-
-### Code Quality│   │   ├── ml/
-
-│   │   │   ├── personalize-service.ts
-
-```powershell│   │   │   ├── rekognition-service.ts
-
-# Run linter│   │   │   └── comprehend-service.ts
-
-pnpm lint│   │   └── auth/
-
-│   │       └── cognito-client.ts
-
-# Fix linting issues│   │
-
-pnpm lint:fix│   ├── interfaces/               # Interface layer (API)
-
-│   │   ├── graphql/              # GraphQL resolvers
-
-# Format code│   │   │   ├── resolvers/
-
-pnpm format│   │   │   └── custom-resolvers/
-
-│   │   ├── rest/                 # REST API handlers
-
-# Type check│   │   │   ├── handlers/
-
-pnpm type-check│   │   │   ├── middleware/
-
-```│   │   │   └── server.ts
-
-│   │   └── events/               # Event processors
-
-### Pre-commit Hooks│   │       ├── video-ingest-handler.ts
-
-│   │       ├── transcode-complete-handler.ts
-
-Husky is configured to run linting and formatting before commits:│   │       ├── timeline-fanout-handler.ts
-
-│   │       ├── search-indexer-handler.ts
-
-```powershell│   │       └── notification-dispatcher-handler.ts
-
-git commit -m "feat: add new feature"│   │
-
-# Automatically runs: lint-staged│   ├── observability/            # Observability layer
-
-```│   │   ├── logger.ts             # Structured logging (pino)
-
-│   │   ├── metrics.ts            # CloudWatch metrics (EMF)
-
----│   │   └── tracing.ts            # X-Ray tracing
-
-│   │
-
-## 🧪 Testing│   └── utils/                    # Shared utilities
-
-│       ├── errors.ts
-
-### Run Tests│       ├── validators.ts
-
-│       └── helpers.ts
-
-```powershell│
-
-# Run all tests├── test/                         # Tests
-
-pnpm test│   ├── unit/
-
-│   ├── integration/
-
-# Run tests in watch mode│   ├── fixtures/
-
-pnpm test:watch│   └── setup.ts
+social-flow-node-backend/
 
 │
 
-# Run with coverage├── scripts/                      # Utility scripts
+├── amplify/                         # AWS Amplify Configuration- ✅ **Video Analysis** (Rekognition) - Labels, faces, objects
 
-pnpm test:coverage│   ├── seed-data.ts
+│   ├── backend/
 
-│   └── deploy.ts
+│   │   ├── api/socialflow/          # GraphQL API (AppSync)- ✅ **Sentiment Analysis** (Comprehend) - Comment sentiment, emotion detection1. Listing gaps vs current README.
 
-# Run unit tests only│
+│   │   │   ├── schema.graphql       # GraphQL schema definition- ✅ **Transcription** (Transcribe) - Auto-captions, subtitles2. Proposing a prioritized implementation roadmap (milestones).
 
-pnpm test:unit├── layers/                       # Lambda layers
+│   │   │   └── resolvers/           # Custom resolvers (VTL/JS)
 
-│   └── shared-dependencies/
+│   │   ├── auth/                    # Cognito user pools3. Scaffolding missing critical interfaces & base entities.
 
-# Run integration tests│
+│   │   ├── storage/                 # S3 buckets configuration
 
-pnpm test:integration├── .env.example                  # Environment variables template
+│   │   └── function/                # Amplify Lambda functions### 🔒 Security & InfrastructureThen proceed through the list systematically.You are assisting in completing a production-grade TypeScript Node.js backend: "Social Flow" (hybrid YouTube + Twitter). Stack: Node.js 20+, TypeScript, AWS (AppSync GraphQL + API Gateway REST + Lambda + DynamoDB single-table + S3 + MediaConvert + IVS + OpenSearch + Redis (ElastiCache) + Cognito + SNS + SQS + EventBridge + Personalize + Rekognition + Comprehend + Transcribe + CloudFront + WAF + CloudWatch + X-Ray + Secrets Manager). Clean Architecture (Domain -> Application -> Infrastructure -> Interfaces). Goal: implement missing features, harden security, add comprehensive tests, optimize performance, finalize pipelines.
 
-├── package.json
+│   └── team-provider-info.json      # Multi-environment config
 
-# Run E2E tests├── tsconfig.json
+│
 
-pnpm test:e2e├── jest.config.ts
+├── infrastructure/                  # AWS CDK Infrastructure
 
-├── .eslintrc.json
+│   ├── bin/- ✅ **Multi-Environment** - Dev, staging, productionDELIVERABLES (generate or complete):
 
-# Run performance tests├── .prettierrc.json
+│   │   └── app.ts                   # CDK app entry point
 
-pnpm test:performance├── docker-compose.yml            # LocalStack + DynamoDB local
+│   ├── stacks/- ✅ **Auto-Scaling** - Lambda, DynamoDB, ElastiCache1. Source files for any missing modules adhering to structure from README.
 
-```└── README.md
+│   │   ├── media-stack.ts           # MediaConvert + video pipeline
 
-```
+│   │   ├── search-stack.ts          # OpenSearch domain- ✅ **Caching** (Redis) - Timeline, recommendations, rate limiting2. Complete domain entities: User, Session, Post, Video, Comment, Reaction, Follow, Notification, Hashtag, FeedItem, Livestream, SubscriptionPlan, BillingEvent, AbuseReport, RecommendationSnapshot.
 
-### Test Statistics
+│   │   ├── personalization-stack.ts # Personalize campaigns
 
----
+│   │   ├── monitoring-stack.ts      # CloudWatch dashboards & alarms- ✅ **CDN** (CloudFront) - Global content delivery3. Repositories (interfaces + DynamoDB adapters) using single-table pattern (PK/SK design provided).
 
-- ✅ **272 Tests** - All passing
+│   │   └── networking-stack.ts      # VPC, security groups
 
-- ✅ **85%+ Code Coverage**## 📋 Prerequisites
+│   └── cdk.json                     # CDK configuration- ✅ **Queue Processing** (SQS) - Timeline fanout, media processing4. GraphQL schema (users, auth, posts, comments, reactions, hashtags, feeds, videos, livestream, notifications, recommendations, analytics).
 
-- ✅ **Unit Tests** - Domain entities, services, use cases
+│
 
-- ✅ **Integration Tests** - API endpoints, database operationsBefore you begin, ensure you have the following installed:
+├── src/                             # Source Code- ✅ **Pub/Sub** (SNS) - Event broadcasting, notifications5. REST endpoints (media workflow, admin, health, internal webhooks, live streaming control).
 
-- ✅ **E2E Tests** - Complete user workflows
+│   │
 
-- ✅ **Performance Tests** - Load testing, stress testing- **Node.js** >= 20.0.0 ([Download](https://nodejs.org/))
+│   ├── config/                      # Configuration Management
 
-- **pnpm** >= 8.0.0 (`npm install -g pnpm`)
+│   │   └── index.ts                 # Environment config (Zod validated)- ✅ **Security** (WAF) - Rate limiting, bot protection7. Live streaming: IVS channel provisioning, start/stop, playback tokens, chat event handling (SQS/WebSocket).
 
----- **AWS CLI** >= 2.0 ([Install Guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html))
+│   │
 
-- **AWS Amplify CLI** >= 12.0 (`npm install -g @aws-amplify/cli`)
+│   ├── domain/                      # Domain Layer (Business Logic)
 
-## 🚢 Deployment- **AWS CDK CLI** >= 2.120 (`npm install -g aws-cdk`)
+│   │   ├── entities/                # Domain Entities   - Video feed (ranked by watch history, freshness, CTR, diversity).
 
-- **Docker** (for LocalStack) ([Download](https://www.docker.com/))
+│   │   │   ├── User.ts
 
-### Deploy to Dev- **Git**
+│   │   │   ├── Post.ts## 🛠️ Tech Stack   - Hashtag feed.
+
+│   │   │   ├── Video.ts
+
+│   │   │   ├── Comment.ts   - User profile feed.
+
+│   │   │   ├── Livestream.ts
+
+│   │   │   └── ...### Core Technologies   - Pagination: cursor-based (time+ULID) with robust backfill.
+
+│   │   ├── value-objects/           # Value Objects
+
+│   │   │   ├── Email.ts9. Recommendation service:
+
+│   │   │   ├── Username.ts| Technology | Version | Purpose |   - Personalize integration fallback to heuristic blend (recency, engagement, social proximity).
+
+│   │   │   ├── Password.ts
+
+│   │   │   └── ...|------------|---------|---------|   - Cold-start strategies for new users & new content.
+
+│   │   ├── repositories/            # Repository Interfaces (Ports)
+
+│   │   │   ├── IUserRepository.ts
+
+│   │   │   ├── IPostRepository.ts| **AWS Amplify CLI** | 12+ | Backend infrastructure |   - Redis keys: feed:{userId}:v1, user:profile:{id}, video:meta:{id}, post:meta:{id}, rec:personal:{userId}.
+
+│   │   │   └── ...
+
+│   │   └── services/                # Domain Services| **AWS CDK** | 2.120+ | Custom infrastructure |   - Invalidation strategy & TTL table.
+
+│   │       ├── ContentSafetyService.ts
+
+│   │       ├── FeedGenerationService.ts### AWS Services   - Sliding window + token bucket (Redis LUA) for auth, posting, comments, reactions, search.
+
+│   │       └── ...
+
+│   │| Service | Purpose |13. Security:
+
+│   ├── application/                 # Application Layer (Use Cases)|---------|---------|   - Cognito + Google OAuth (federation) + optional TOTP MFA.
+
+│   │   ├── use-cases/| **Cognito** | Authentication & authorization |   - Signed JWT (access 15m, refresh 30d rotation).
+
+│   │   │   ├── auth/
+
+│   │   │   │   ├── LoginUser.ts| **AppSync** | GraphQL API with real-time subscriptions |   - Session store with device metadata + revocation.
+
+│   │   │   │   ├── RegisterUser.ts
+
+│   │   │   │   └── RefreshToken.ts
+
+│   │   │   ├── posts/| **S3** | Object storage for media |   - Content moderation pipeline (Rekognition, Comprehend toxicity, block decisions).
+
+│   │   │   │   ├── CreatePost.ts
+
+│   │   │   │   ├── DeletePost.ts| **Transcribe** | Speech-to-text |   - Tracing decorators for use-cases & repository calls.
+
+│   │   │   │   └── LikePost.ts| **SQS** | Message queues |17. Error model:
+
+│   │   │   ├── videos/
+
+│   │   │   │   ├── UploadVideo.ts| **SNS** | Pub/sub messaging |   - DomainError, ValidationError, AuthError, RateLimitError, NotFoundError, ConflictError.
+
+│   │   │   │   └── TranscodeVideo.ts
+
+│   │   │   └── social/| **EventBridge** | Event bus |   - Unified API error translator (GraphQL + REST).
+
+│   │   │       ├── FollowUser.ts| **Kinesis** | Real-time data streaming |18. Validation schemas (Zod) for all inbound DTOs.
+
+│   │   │       └── UnfollowUser.ts
+
+│   │   ├── services/                # Application Services| **CloudWatch** | Logging & metrics |19. Migration/seed scripts (users, posts, videos, hashtags).
+
+│   │   │   ├── PostService.ts| **CloudFront** | CDN |   - timeline-fanout
+
+│   │   │   ├── UserService.ts| **WAF** | Web application firewall |   - search-index
+
+│   │   │   ├── VideoService.ts
+
+│   │   │   └── FeedService.ts| **Secrets Manager** | Secrets management |   - recommendation-refresh
+
+│   │   └── dtos/                    # Data Transfer Objects
+
+│   │       └── ...   - notification-dispatch
+
+│   │### Development Tools   - moderation-review
+
+│   ├── infrastructure/              # Infrastructure Layer (Adapters)
+
+│   │   ├── persistence/21. EventBridge detail-types & payload contracts (versioned).
+
+│   │   │   ├── DynamoDBRepository.ts- **Husky** - Git hooks   - Unit: 95%+ critical logic (entities, services, ranking).
+
+│   │   │   ├── UserRepository.ts- **Jest** - Testing framework (272 tests, 85%+ coverage)   - Integration: auth flow, posting, feed assembly, video pipeline (mock MediaConvert), recommendation fallback.
+
+│   │   │   └── PostRepository.ts
+
+│   │   ├── storage/- **Playwright** - E2E testing   - Contract tests: GraphQL & REST schemas.
+
+│   │   │   └── S3StorageService.ts
+
+│   │   ├── cache/- **k6** - Performance testing   - Property-based tests: feed pagination invariants (no dupes, stable ordering).
+
+│   │   │   ├── RedisCacheService.ts
+
+│   │   │   └── FeedCache.ts- **LocalStack** - Local AWS emulation   - Fuzz tests: validator robustness (malformed inputs).
+
+│   │   ├── search/
+
+│   │   │   └── OpenSearchClient.ts- **Docker** - Containerization   - Load test stubs (k6) for feed latency & publish throughput.
+
+│   │   ├── messaging/
+
+│   │   │   ├── SQSQueueService.ts   - Security tests: rate limiting, replay attack attempt, JWT tamper.
+
+│   │   │   └── SNSPublisher.ts
+
+│   │   ├── media/---23. Performance targets (document as constants + metrics):
+
+│   │   │   ├── MediaConvertService.ts
+
+│   │   │   └── IVSService.ts   - P95 feed assembly < 180ms (warm).
+
+│   │   ├── ml/
+
+│   │   │   ├── PersonalizeService.ts## 📁 Project Structure   - P99 write path (create post) < 220ms.
+
+│   │   │   ├── RekognitionService.ts
+
+│   │   │   └── ComprehendService.ts   - Video publish pipeline median < 3m (4K).
+
+│   │   └── auth/
+
+│   │       └── CognitoAuthService.ts```text24. Edge cases list (implement handling):
+
+│   │
+
+│   ├── interfaces/                  # Interface Layer (API)social-flow-node-backend/   - Deleted author content lingering in feeds.
+
+│   │   ├── graphql/                 # GraphQL Interface
+
+│   │   │   ├── schema.graphql       # GraphQL schema├── amplify/                      # Amplify configuration   - Race: simultaneous reactions same user/post.
+
+│   │   │   ├── resolvers/           # Query & mutation resolvers
+
+│   │   │   └── custom-resolvers/    # Custom Lambda resolvers│   ├── backend/   - Partial transcoding failure (auto retry up to N).
+
+│   │   ├── rest/                    # REST API Interface
+
+│   │   │   ├── handlers/│   │   ├── api/                  # GraphQL API (AppSync)   - Orphaned uploads (cleanup TTL).
+
+│   │   │   │   ├── media/           # Media upload handlers
+
+│   │   │   │   ├── livestream/      # Live streaming handlers│   │   │   └── socialflow/   - Hashtag normalization (case + Unicode).
+
+│   │   │   │   └── admin/           # Admin handlers
+
+│   │   │   ├── middleware/│   │   │       ├── schema.graphql   - Replay protection (nonce / jti in refresh token).
+
+│   │   │   │   ├── auth.ts
+
+│   │   │   │   ├── rateLimit.ts│   │   │       └── resolvers/    # Custom VTL/JS resolvers   - Cold cache stampede (single-flight lock).
+
+│   │   │   │   └── validation.ts
+
+│   │   │   └── server.ts            # Express server setup│   │   ├── auth/                 # Cognito configuration   - Feed backfill when follow added mid-window.
+
+│   │   └── events/                  # Event Handlers
+
+│   │       ├── video-ingest-handler.ts│   │   ├── storage/              # S3 buckets   - Personalize outage fallback path metric flag.
+
+│   │       ├── transcode-complete-handler.ts
+
+│   │       ├── timeline-fanout-handler.ts│   │   └── function/             # Amplify Lambda functions25. Code style: strict TS, no implicit any, eslint config (import/order, sonar best practices), absolute imports via tsconfig paths.
+
+│   │       ├── search-indexer-handler.ts
+
+│   │       └── notification-dispatcher-handler.ts│   └── team-provider-info.json   # Environment config26. Provide incremental commits suggestions (logical grouping).
+
+│   │
+
+│   ├── observability/               # Observability│27. Provide any missing package.json scripts (build, lint, type-check, test:unit, test:integration, test:watch, seed, localstack:start, coverage, cdk:deploy).
+
+│   │   ├── logger.ts                # Structured logging (pino)
+
+│   │   ├── metrics.ts               # CloudWatch metrics (EMF)├── infrastructure/               # CDK infrastructure28. Provide SECURITY.md and high-level threat model summary.
+
+│   │   └── tracing.ts               # X-Ray distributed tracing
+
+│   ││   ├── bin/29. Provide README deltas for newly added advanced functionality.
+
+│   └── utils/                       # Shared Utilities
+
+│       ├── errors.ts                # Custom error classes│   │   └── app.ts                # CDK app entry
+
+│       ├── validators.ts            # Zod validation schemas
+
+│       └── helpers.ts               # Helper functions│   ├── stacks/INSTRUCTIONS FOR GENERATION:
+
+│
+
+├── test/                            # Tests│   │   ├── media-stack.ts        # MediaConvert + video pipeline- Use functional core / imperative shell.
+
+│   ├── unit/                        # Unit tests
+
+│   │   ├── domain/│   │   ├── search-stack.ts       # OpenSearch domain- Keep business logic pure & testable.
+
+│   │   ├── application/
+
+│   │   └── infrastructure/│   │   └── ...                   # Other CDK stacks- Avoid over-coupling AWS SDK calls inside domain layer (use adapters).
+
+│   ├── integration/                 # Integration tests
+
+│   │   ├── api/│   └── cdk.json- Prefer async/await; no unhandled promises.
+
+│   │   └── database/
+
+│   ├── e2e/                         # End-to-end tests│- Return idempotent handlers (safe retries).
+
+│   │   └── playwright/
+
+│   ├── performance/                 # Performance tests├── src/- Provide code in TypeScript with explicit types.
+
+│   │   └── k6/
+
+│   ├── fixtures/                    # Test fixtures│   ├── config/                   # Configuration management- Keep files small & cohesive.
+
+│   ├── mocks/                       # Mock implementations
+
+│   └── setup.ts                     # Test setup & config│   │   └── index.ts              # Environment config with Zod validation- Add TODO comments only where external service config is required.
+
+│
+
+├── docs/                            # Documentation│   │- For large sections output in batches if necessary.
+
+│   ├── ARCHITECTURE_DIAGRAMS.md     # Architecture visuals
+
+│   ├── API_ENDPOINTS.md             # Complete API reference│   ├── domain/                   # Domain layer (business logic)
+
+│   ├── TESTING_COMMANDS.md          # Testing guide
+
+│   ├── DEPLOYMENT_COMMANDS.md       # Deployment guide│   │   ├── entities/             # Domain entitiesSTART NOW by:
+
+│   ├── PROJECT_SUMMARY.md           # Quick reference
+
+│   ├── SECURITY.md                  # Security architecture│   │   │   └── index.ts          # User, Post, Comment, etc.1. Listing gaps vs current README.
+
+│   ├── DATA_MODEL.md                # Data model details
+
+│   ├── FEED_GENERATION.md           # Feed algorithm│   │   ├── repositories/         # Repository interfaces (ports)2. Proposing a prioritized implementation roadmap (milestones).
+
+│   ├── VIDEO_PIPELINE.md            # Video processing
+
+│   ├── LIVESTREAMING.md             # Live streaming setup│   │   │   └── index.ts3. Scaffolding missing critical interfaces & base entities.
+
+│   ├── NOTIFICATIONS.md             # Notification system
+
+│   └── ...│   │   └── services/             # Domain servicesThen proceed through the list systematically.
+
+│
+
+├── scripts/                         # Utility Scripts│   │       └── index.ts
+
+│   ├── seed-data.ts                 # Database seeding
+
+│   ├── deploy.ts                    # Deployment script│   │
+
+│   └── cleanup.ts                   # Cleanup script
+
+││   ├── application/              # Application layer (use cases)### Platform Vision
+
+├── .github/                         # GitHub Configuration
+
+│   └── workflows/│   │   ├── use-cases/
+
+│       ├── test.yml                 # CI pipeline
+
+│       ├── deploy-staging.yml       # Staging deployment│   │   │   ├── create-post.tsA social media platform combining:
+
+│       └── deploy-production.yml    # Production deployment
+
+││   │   │   ├── follow-user.ts- **Short & long-form videos** (YouTube-style)
+
+├── .env.example                     # Environment variables template
+
+├── package.json                     # Dependencies & scripts│   │   │   └── upload-video.ts- **Real-time social feeds** (Twitter-style)
+
+├── pnpm-lock.yaml                   # Lock file
+
+├── tsconfig.json                    # TypeScript configuration│   │   ├── services/             # Application services- **Live streaming** (Twitch-style)
+
+├── jest.config.ts                   # Jest configuration
+
+├── eslintrc.json                    # ESLint rules│   │   │   ├── post-service.ts- **AI-powered recommendations**
+
+├── .prettierrc.json                 # Prettier config
+
+├── docker-compose.yml               # LocalStack & DynamoDB local│   │   │   ├── user-service.ts- **Advanced moderation**
+
+└── README.md                        # This file
+
+```│   │   │   └── video-service.ts- **Real-time notifications**
 
 
 
-```powershell### AWS Account Setup
+---│   │   └── container.ts          # Dependency injection
 
-# Push Amplify changes
 
-amplify push1. Create an AWS account if you don't have one
 
-2. Configure AWS CLI with credentials:
+## 📋 Prerequisites│   │### Key Differentiators
 
-# Deploy CDK stacks   ```bash
 
-pnpm cdk:deploy   aws configure
+
+Before you begin, ensure you have the following installed:│   ├── infrastructure/           # Infrastructure layer (adapters)
+
+
+
+### Required Software│   │   ├── persistence/✅ **Clean Architecture**: Domain-driven design with clear layer separation  
+
+
+
+- **Node.js** >= 20.0.0 ([Download](https://nodejs.org/))│   │   │   └── dynamodb-repository.ts✅ **Type Safety**: Strict TypeScript with comprehensive type coverage  
+
+- **pnpm** >= 8.0.0 (Install: `npm install -g pnpm`)
+
+- **AWS CLI** >= 2.0 ([Install Guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html))│   │   ├── storage/✅ **AWS Native**: Leverages AWS managed services for scalability  
+
+- **AWS Amplify CLI** >= 12.0 (Install: `npm install -g @aws-amplify/cli`)
+
+- **AWS CDK CLI** >= 2.120 (Install: `npm install -g aws-cdk`)│   │   │   └── s3-storage.ts✅ **Observability**: Built-in logging, metrics, and distributed tracing  
+
+- **Docker** ([Download](https://www.docker.com/)) - For LocalStack
+
+- **Git** ([Download](https://git-scm.com/))│   │   ├── cache/✅ **Multi-Environment**: Dev, staging, production environments  
+
+
+
+### AWS Account Setup│   │   │   └── redis-cache.ts✅ **Event-Driven**: Async workflows with SQS, SNS, EventBridge  
+
+
+
+1. **Create AWS Account** (if you don't have one)│   │   ├── search/✅ **Serverless-First**: Lambda functions with auto-scaling  
+
+2. **Configure AWS CLI:**
+
+│   │   │   └── opensearch-client.ts
+
+   ```powershell
+
+   aws configure│   │   ├── media/---
+
+   # Enter: AWS Access Key ID, Secret Access Key, Default region, Output format
+
+   ```│   │   │   ├── mediaconvert-service.ts
+
+
+
+3. **Configure Amplify CLI:**│   │   │   └── ivs-service.ts## 🏗️ Architecture
+
+
+
+   ```powershell│   │   └── ml/
+
+   amplify configure
+
+   # Follow prompts to create IAM user and configure│   │       ├── personalize-service.ts### Layered Architecture
 
    ```
 
-# Verify deployment3. Set up Amplify CLI:
+│   │       ├── rekognition-service.ts
 
-amplify status   ```bash
+4. **Verify Setup:**
 
-```   amplify configure
+│   │       └── comprehend-service.ts```
+
+   ```powershell
+
+   aws sts get-caller-identity│   │┌─────────────────────────────────────────────────┐
+
+   amplify --version
+
+   cdk --version│   ├── interfaces/               # Interface layer (API)│         Interfaces (API/GraphQL/Events)         │
 
    ```
 
-### Deploy to Production
+│   │   ├── graphql/              # GraphQL resolvers│  GraphQL (AppSync) | REST (API Gateway+Lambda)  │
 
 ---
+
+│   │   │   ├── resolvers/│       DynamoDB Streams | S3 Events              │
+
+## 🚀 Getting Started
+
+│   │   │   └── custom-resolvers/└─────────────────────┬───────────────────────────┘
+
+### Quick Start (5 Steps)
+
+│   │   ├── rest/                 # REST API handlers                      │
+
+#### Step 1: Clone Repository
+
+│   │   │   ├── handlers/┌─────────────────────▼───────────────────────────┐
 
 ```powershell
 
-# Switch to production environment## 🚀 Getting Started
-
-amplify env checkout prod
-
-### 1. Clone the Repository
-
-# Deploy with confirmation
-
-amplify push --yes```bash
+# Navigate to your projects directory│   │   │   ├── middleware/│         Application (Use Cases/Services)        │
 
 cd c:\Users\nirma\Downloads\
 
-# Deploy CDK with all stacks# The backend is already created at: social-flow-node-backend
+│   │   │   └── server.ts│   Post Service | User Service | Video Service   │
 
-pnpm cdk:deploy --allcd social-flow-node-backend
+# Clone the repository (or use existing folder)
 
-```
-
-# Invalidate CloudFront cache
-
-aws cloudfront create-invalidation --distribution-id YOUR_DIST_ID --paths "/*"### 2. Install Dependencies
+cd social-flow-node-backend│   │   └── events/               # Event processors│  Timeline Fanout | Search Index | Moderation    │
 
 ```
 
-```bash
+│   │       ├── video-ingest-handler.ts└─────────────────────┬───────────────────────────┘
 
-### CI/CD Pipelinepnpm install
+#### Step 2: Install Dependencies
 
-```
+│   │       ├── timeline-fanout-handler.ts                      │
 
-GitHub Actions workflow (`.github/workflows/deploy.yml`):
+```powershell
 
-### 3. Configure Environment
+# Install all project dependencies│   │       └── notification-dispatcher-handler.ts┌─────────────────────▼───────────────────────────┐
 
-- **Automated Testing** - Runs on every PR
+pnpm install
 
-- **Staging Deployment** - Auto-deploy on main branch```bash
+│   ││          Domain (Entities/Services)             │
 
-- **Production Deployment** - Manual approval requiredcp .env.example .env
+# This will install:
 
-- **Rollback Support** - Automated rollback on failure# Edit .env with your configuration
+# - Runtime dependencies│   ├── observability/            # Observability layer│  User | Post | Comment | VideoJob | LiveStream  │
 
-```
+# - Development dependencies
 
----
+# - AWS SDK packages│   │   ├── logger.ts             # Structured logging (pino)│    Value Objects | Domain Services | Rules      │
 
-### 4. Initialize Amplify
+# - Testing frameworks
 
-## 📚 API Documentation
-
-```bash
-
-### GraphQL API# Initialize Amplify backend
-
-amplify init
-
-Access GraphQL Playground:
-
-# Follow the prompts:
-
-```text# - Environment name: dev
-
-https://YOUR_APPSYNC_API_ID.appsync-api.REGION.amazonaws.com/graphql# - Default editor: VS Code
-
-```# - AWS Profile: default (or your profile name)
-
-```
-
-### REST API Endpoints
-
-### 5. Add Amplify Categories
-
-Base URL: `https://API_ID.execute-api.REGION.amazonaws.com/STAGE`
-
-```bash
-
-#### Media Endpoints# Add authentication (Cognito)
-
-amplify add auth
-
-```text
-
-POST   /media/upload-url        # Get presigned upload URL# Add GraphQL API (AppSync)
-
-POST   /media/transcode/callback # MediaConvert webhookamplify add api
-
-GET    /media/:id/status         # Get transcode status
-
-```# Add storage (S3 buckets)
-
-amplify add storage
-
-#### Live Streaming
-
-# Push to create cloud resources
-
-```textamplify push
-
-POST   /live/channels            # Create IVS channel```
-
-GET    /live/channels/:id        # Get channel details
-
-POST   /live/channels/:id/start  # Start stream### 6. Bootstrap CDK (First Time Only)
-
-POST   /live/channels/:id/end    # End stream
-
-``````bash
-
-cdk bootstrap aws://ACCOUNT-ID/REGION
-
-#### Admin```
+```│   │   ├── metrics.ts            # CloudWatch metrics (EMF)└─────────────────────┬───────────────────────────┘
 
 
 
-```text### 7. Deploy CDK Stacks
-
-GET    /admin/health             # Health check
-
-GET    /admin/metrics            # Platform metrics```bash
-
-```# Deploy all custom infrastructure
-
-pnpm cdk:deploy
-
-For complete API documentation, see:```
+#### Step 3: Configure Environment│   │   └── tracing.ts            # X-Ray tracing                      │
 
 
 
-- [API Endpoints Reference](./docs/API_ENDPOINTS.md)### 8. Generate GraphQL Types
+```powershell│   │┌─────────────────────▼───────────────────────────┐
 
-- [GraphQL API Guide](./docs/GRAPHQL_API.md)
+# Copy environment template
 
-```bash
+cp .env.example .env│   └── utils/                    # Shared utilities│        Infrastructure (Adapters/Ports)          │
 
----pnpm generate:graphql
+
+
+# Edit .env file with your configuration│       ├── errors.ts│  DynamoDB | S3 | Redis | SQS | SNS | OpenSearch │
+
+# Use VS Code or any text editor
+
+code .env│       ├── validators.ts│  MediaConvert | IVS | Personalize | Rekognition │
 
 ```
 
-## 📊 Observability
+│       └── helpers.ts└─────────────────────────────────────────────────┘
 
----
+**Key Environment Variables to Set:**
 
-### Logging
+│```
 
-## ⚙️ Environment Setup
+```env
 
-Structured JSON logs with pino:
+# AWS Configuration├── test/                         # Tests
 
-### Environment Variables
+AWS_REGION=us-east-1
 
-```typescript
-
-import { logger } from '@observability/logger.js';Copy `.env.example` to `.env` and configure:
+AWS_ACCOUNT_ID=your-account-id│   ├── unit/### Single-Table DynamoDB Design
 
 
 
-logger.info({ userId, action }, 'User performed action');```env
+# Application│   ├── integration/
 
-logger.error({ error, context }, 'Operation failed');# Core
+NODE_ENV=development
 
-```NODE_ENV=development
-
-REGION=us-east-1
-
-### MetricsLOG_LEVEL=info
+LOG_LEVEL=debug│   ├── e2e/```
 
 
 
-CloudWatch metrics with EMF:# Cognito (from Amplify)
+# Database│   ├── performance/PK                    SK                          EntityType    GSI1PK    GSI1SK        GSI3PK           GSI3SK
 
-COGNITO_USER_POOL_ID=
+DYNAMODB_TABLE_NAME=SocialFlow-Main-dev
 
-```typescriptCOGNITO_CLIENT_ID=
+│   └── setup.ts─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-import { metricsService } from '@observability/metrics.js';COGNITO_IDENTITY_POOL_ID=
+# Storage
 
-
-
-await metricsService.recordLatency('API.CreatePost', 150);# DynamoDB
-
-await metricsService.recordError('Video.Transcode', 'TimeoutError');DYNAMODB_TABLE_MAIN=SocialFlow-Main-dev
-
-```
-
-# S3 Buckets
-
-### TracingS3_BUCKET_UPLOADS=socialflow-uploads-dev
+S3_BUCKET_UPLOADS=socialflow-uploads-dev│USER#<userId>         PROFILE                     USER          -         -             -                -
 
 S3_BUCKET_TRANSCODED=socialflow-transcoded-dev
 
+├── docs/                         # DocumentationUSER#<userId>         FOLLOWING#<targetId>        FOLLOW        -         -             -                -
+
+# Cache
+
+REDIS_HOST=localhost│   ├── ARCHITECTURE_DIAGRAMS.md  # Visual representationsUSER#<userId>         FOLLOWER#<sourceId>         FOLLOW        -         -             -                -
+
+REDIS_PORT=6379
+
+│   ├── API_ENDPOINTS.md          # Complete API referencePOST#<postId>         METADATA                    POST          POST      <createdAt>   USER#<authorId>  <createdAt>
+
+# Search
+
+OPENSEARCH_ENDPOINT=http://localhost:9200│   ├── TESTING_COMMANDS.md       # Testing guidePOST#<postId>         COMMENT#<commentId>         COMMENT       -         -             -                -
+
+```
+
+│   ├── DEPLOYMENT_COMMANDS.md    # Deployment proceduresPOST#<postId>         REACTION#<userId>           REACTION      -         -             -                -
+
+#### Step 4: Initialize AWS Amplify
+
+│   ├── PROJECT_SUMMARY.md        # Quick referenceTIMELINE#<userId>     POSTREF#<postId>#<ts>       TIMELINE      -         -             -                -
+
+```powershell
+
+# Initialize Amplify project│   ├── GRAPHQL_API.mdHASHTAG#<tag>         POSTREF#<postId>#<ts>       HASHTAG       HASHTAG#  <createdAt>   -                -
+
+amplify init
+
+│   ├── SECURITY.md```
+
+# Prompts:
+
+# ? Enter a name for the project: socialflow│   └── ...
+
+# ? Initialize the project with the above configuration? Yes
+
+# ? Select the authentication method: AWS profile│### Event-Driven Workflows
+
+# ? Please choose the profile you want to use: default
+
+├── scripts/                      # Utility scripts
+
+# Add authentication (Cognito)
+
+amplify add auth│   ├── seed-data.ts```mermaid
+
+# Choose: Default configuration with social providers
+
+# Add Google OAuth provider│   └── deploy.tsgraph LR
+
+
+
+# Add GraphQL API (AppSync)│    A[User Upload] --> B[S3 Event]
+
+amplify add api
+
+# Choose: GraphQL├── .env.example                  # Environment variables template    B --> C[EventBridge]
+
+# Use existing schema: src/interfaces/graphql/schema.graphql
+
+├── package.json    C --> D[Video Ingest λ]
+
+# Add storage (S3)
+
+amplify add storage├── tsconfig.json    D --> E[MediaConvert]
+
+# Choose: Content (Images, audio, video, etc.)
+
+# Provide bucket names├── jest.config.ts    E --> F[Completion Event]
+
+
+
+# Deploy Amplify resources├── docker-compose.yml            # LocalStack + DynamoDB local    F --> G[Transcode Complete λ]
+
+amplify push --yes
+
+```└── README.md    G --> H[Update DynamoDB]
+
+
+
+#### Step 5: Deploy CDK Infrastructure```    G --> I[Invalidate CloudFront]
+
+
+
+```powershell    G --> J[Send Notification]
+
+# Bootstrap CDK (first time only)
+
+cdk bootstrap aws://ACCOUNT-ID/REGION---```
+
+
+
+# Deploy all CDK stacks
+
+pnpm cdk:deploy --all
+
+## 📋 Prerequisites---
+
+# This will deploy:
+
+# - MediaConvert stack (video processing)
+
+# - OpenSearch stack (full-text search)
+
+# - Personalize stack (recommendations)Before you begin, ensure you have the following installed:## ✨ Features
+
+# - Monitoring stack (dashboards & alarms)
+
+```
+
+
+
+### Verify Installation- **Node.js** >= 20.0.0 ([Download](https://nodejs.org/))### Core Features
+
+
+
+```powershell- **pnpm** >= 8.0.0 (`npm install -g pnpm`)
+
+# Check Amplify status
+
+amplify status- **AWS CLI** >= 2.0 ([Install Guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html))- ✅ **GraphQL API** (AppSync) - Real-time subscriptions, optimistic UI
+
+
+
+# Run tests- **AWS Amplify CLI** >= 12.0 (`npm install -g @aws-amplify/cli`)- ✅ **REST API** (API Gateway + Lambda) - Media workflows, admin operations
+
+pnpm test
+
+- **AWS CDK CLI** >= 2.120 (`npm install -g aws-cdk`)- ✅ **User Authentication** (Cognito) - JWT, MFA, social login
+
+# Start local development
+
+pnpm dev- **Docker** (for LocalStack) ([Download](https://www.docker.com/))- ✅ **Post Management** - Text, images, videos, hashtags, mentions
+
+```
+
+- **Git**- ✅ **Social Graph** - Follow/unfollow, timelines, reactions
+
+---
+
+- ✅ **Comments** - Nested threading, reactions
+
+## ⚙️ Environment Setup
+
+### AWS Account Setup- ✅ **Search** (OpenSearch) - Full-text search, autocomplete, hashtags
+
+### Environment Variables
+
+- ✅ **Notifications** - Real-time, 21+ notification types
+
+Create `.env` file from `.env.example`:
+
+1. Create an AWS account if you don't have one- ✅ **Analytics** - User engagement, post metrics, trending
+
+```env
+
+# ================================2. Configure AWS CLI with credentials:
+
+# CORE CONFIGURATION
+
+# ================================### Video Platform
+
+NODE_ENV=development
+
+REGION=us-east-1   ```powershell
+
+LOG_LEVEL=debug
+
+PORT=3000   aws configure- ✅ **Video Upload** - Presigned URLs, resumable uploads
+
+
+
+# ================================   ```- ✅ **Transcoding** (MediaConvert) - Multi-quality (240p-4K), HLS/DASH
+
+# AWS SERVICES
+
+# ================================- ✅ **Adaptive Streaming** - Quality selection, bandwidth optimization
+
+AWS_ACCOUNT_ID=123456789012
+
+3. Set up Amplify CLI:- ✅ **Thumbnails** - Auto-generation, multiple frames
+
+# Cognito
+
+COGNITO_USER_POOL_ID=us-east-1_XXXXXXXX- ✅ **Live Streaming** (Amazon IVS) - Low-latency (<3s), recording
+
+COGNITO_CLIENT_ID=xxxxxxxxxxxxxxxxxxxx
+
+COGNITO_IDENTITY_POOL_ID=us-east-1:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx   ```powershell
+
+
+
+# DynamoDB   amplify configure### AI/ML Features
+
+DYNAMODB_TABLE_MAIN=SocialFlow-Main-dev
+
+DYNAMODB_TABLE_ANALYTICS=SocialFlow-Analytics-dev   ```
+
+
+
+# S3 Buckets- ✅ **Content Moderation** (Rekognition + Comprehend) - NSFW, toxicity, violence
+
+S3_BUCKET_UPLOADS=socialflow-uploads-dev
+
+S3_BUCKET_TRANSCODED=socialflow-transcoded-dev---- ✅ **Video Analysis** (Rekognition) - Labels, faces, objects
+
+S3_BUCKET_THUMBNAILS=socialflow-thumbnails-dev
+
+S3_BUCKET_LIVESTREAM=socialflow-livestream-dev- ✅ **Recommendations** (Personalize) - Personalized feeds, collaborative filtering
+
+
+
+# ElastiCache (Redis)## 🚀 Getting Started- ✅ **Sentiment Analysis** (Comprehend) - Comment sentiment, emotion detection
+
+REDIS_HOST=localhost
+
+REDIS_PORT=6379- ✅ **Transcription** (Transcribe) - Auto-captions, subtitles
+
+REDIS_PASSWORD=
+
+REDIS_TLS_ENABLED=false### 1. Clone the Repository
+
+
+
+# OpenSearch### Infrastructure
+
+OPENSEARCH_ENDPOINT=https://search-socialflow-dev-xxxxx.us-east-1.es.amazonaws.com
+
+OPENSEARCH_USERNAME=admin```powershell
+
+OPENSEARCH_PASSWORD=
+
+cd c:\Users\nirma\Downloads\- ✅ **Multi-Environment** - Dev, staging, production
+
+# MediaConvert
+
+MEDIACONVERT_ENDPOINT=https://xxxxx.mediaconvert.us-east-1.amazonaws.comcd social-flow-node-backend- ✅ **Auto-Scaling** - Lambda, DynamoDB, ElastiCache
+
+MEDIACONVERT_ROLE_ARN=arn:aws:iam::123456789012:role/MediaConvertRole
+
+```- ✅ **Caching** (Redis) - Timeline, recommendations, rate limiting
+
+# Amazon IVS
+
+IVS_CHANNEL_ARN=arn:aws:ivs:us-east-1:123456789012:channel/xxxxx- ✅ **CDN** (CloudFront) - Global content delivery
+
+
+
+# CloudFront### 2. Install Dependencies- ✅ **Queue Processing** (SQS) - Timeline fanout, media processing
+
+CLOUDFRONT_DISTRIBUTION_ID=EXXXXXXXXX
+
+CLOUDFRONT_DOMAIN=dxxxxx.cloudfront.net- ✅ **Pub/Sub** (SNS) - Event broadcasting, notifications
+
+
+
+# SQS Queues```powershell- ✅ **Monitoring** (CloudWatch + X-Ray) - Logs, metrics, traces
+
+SQS_TIMELINE_FANOUT_QUEUE=https://sqs.us-east-1.amazonaws.com/123456789012/timeline-fanout
+
+SQS_SEARCH_INDEX_QUEUE=https://sqs.us-east-1.amazonaws.com/123456789012/search-indexpnpm install- ✅ **Security** (WAF) - Rate limiting, bot protection
+
+SQS_NOTIFICATION_QUEUE=https://sqs.us-east-1.amazonaws.com/123456789012/notifications
+
+```
+
+# SNS Topics
+
+SNS_VIDEO_EVENTS_TOPIC=arn:aws:sns:us-east-1:123456789012:video-events---
+
+
+
+# ================================### 3. Configure Environment
+
+# SECURITY
+
+# ================================## 🛠️ Tech Stack
+
+JWT_SECRET=your-super-secret-jwt-key-change-this
+
+JWT_ACCESS_EXPIRY=15m```powershell
+
+JWT_REFRESH_EXPIRY=30d
+
+cp .env.example .env### Core Technologies
+
+# Encryption
+
+ENCRYPTION_KEY=your-encryption-key# Edit .env with your configuration
+
+
+
+# ================================```| Technology | Version | Purpose |
+
+# RATE LIMITING
+
+# ================================|------------|---------|---------|
+
+RATE_LIMIT_WINDOW=900
+
+RATE_LIMIT_MAX_REQUESTS=100### 4. Initialize Amplify| **Node.js** | 20+ | Runtime environment |
+
+
+
+# ================================| **TypeScript** | 5.3+ | Type-safe development |
+
+# MONITORING
+
+# ================================```powershell| **pnpm** | 8+ | Fast package manager |
+
+CLOUDWATCH_NAMESPACE=SocialFlow
+
+XRAY_TRACING_ENABLED=true# Initialize Amplify backend| **AWS Amplify CLI** | 12+ | Backend infrastructure |
+
+
+
+# ================================amplify init| **AWS CDK** | 2.120+ | Custom infrastructure |
+
+# THIRD-PARTY SERVICES
+
+# ================================
+
+# Stripe (Payments)
+
+STRIPE_SECRET_KEY=sk_test_xxxxx# Follow the prompts:### AWS Services
+
+STRIPE_WEBHOOK_SECRET=whsec_xxxxx
+
+# - Environment name: dev
+
+# SendGrid (Email)
+
+SENDGRID_API_KEY=SG.xxxxx# - Default editor: VS Code| Service | Purpose |
+
+SENDGRID_FROM_EMAIL=noreply@socialflow.com
+
+# - AWS Profile: default (or your profile name)|---------|---------|
+
+# Twilio (SMS)
+
+TWILIO_ACCOUNT_SID=ACxxxxx```| **Cognito** | Authentication & authorization |
+
+TWILIO_AUTH_TOKEN=xxxxx
+
+TWILIO_PHONE_NUMBER=+1234567890| **AppSync** | GraphQL API with real-time subscriptions |
+
+```
+
+### 5. Add Amplify Categories| **API Gateway** | REST API endpoints |
+
+### Multi-Environment Configuration
+
+| **Lambda** | Serverless compute |
+
+```powershell
+
+# Create staging environment```powershell| **DynamoDB** | NoSQL database (single-table design) |
+
+amplify env add staging
+
+# Provide staging-specific configuration# Add authentication (Cognito)| **S3** | Object storage for media |
+
+
+
+# Create production environmentamplify add auth| **MediaConvert** | Video transcoding |
+
+amplify env add production
+
+# Provide production-specific configuration| **Amazon IVS** | Live streaming |
+
+
+
+# Switch environments# Add GraphQL API (AppSync)| **OpenSearch** | Full-text search |
+
+amplify env checkout development
+
+amplify env checkout stagingamplify add api| **ElastiCache (Redis)** | High-performance caching |
+
+amplify env checkout production
+
+| **Amazon Personalize** | ML-powered recommendations |
+
+# View current environment
+
+amplify env list# Add storage (S3 buckets)| **Rekognition** | Image/video analysis |
+
+```
+
+amplify add storage| **Comprehend** | NLP & sentiment analysis |
+
+### Local Development Setup
+
+| **Transcribe** | Speech-to-text |
+
+```powershell
+
+# Start LocalStack (AWS emulation)# Push to create cloud resources| **SQS** | Message queues |
+
+docker-compose up -d
+
+amplify push| **SNS** | Pub/sub messaging |
+
+# Verify LocalStack is running
+
+docker ps```| **EventBridge** | Event bus |
+
+
+
+# Initialize local DynamoDB tables| **Kinesis** | Real-time data streaming |
+
+pnpm db:init:local
+
+### 6. Bootstrap CDK (First Time Only)| **CloudWatch** | Logging & metrics |
+
+# Seed local database
+
+pnpm db:seed:local| **X-Ray** | Distributed tracing |
+
+
+
+# Start Redis locally (if not using Docker)```powershell| **CloudFront** | CDN |
+
+# redis-server (on macOS/Linux)
+
+cdk bootstrap aws://ACCOUNT-ID/REGION| **WAF** | Web application firewall |
+
+# Start local API server
+
+pnpm dev```| **Secrets Manager** | Secrets management |
+
+```
+
+
+
+---
+
+### 7. Deploy CDK Stacks### Development Tools
+
+## 💻 Development Workflow
+
+
+
+### Daily Development
+
+```powershell- **ESLint + Prettier** - Code quality & formatting
+
+```powershell
+
+# Start development server with hot reload# Deploy all custom infrastructure- **Husky** - Git hooks
+
+pnpm dev
+
+pnpm cdk:deploy- **Jest** - Testing framework
+
+# In separate terminals:
+
+pnpm dev:watch    # TypeScript watch mode```- **LocalStack** - Local AWS emulation
+
+pnpm dev:lambda   # Test Lambda functions locally
+
+```- **Docker** - Containerization
+
+
+
+### Code Quality### 8. Generate GraphQL Types
+
+
+
+```powershell---
+
+# Lint code
+
+pnpm lint```powershell
+
+pnpm lint:fix     # Auto-fix issues
+
+pnpm generate:graphql## 📁 Project Structure
+
+# Format code
+
+pnpm format```
+
+pnpm format:check # Check without writing
+
+```
+
+# Type check
+
+pnpm type-check---social-flow-node-backend/
+
+
+
+# Run all checks├── amplify/                      # Amplify configuration
+
+pnpm validate     # lint + format + type-check
+
+```## ⚙️ Environment Setup│   ├── backend/
+
+
+
+### Building│   │   ├── api/                  # GraphQL API (AppSync)
+
+
+
+```powershell### Environment Variables│   │   │   └── socialflow/
+
+# Build TypeScript
+
+pnpm build│   │   │       ├── schema.graphql
+
+
+
+# Build for productionCopy `.env.example` to `.env` and configure:│   │   │       └── resolvers/    # Custom VTL/JS resolvers
+
+pnpm build:prod
+
+│   │   ├── auth/                 # Cognito configuration
+
+# Clean build artifacts
+
+pnpm clean```env│   │   ├── storage/              # S3 buckets
+
+```
+
+# Core│   │   └── function/             # Amplify Lambda functions
+
+### Database Operations
+
+NODE_ENV=development│   └── team-provider-info.json   # Environment config
+
+```powershell
+
+# Seed databaseREGION=us-east-1│
+
+pnpm db:seed
+
+LOG_LEVEL=info├── infrastructure/               # CDK infrastructure
+
+# Clear database
+
+pnpm db:clear│   ├── bin/
+
+
+
+# Run migrations# Cognito (from Amplify)│   │   └── app.ts                # CDK app entry
+
+pnpm db:migrate
+
+```COGNITO_USER_POOL_ID=│   ├── stacks/
+
+
+
+### Pre-commit HooksCOGNITO_CLIENT_ID=│   │   ├── media-stack.ts        # MediaConvert + video pipeline
+
+
+
+Husky automatically runs checks before commits:COGNITO_IDENTITY_POOL_ID=│   │   ├── search-stack.ts       # OpenSearch domain
+
+
+
+```powershell│   │   ├── personalization-stack.ts
+
+git add .
+
+git commit -m "feat: add new feature"# DynamoDB│   │   ├── monitoring-stack.ts   # Alarms & dashboards
+
+# Automatically runs:
+
+# - LintingDYNAMODB_TABLE_MAIN=SocialFlow-Main-dev│   │   └── networking-stack.ts   # VPC, subnets, security groups
+
+# - Formatting
+
+# - Type checking│   └── cdk.json
+
+# - Unit tests
+
+```# S3 Buckets│
+
+
+
+---S3_BUCKET_UPLOADS=socialflow-uploads-dev├── src/
+
+
+
+## 🧪 TestingS3_BUCKET_TRANSCODED=socialflow-transcoded-dev│   ├── config/                   # Configuration management
+
+
+
+### Test Statistics│   │   └── index.ts              # Environment config with Zod validation
+
+
+
+- **Total Tests**: 272# ... (see .env.example for full list)│   │
+
+- **Test Coverage**: 85%+
+
+- **Test Types**: Unit, Integration, E2E, Performance, Security```│   ├── domain/                   # Domain layer (business logic)
+
+- **Frameworks**: Jest, Playwright, k6
+
+│   │   ├── entities/             # Domain entities
+
+### Running Tests
+
+### Multi-Environment Setup│   │   │   └── index.ts          # User, Post, Comment, etc.
+
+```powershell
+
+# Run all tests│   │   ├── repositories/         # Repository interfaces (ports)
+
+pnpm test
+
+```powershell│   │   │   └── index.ts
+
+# Run specific test suites
+
+pnpm test:unit           # Unit tests# Create staging environment│   │   └── services/             # Domain services
+
+pnpm test:integration    # Integration tests
+
+pnpm test:e2e            # End-to-end testsamplify env add staging│   │       └── index.ts          # Timeline, validation, moderation
+
+pnpm test:performance    # Performance/load tests
+
+│   │
+
+# Watch mode
+
+pnpm test:watch# Create production environment│   ├── application/              # Application layer (use cases)
+
+
+
+# Coverage reportamplify env add prod│   │   ├── use-cases/
+
+pnpm test:coverage
+
+│   │   │   ├── create-post.ts
+
+# Update snapshots
+
+pnpm test:update# Switch between environments│   │   │   ├── follow-user.ts
+
+```
+
+amplify env checkout dev│   │   │   └── upload-video.ts
+
+### Test Organization
+
+amplify env checkout staging│   │   ├── services/             # Application services
+
+```powershell
+
+# Unit Tests (Domain & Application Logic)amplify env checkout prod│   │   │   ├── post-service.ts
+
+pnpm test:unit:domain       # Domain entities & services
+
+pnpm test:unit:application  # Use cases & app services```│   │   │   ├── user-service.ts
+
+pnpm test:unit:utils        # Utility functions
+
+│   │   │   └── video-service.ts
+
+# Integration Tests (Infrastructure & APIs)
+
+pnpm test:integration:api        # API endpoints---│   │   └── container.ts          # Dependency injection
+
+pnpm test:integration:database   # Database operations
+
+pnpm test:integration:events     # Event handlers│   │
+
+
+
+# E2E Tests (Full User Flows)## 💻 Development│   ├── infrastructure/           # Infrastructure layer (adapters)
+
+pnpm test:e2e:auth               # Authentication flows
+
+pnpm test:e2e:posts              # Post creation & interaction│   │   ├── persistence/
+
+pnpm test:e2e:videos             # Video upload & playback
+
+### Local Development│   │   │   └── dynamodb-repository.ts
+
+# Performance Tests
+
+pnpm test:perf:feed              # Feed generation performance│   │   ├── storage/
+
+pnpm test:perf:video             # Video pipeline performance
+
+pnpm test:perf:api               # API load testing```powershell│   │   │   └── s3-storage.ts
+
+```
+
+# Start API server in watch mode│   │   ├── cache/
+
+### Writing Tests
+
+pnpm dev│   │   │   └── redis-cache.ts
+
+**Example Unit Test:**
+
+│   │   ├── queues/
+
+```typescript
+
+import { CreatePostUseCase } from '@application/use-cases/posts/CreatePost';# Run TypeScript compiler in watch mode│   │   │   ├── sqs-queue.ts
+
+import { Post } from '@domain/entities/Post';
+
+pnpm dev:watch│   │   │   └── sns-pubsub.ts
+
+describe('CreatePostUseCase', () => {
+
+  it('should create a post successfully', async () => {│   │   ├── search/
+
+    const useCase = new CreatePostUseCase(mockPostRepository);
+
+    # Start LocalStack for AWS emulation│   │   │   └── opensearch-client.ts
+
+    const result = await useCase.execute({
+
+      authorId: 'user-123',docker-compose up -d│   │   ├── media/
+
+      content: 'Hello World',
+
+      hashtags: ['test'],```│   │   │   ├── mediaconvert-service.ts
+
+    });
+
+    │   │   │   └── ivs-service.ts
+
+    expect(result.isSuccess()).toBe(true);
+
+    expect(result.value).toBeInstanceOf(Post);### Code Quality│   │   ├── ml/
+
+  });
+
+});│   │   │   ├── personalize-service.ts
+
+```
+
+```powershell│   │   │   ├── rekognition-service.ts
+
+### Test Coverage
+
+# Run linter│   │   │   └── comprehend-service.ts
+
+```powershell
+
+# Generate coverage reportpnpm lint│   │   └── auth/
+
+pnpm test:coverage
+
+│   │       └── cognito-client.ts
+
+# View coverage in browser
+
+open coverage/lcov-report/index.html# Fix linting issues│   │
+
+```
+
+pnpm lint:fix│   ├── interfaces/               # Interface layer (API)
+
+---
+
+│   │   ├── graphql/              # GraphQL resolvers
+
+## 🚢 Deployment
+
+# Format code│   │   │   ├── resolvers/
+
+### Development Environment
+
+pnpm format│   │   │   └── custom-resolvers/
+
+```powershell
+
+# Ensure you're on dev environment│   │   ├── rest/                 # REST API handlers
+
+amplify env checkout dev
+
+# Type check│   │   │   ├── handlers/
+
+# Deploy Amplify resources
+
+amplify push --yespnpm type-check│   │   │   ├── middleware/
+
+
+
+# Deploy CDK stacks```│   │   │   └── server.ts
+
+pnpm cdk:deploy
+
+│   │   └── events/               # Event processors
+
+# Verify deployment
+
+amplify status### Pre-commit Hooks│   │       ├── video-ingest-handler.ts
+
+pnpm deploy:verify
+
+```│   │       ├── transcode-complete-handler.ts
+
+
+
+### Staging EnvironmentHusky is configured to run linting and formatting before commits:│   │       ├── timeline-fanout-handler.ts
+
+
+
+```powershell│   │       ├── search-indexer-handler.ts
+
+# Switch to staging
+
+amplify env checkout staging```powershell│   │       └── notification-dispatcher-handler.ts
+
+
+
+# Deploygit commit -m "feat: add new feature"│   │
+
+amplify push --yes
+
+pnpm cdk:deploy --all# Automatically runs: lint-staged│   ├── observability/            # Observability layer
+
+
+
+# Run smoke tests```│   │   ├── logger.ts             # Structured logging (pino)
+
+pnpm test:smoke:staging
+
+```│   │   ├── metrics.ts            # CloudWatch metrics (EMF)
+
+
+
+### Production Environment---│   │   └── tracing.ts            # X-Ray tracing
+
+
+
+```powershell│   │
+
+# Switch to production
+
+amplify env checkout production## 🧪 Testing│   └── utils/                    # Shared utilities
+
+
+
+# Deploy with extra caution│       ├── errors.ts
+
+amplify push --yes
+
+### Run Tests│       ├── validators.ts
+
+# Deploy CDK stacks one by one
+
+pnpm cdk:deploy MediaStack│       └── helpers.ts
+
+pnpm cdk:deploy SearchStack
+
+pnpm cdk:deploy MonitoringStack```powershell│
+
+
+
+# Run full smoke tests# Run all tests├── test/                         # Tests
+
+pnpm test:smoke:production
+
+pnpm test│   ├── unit/
+
+# Monitor deployment
+
+pnpm deploy:monitor│   ├── integration/
+
+```
+
+# Run tests in watch mode│   ├── fixtures/
+
+### CI/CD Pipeline
+
+pnpm test:watch│   └── setup.ts
+
+**Automated Deployment via GitHub Actions:**
+
+│
+
+1. **PR Opened**: Run tests, lint, type-check
+
+2. **PR Merged to `main`**: Deploy to staging# Run with coverage├── scripts/                      # Utility scripts
+
+3. **Tag Created** (`v1.2.3`): Deploy to production (with manual approval)
+
+pnpm test:coverage│   ├── seed-data.ts
+
+**Pipeline Configuration** (`.github/workflows/deploy.yml`):
+
+│   └── deploy.ts
+
+```yaml
+
+name: Deploy# Run unit tests only│
+
+
+
+on:pnpm test:unit├── layers/                       # Lambda layers
+
+  push:
+
+    branches: [main]│   └── shared-dependencies/
+
+  pull_request:
+
+    branches: [main]# Run integration tests│
+
+  release:
+
+    types: [created]pnpm test:integration├── .env.example                  # Environment variables template
+
+
+
+jobs:├── package.json
+
+  test:
+
+    runs-on: ubuntu-latest# Run E2E tests├── tsconfig.json
+
+    steps:
+
+      - uses: actions/checkout@v3pnpm test:e2e├── jest.config.ts
+
+      - uses: actions/setup-node@v3
+
+        with:├── .eslintrc.json
+
+          node-version: 20
+
+      - run: pnpm install# Run performance tests├── .prettierrc.json
+
+      - run: pnpm lint
+
+      - run: pnpm test:coveragepnpm test:performance├── docker-compose.yml            # LocalStack + DynamoDB local
+
+      
+
+  deploy-staging:```└── README.md
+
+    if: github.ref == 'refs/heads/main'
+
+    needs: test```
+
+    runs-on: ubuntu-latest
+
+    steps:### Test Statistics
+
+      - run: amplify env checkout staging
+
+      - run: amplify push --yes---
+
+      - run: pnpm cdk:deploy --all
+
+      - ✅ **272 Tests** - All passing
+
+  deploy-production:
+
+    if: github.event_name == 'release'- ✅ **85%+ Code Coverage**## 📋 Prerequisites
+
+    needs: test
+
+    runs-on: ubuntu-latest- ✅ **Unit Tests** - Domain entities, services, use cases
+
+    environment: production
+
+    steps:- ✅ **Integration Tests** - API endpoints, database operationsBefore you begin, ensure you have the following installed:
+
+      - run: amplify env checkout production
+
+      - run: amplify push --yes- ✅ **E2E Tests** - Complete user workflows
+
+      - run: pnpm cdk:deploy --all
+
+```- ✅ **Performance Tests** - Load testing, stress testing- **Node.js** >= 20.0.0 ([Download](https://nodejs.org/))
+
+
+
+### Rollback Procedures- **pnpm** >= 8.0.0 (`npm install -g pnpm`)
+
+
+
+```powershell---- **AWS CLI** >= 2.0 ([Install Guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html))
+
+# View deployment history
+
+amplify env list- **AWS Amplify CLI** >= 12.0 (`npm install -g @aws-amplify/cli`)
+
+
+
+# Rollback Amplify resources## 🚢 Deployment- **AWS CDK CLI** >= 2.120 (`npm install -g aws-cdk`)
+
+amplify env checkout production
+
+amplify push --restore- **Docker** (for LocalStack) ([Download](https://www.docker.com/))
+
+
+
+# Rollback CDK stacks### Deploy to Dev- **Git**
+
+cdk deploy --previous-version
+
+
+
+# Manual rollback (if needed)
+
+pnpm deploy:rollback --version=v1.2.2```powershell### AWS Account Setup
+
+```
+
+# Push Amplify changes
+
+### Post-Deployment
+
+amplify push1. Create an AWS account if you don't have one
+
+```powershell
+
+# Invalidate CloudFront cache2. Configure AWS CLI with credentials:
+
+aws cloudfront create-invalidation \
+
+  --distribution-id EXXXXXXXXX \# Deploy CDK stacks   ```bash
+
+  --paths "/*"
+
+pnpm cdk:deploy   aws configure
+
+# Verify deployment
+
+pnpm deploy:verify:production   ```
+
+
+
+# Monitor errors# Verify deployment3. Set up Amplify CLI:
+
+pnpm logs:tail:production
+
+```amplify status   ```bash
+
+
+
+---```   amplify configure
+
+
+
+## 📚 API Documentation   ```
+
+
+
+### GraphQL API### Deploy to Production
+
+
+
+**Endpoint:**---
+
+
+
+```text```powershell
+
+https://YOUR_APPSYNC_API_ID.appsync-api.us-east-1.amazonaws.com/graphql
+
+```# Switch to production environment## 🚀 Getting Started
+
+
+
+**Authentication:**amplify env checkout prod
+
+
+
+- **Cognito User Pools**: JWT token in `Authorization` header### 1. Clone the Repository
+
+- **API Key**: For public/unauthenticated queries
+
+- **IAM**: For server-to-server# Deploy with confirmation
+
+
+
+**Sample Queries:**amplify push --yes```bash
+
+
+
+```graphqlcd c:\Users\nirma\Downloads\
+
+# Get current user
+
+query GetMe {# Deploy CDK with all stacks# The backend is already created at: social-flow-node-backend
+
+  me {
+
+    idpnpm cdk:deploy --allcd social-flow-node-backend
+
+    username
+
+    email```
+
+    profile {
+
+      displayName# Invalidate CloudFront cache
+
+      avatarUrl
+
+      bioaws cloudfront create-invalidation --distribution-id YOUR_DIST_ID --paths "/*"### 2. Install Dependencies
+
+    }
+
+    stats {```
+
+      followersCount
+
+      followingCount```bash
+
+      postsCount
+
+    }### CI/CD Pipelinepnpm install
+
+  }
+
+}```
+
+
+
+# Get user timelineGitHub Actions workflow (`.github/workflows/deploy.yml`):
+
+query GetTimeline($cursor: String, $limit: Int = 20) {
+
+  timeline(cursor: $cursor, limit: $limit) {### 3. Configure Environment
+
+    items {
+
+      id- **Automated Testing** - Runs on every PR
+
+      content
+
+      author {- **Staging Deployment** - Auto-deploy on main branch```bash
+
+        username
+
+        profile {- **Production Deployment** - Manual approval requiredcp .env.example .env
+
+          displayName
+
+          avatarUrl- **Rollback Support** - Automated rollback on failure# Edit .env with your configuration
+
+        }
+
+      }```
+
+      media {
+
+        type---
+
+        url
+
+        thumbnailUrl### 4. Initialize Amplify
+
+      }
+
+      stats {## 📚 API Documentation
+
+        likesCount
+
+        commentsCount```bash
+
+        repostsCount
+
+      }### GraphQL API# Initialize Amplify backend
+
+      createdAt
+
+    }amplify init
+
+    nextCursor
+
+    hasMoreAccess GraphQL Playground:
+
+  }
+
+}# Follow the prompts:
+
+
+
+# Create post```text# - Environment name: dev
+
+mutation CreatePost($input: CreatePostInput!) {
+
+  createPost(input: $input) {https://YOUR_APPSYNC_API_ID.appsync-api.REGION.amazonaws.com/graphql# - Default editor: VS Code
+
+    id
+
+    content```# - AWS Profile: default (or your profile name)
+
+    createdAt
+
+  }```
+
+}
+
+### REST API Endpoints
+
+# Subscribe to notifications
+
+subscription OnNotification {### 5. Add Amplify Categories
+
+  onNotification {
+
+    idBase URL: `https://API_ID.execute-api.REGION.amazonaws.com/STAGE`
+
+    type
+
+    title```bash
+
+    message
+
+    data#### Media Endpoints# Add authentication (Cognito)
+
+    createdAt
+
+  }amplify add auth
+
+}
+
+``````text
+
+
+
+**For complete API reference, see:**POST   /media/upload-url        # Get presigned upload URL# Add GraphQL API (AppSync)
+
+
+
+- [API Endpoints Documentation](./docs/API_ENDPOINTS.md)POST   /media/transcode/callback # MediaConvert webhookamplify add api
+
+- [GraphQL Schema](./src/interfaces/graphql/schema.graphql)
+
+GET    /media/:id/status         # Get transcode status
+
+### REST API
+
+```# Add storage (S3 buckets)
+
+**Base URL:**
+
+amplify add storage
+
+```text
+
+https://API_ID.execute-api.us-east-1.amazonaws.com/prod#### Live Streaming
+
+```
+
+# Push to create cloud resources
+
+**Endpoints:**
+
+```textamplify push
+
+#### Media Management
+
+POST   /live/channels            # Create IVS channel```
+
+```http
+
+POST   /media/upload-urlGET    /live/channels/:id        # Get channel details
+
+GET    /media/:id/status
+
+DELETE /media/:idPOST   /live/channels/:id/start  # Start stream### 6. Bootstrap CDK (First Time Only)
+
+```
+
+POST   /live/channels/:id/end    # End stream
+
+#### Live Streaming
+
+``````bash
+
+```http
+
+POST   /live/channelscdk bootstrap aws://ACCOUNT-ID/REGION
+
+GET    /live/channels/:id
+
+POST   /live/channels/:id/start#### Admin```
+
+POST   /live/channels/:id/stop
+
+DELETE /live/channels/:id
+
+```
+
+```text### 7. Deploy CDK Stacks
+
+#### Admin
+
+GET    /admin/health             # Health check
+
+```http
+
+GET    /admin/healthGET    /admin/metrics            # Platform metrics```bash
+
+GET    /admin/metrics
+
+GET    /admin/users```# Deploy all custom infrastructure
+
+POST   /admin/moderate
+
+```pnpm cdk:deploy
+
+
+
+**Example Request:**For complete API documentation, see:```
+
+
+
+```powershell
+
+# Get presigned upload URL
+
+curl -X POST https://api.socialflow.com/media/upload-url \- [API Endpoints Reference](./docs/API_ENDPOINTS.md)### 8. Generate GraphQL Types
+
+  -H "Authorization: Bearer $TOKEN" \
+
+  -H "Content-Type: application/json" \- [GraphQL API Guide](./docs/GRAPHQL_API.md)
+
+  -d '{
+
+    "fileName": "video.mp4",```bash
+
+    "contentType": "video/mp4",
+
+    "fileSize": 52428800---pnpm generate:graphql
+
+  }'
+
+``````
+
+
+
+### WebSocket API## 📊 Observability
+
+
+
+**Real-time features via WebSocket:**---
+
+
+
+- Live chat### Logging
+
+- Notifications
+
+- Presence (online/offline)## ⚙️ Environment Setup
+
+- Typing indicators
+
+Structured JSON logs with pino:
+
+**Connection:**
+
+### Environment Variables
+
+```javascript
+
+const ws = new WebSocket('wss://ws.socialflow.com?token=JWT_TOKEN');```typescript
+
+
+
+ws.onmessage = (event) => {import { logger } from '@observability/logger.js';Copy `.env.example` to `.env` and configure:
+
+  const data = JSON.parse(event.data);
+
+  console.log('Received:', data);
+
+};
+
+```logger.info({ userId, action }, 'User performed action');```env
+
+
+
+---logger.error({ error, context }, 'Operation failed');# Core
+
+
+
+## 📊 Observability & Monitoring```NODE_ENV=development
+
+
+
+### LoggingREGION=us-east-1
+
+
+
+**Structured JSON logging with Pino:**### MetricsLOG_LEVEL=info
+
+
+
+```typescript
+
+import { logger } from '@observability/logger';
+
+CloudWatch metrics with EMF:# Cognito (from Amplify)
+
+logger.info({ userId, action }, 'User performed action');
+
+logger.error({ error, context }, 'Operation failed');COGNITO_USER_POOL_ID=
+
+logger.debug({ data }, 'Debug information');
+
+``````typescriptCOGNITO_CLIENT_ID=
+
+
+
+**Log Levels:** `trace`, `debug`, `info`, `warn`, `error`, `fatal`import { metricsService } from '@observability/metrics.js';COGNITO_IDENTITY_POOL_ID=
+
+
+
+### Metrics
+
+
+
+**CloudWatch Metrics with EMF:**await metricsService.recordLatency('API.CreatePost', 150);# DynamoDB
+
+
+
+```typescriptawait metricsService.recordError('Video.Transcode', 'TimeoutError');DYNAMODB_TABLE_MAIN=SocialFlow-Main-dev
+
+import { metrics } from '@observability/metrics';
+
+```
+
+// Record custom metrics
+
+await metrics.recordLatency('API.CreatePost', 150);# S3 Buckets
+
+await metrics.recordCount('Posts.Created', 1);
+
+await metrics.recordError('Video.Transcode', 'TimeoutError');### TracingS3_BUCKET_UPLOADS=socialflow-uploads-dev
+
+```
+
+S3_BUCKET_TRANSCODED=socialflow-transcoded-dev
+
+**Key Metrics:**
+
 X-Ray distributed tracing:
 
-# ... (see .env.example for full list)
+- API latency (P50, P95, P99)
 
-```typescript```
+- Error rates# ... (see .env.example for full list)
 
-import { trace } from '@observability/tracing.js';
+- Request counts
 
-### Multi-Environment Setup
+- DynamoDB capacity```typescript```
 
-@trace('ProcessVideo')
+- Lambda duration
 
-async processVideo(videoId: string) {```bash
+- MediaConvert job success rateimport { trace } from '@observability/tracing.js';
+
+
+
+### Tracing### Multi-Environment Setup
+
+
+
+**X-Ray distributed tracing:**@trace('ProcessVideo')
+
+
+
+```typescriptasync processVideo(videoId: string) {```bash
+
+import { trace } from '@observability/tracing';
 
   // Function automatically traced# Create staging environment
 
-}amplify env add staging
+@trace('ProcessVideo')
+
+async processVideo(videoId: string) {}amplify env add staging
+
+  // Function automatically traced with X-Ray
+
+}```
 
 ```
 
 # Create production environment
 
+### Dashboards
+
 ### Dashboardsamplify env add prod
 
+**CloudWatch Dashboards:**
 
 
-CloudWatch dashboards are automatically created for:# Switch between environments
 
-amplify env checkout dev
+- **API Performance**: Latency, errors, request rates
+
+- **Database**: DynamoDB read/write capacity, throttlesCloudWatch dashboards are automatically created for:# Switch between environments
+
+- **Media Pipeline**: Transcoding jobs, success rate, duration
+
+- **Search**: OpenSearch query performance, index healthamplify env checkout dev
+
+- **Infrastructure**: Lambda invocations, errors, throttles
 
 - API latency & error ratesamplify env checkout staging
 
+**Access Dashboards:**
+
 - DynamoDB throttles & capacityamplify env checkout prod
 
-- Lambda invocations & duration```
+```powershell
+
+# Open CloudWatch console- Lambda invocations & duration```
+
+aws cloudwatch list-dashboards
 
 - MediaConvert job success rate
 
-- OpenSearch query performance---
+# View metrics
+
+pnpm metrics:view- OpenSearch query performance---
+
+```
 
 
+
+### Alerts
 
 ---## 💻 Development
 
-
-
-## 📖 Documentation### Local Development
-
-
-
-Comprehensive documentation is available in the `docs/` directory:```bash
-
-# Start API server in watch mode
-
-### Core Documentationpnpm dev:api
+**CloudWatch Alarms:**
 
 
 
-- [**Architecture Diagrams**](./docs/ARCHITECTURE_DIAGRAMS.md) - Visual representations of system architecture# Run TypeScript compiler in watch mode
+- API error rate > 1%
 
-- [**Project Summary**](./docs/PROJECT_SUMMARY.md) - Quick reference and executive summarypnpm dev:watch
+- P95 latency > 500ms## 📖 Documentation### Local Development
 
-- [**API Endpoints**](./docs/API_ENDPOINTS.md) - Complete API reference (GraphQL, REST, WebSocket)
+- DynamoDB throttling
 
-- [**Testing Commands**](./docs/TESTING_COMMANDS.md) - Comprehensive testing guide# Start LocalStack for AWS emulation
+- Lambda errors
 
-- [**Deployment Commands**](./docs/DEPLOYMENT_COMMANDS.md) - Deployment procedures for all environmentspnpm localstack:start
+- MediaConvert job failures
 
-```
+- OpenSearch cluster red statusComprehensive documentation is available in the `docs/` directory:```bash
 
-### Additional Documentation
 
-### Code Quality
 
-- [GraphQL API Guide](./docs/GRAPHQL_API.md)
+**SNS Alert Topics:**# Start API server in watch mode
 
-- [Data Model](./docs/DATA_MODEL.md)```bash
 
-- [Security Architecture](./docs/SECURITY.md)# Run linter
 
-- [Feed Generation](./docs/FEED_GENERATION.md)pnpm lint
+- Critical: PagerDuty integration### Core Documentationpnpm dev:api
 
-- [Video Pipeline](./docs/VIDEO_PIPELINE.md)
+- Warning: Email notifications
+
+- Info: Slack notifications
+
+
+
+---- [**Architecture Diagrams**](./docs/ARCHITECTURE_DIAGRAMS.md) - Visual representations of system architecture# Run TypeScript compiler in watch mode
+
+
+
+## 📖 Documentation- [**Project Summary**](./docs/PROJECT_SUMMARY.md) - Quick reference and executive summarypnpm dev:watch
+
+
+
+Comprehensive documentation is available in the `docs/` directory:- [**API Endpoints**](./docs/API_ENDPOINTS.md) - Complete API reference (GraphQL, REST, WebSocket)
+
+
+
+### Core Documentation- [**Testing Commands**](./docs/TESTING_COMMANDS.md) - Comprehensive testing guide# Start LocalStack for AWS emulation
+
+
+
+- **[Architecture Diagrams](./docs/ARCHITECTURE_DIAGRAMS.md)** - Visual system architecture- [**Deployment Commands**](./docs/DEPLOYMENT_COMMANDS.md) - Deployment procedures for all environmentspnpm localstack:start
+
+- **[Project Summary](./docs/PROJECT_SUMMARY.md)** - Quick reference guide
+
+- **[API Endpoints](./docs/API_ENDPOINTS.md)** - Complete API reference```
+
+- **[Testing Guide](./docs/TESTING_COMMANDS.md)** - Testing strategies & commands
+
+- **[Deployment Guide](./docs/DEPLOYMENT_COMMANDS.md)** - Deployment procedures### Additional Documentation
+
+
+
+### Feature Documentation### Code Quality
+
+
+
+- **[GraphQL API](./docs/GRAPHQL_API.md)** - GraphQL schema & resolvers- [GraphQL API Guide](./docs/GRAPHQL_API.md)
+
+- **[Data Model](./docs/DATA_MODEL.md)** - DynamoDB schema & access patterns
+
+- **[Security](./docs/SECURITY.md)** - Security architecture & threat model- [Data Model](./docs/DATA_MODEL.md)```bash
+
+- **[Feed Generation](./docs/FEED_GENERATION.md)** - Feed algorithm details
+
+- **[Video Pipeline](./docs/VIDEO_PIPELINE.md)** - Video processing workflow- [Security Architecture](./docs/SECURITY.md)# Run linter
+
+- **[Live Streaming](./docs/LIVESTREAMING.md)** - Live streaming setup
+
+- **[Notifications](./docs/NOTIFICATIONS.md)** - Notification system- [Feed Generation](./docs/FEED_GENERATION.md)pnpm lint
+
+- **[Search & Discovery](./docs/SEARCH_DISCOVERY.md)** - Search implementation
+
+- **[Analytics](./docs/ANALYTICS_INSIGHTS.md)** - Analytics & metrics- [Video Pipeline](./docs/VIDEO_PIPELINE.md)
+
+- **[Billing](./docs/BILLING_SUBSCRIPTIONS.md)** - Subscription & billing
 
 - [Live Streaming](./docs/LIVESTREAMING.md)# Fix linting issues
 
+### Development Guides
+
 - [Notifications](./docs/NOTIFICATIONS.md)pnpm lint:fix
 
-- [Search & Discovery](./docs/SEARCH_DISCOVERY.md)
+- **[Contributing](./docs/CONTRIBUTING.md)** - Contribution guidelines
+
+- **[Code Style](./docs/CODE_STYLE.md)** - Coding standards- [Search & Discovery](./docs/SEARCH_DISCOVERY.md)
+
+- **[ADR (Architecture Decision Records)](./docs/adr/)** - Design decisions
 
 - [Analytics & Insights](./docs/ANALYTICS_INSIGHTS.md)# Format code
 
+---
+
 - [Billing & Subscriptions](./docs/BILLING_SUBSCRIPTIONS.md)pnpm format
 
+## 🤝 Contributing
 
+
+
+We welcome contributions! Please follow these guidelines:
 
 ---# Type check
 
-pnpm type-check
+1. **Fork the repository**
 
-## 🤝 Contributing```
+2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)pnpm type-check
+
+3. **Make your changes** following our code style
+
+4. **Write tests** for new functionality## 🤝 Contributing```
+
+5. **Run tests** (`pnpm test`)
+
+6. **Commit your changes** (`git commit -m 'feat: add amazing feature'`)
+
+7. **Push to branch** (`git push origin feature/amazing-feature`)
+
+8. **Open a Pull Request**Contributions are welcome! Please read our [Contributing Guide](./docs/CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.### Pre-commit Hooks
 
 
 
-Contributions are welcome! Please read our [Contributing Guide](./docs/CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.### Pre-commit Hooks
+**Before submitting:**
 
 
 
----Husky is configured to run linting and formatting before commits:
+- Ensure all tests pass---Husky is configured to run linting and formatting before commits:
 
+- Update documentation
 
+- Follow conventional commits
+
+- Add changeset if needed
 
 ## 📄 License```bash
 
+For detailed guidelines, see [CONTRIBUTING.md](./docs/CONTRIBUTING.md)
+
 git commit -m "feat: add new feature"
+
+---
 
 MIT License - see [LICENSE](./LICENSE) file for details# Automatically runs: lint-staged
 
+## 📄 License
+
 ```
+
+This project is licensed under the **MIT License** - see the [LICENSE](./LICENSE) file for details.
+
+---
 
 ---
 
@@ -1566,56 +2920,110 @@ MIT License - see [LICENSE](./LICENSE) file for details# Automatically runs: lin
 
 ## 👥 Contributors
 
+## 👥 Contributors
+
+### Core Team
+
 ## 🧪 Testing
 
-- **Lead Developer**: Nirmal Meena
+- **Nirmal Meena** - Lead Developer & Architect
+
+- **Architecture** - Clean Architecture + DDD patterns- **Lead Developer**: Nirmal Meena
+
+- **Infrastructure** - AWS Amplify + CDK
 
 - **Architecture**: Clean Architecture + DDD patterns### Run Tests
 
+### Special Thanks
+
 - **Infrastructure**: AWS Amplify + CDK
 
-```bash
+- AWS Solutions Architects
+
+- Open source community```bash
+
+- All contributors
 
 ---# Run all tests
+
+---
 
 pnpm test
 
 ## 🙏 Acknowledgments
 
+## 🙏 Acknowledgments
+
+Built with modern TypeScript patterns and AWS best practices to create a production-ready, enterprise-grade, scalable social media platform backend.
+
 # Run tests in watch mode
+
+**Technologies & Tools:**
 
 Built with modern TypeScript patterns and AWS best practices to create a production-ready, scalable social media platform backend.pnpm test:watch
 
+- TypeScript, Node.js, AWS Services
+
+- Clean Architecture, Domain-Driven Design
+
+- Event-Driven Architecture, Serverless
+
+- Comprehensive Testing & CI/CD---# Run with coverage
 
 
----# Run with coverage
 
-pnpm test:coverage
+---pnpm test:coverage
 
-## 📞 Support
 
-# Run integration tests
 
-- **Issues**: [GitHub Issues](https://github.com/nirmal-mina/social-flow-node/issues)pnpm test:integration
+## 📞 Support## 📞 Support
 
-- **Documentation**: [docs/](./docs/)```
+
+
+### Get Help# Run integration tests
+
+
+
+- **📖 Documentation**: [docs/](./docs/)- **Issues**: [GitHub Issues](https://github.com/nirmal-mina/social-flow-node/issues)pnpm test:integration
+
+- **🐛 Issues**: [GitHub Issues](https://github.com/nirmal-mina/social-flow-node/issues)
+
+- **💬 Discussions**: [GitHub Discussions](https://github.com/nirmal-mina/social-flow-node/discussions)- **Documentation**: [docs/](./docs/)```
+
+- **📧 Email**: support@socialflow.com
 
 - **Email**: support@socialflow.com
 
+### Community
+
 ### Test Structure
 
----
+- **Slack**: [Join our Slack](https://socialflow.slack.com)
+
+- **Twitter**: [@socialflow](https://twitter.com/socialflow)---
+
+- **Blog**: [blog.socialflow.com](https://blog.socialflow.com)
 
 ```typescript
 
+---
+
 **Made with ❤️ using TypeScript, Node.js, and AWS**// Example unit test
 
-describe('PostValidationService', () => {
-  it('should validate post content', () => {
+<p align="center">
+
+  <strong>Made with ❤️ using TypeScript, Node.js, and AWS</strong>describe('PostValidationService', () => {
+
+</p>  it('should validate post content', () => {
+
     const service = new PostValidationService();
-    const text = 'Hello world';
-    const media = [];
-    const hashtags = ['test'];
+
+<p align="center">    const text = 'Hello world';
+
+  <a href="#top">⬆️ Back to Top</a>    const media = [];
+
+</p>    const hashtags = ['test'];
+
     const mentions = [];
     
     expect(() => {
