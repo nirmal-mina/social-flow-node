@@ -1,116 +1,307 @@
-# 🚀 Social Flow Backend – Production-Grade Social Media Platform# 🚀 Social Flow Backend - TypeScript/Node.js + AWS# 🚀 Social Flow Backend - TypeScript/Node.js + AWS
+# Social Flow Backend
 
+Modern, production-grade social media backend (YouTube + Twitter hybrid) built with TypeScript, Node.js 20+, and AWS. It follows Clean Architecture and is wired for AppSync GraphQL, REST, event-driven workflows, and live streaming.
 
-
-[![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)
-
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-
-[![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/)[![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)<div align="center">
-
-[![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/cdk/)
-
-[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](https://github.com/features/actions)[![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-
-[![Coverage](https://img.shields.io/badge/Coverage-85%25+-success?style=for-the-badge)](https://jestjs.io/)
-
-[![Tests](https://img.shields.io/badge/Tests-272%20Passing-success?style=for-the-badge)](https://jestjs.io/)[![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/)![Node.js](https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js)
-
-
-
-> **A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.**[![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)](https://aws.amazon.com/cdk/)![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue?style=for-the-badge&logo=typescript)
-
-
-
-**Quick Links:** [Features](#features) • [Architecture](#architecture) • [Getting Started](#getting-started) • [Documentation](./docs/) • [API Reference](./docs/API_ENDPOINTS.md)[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](https://github.com/features/actions)![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws)
-
-
-
----[![Coverage](https://img.shields.io/badge/Coverage-85%25+-success?style=for-the-badge)](https://jestjs.io/)![CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws)
-
-
-
-## 📋 Table of Contents![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)
-
-
-
-- [Overview](#overview)## 🎉 Production-Ready Social Media Platform Backend![Coverage](https://img.shields.io/badge/Coverage-80%25+-success?style=for-the-badge)
-
-- [What Makes It Special](#what-makes-it-special)
-
-- [Architecture](#architecture)
-
-- [Features](#features)
-
-- [Technology Stack](#technology-stack)> A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.**🎉 Production-Ready Social Media Platform Backend - Complete & Fully Tested**
-
-- [Project Structure](#project-structure)
-
-- [Prerequisites](#prerequisites)
-
-- [Getting Started](#getting-started)
-
-- [Environment Setup](#environment-setup)**Quick Links:** [Features](#features) • [Quick Start](#getting-started) • [Documentation](./docs/) • [Architecture](#architecture) • [API Docs](#api-documentation)A hybrid YouTube + Twitter style social platform with real-time features, AI-powered recommendations, live streaming, comprehensive testing, and enterprise-grade CI/CD pipelines.
-
-- [Development Workflow](#development-workflow)
-
-- [Testing](#testing)
-
-- [Deployment](#deployment)
-
-- [API Documentation](#api-documentation)---[Features](#-features) • [Quick Start](#-getting-started) • [Documentation](#-documentation) • [Architecture](#-architecture) • [API Docs](#-api-documentation)
-
-- [Observability & Monitoring](#observability--monitoring)
-
-- [Documentation](#documentation)
-
-- [Contributing](#contributing)
-
-- [License](#license)## 📋 Table of Contents</div>
-
-- [Support](#support)
-
-
+[![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-43853d?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![TypeScript 5+](https://img.shields.io/badge/TypeScript-5%2B-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazon-aws&logoColor=white)](https://aws.amazon.com/)
+[![AWS CDK](https://img.shields.io/badge/AWS-CDK-yellow?style=for-the-badge&logo=amazon-aws&logoColor=black)](https://aws.amazon.com/cdk/)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](https://github.com/features/actions)
 
 ---
 
-- [Overview](#overview)---
+## Overview
 
-## 🎯 Overview
+Social Flow is a full-featured backend that blends video streaming (YouTube-style), social feeds and interactions (Twitter-style), and live broadcasting (Twitch-style). It emphasizes:
 
-- [Architecture](#architecture)
+- Clean Architecture (Domain → Application → Infrastructure → Interfaces)
+- Event-driven and serverless-first design
+- Strong typing and validation
+- Observability (structured logs, metrics, tracing)
+- Extensive automated testing (unit, integration, e2e, performance)
 
-**Social Flow** is a production-grade, enterprise-ready backend built with **TypeScript**, **Node.js 20+**, and **25+ AWS services**. It implements **Clean Architecture** principles with a hexagonal design pattern, ensuring maximum maintainability, testability, and scalability.
+Key capabilities at a glance:
 
-- [Features](#features)## 📋 Table of Contents
+- User auth with Cognito + JWT, sessions, MFA
+- Posts, comments, reactions, hashtags, mentions, follows
+- Video uploads, transcoding (MediaConvert), HLS/DASH playback via CloudFront
+- Live streaming (Amazon IVS) with chat and notifications
+- Search (OpenSearch), recommendations (Personalize) with fallbacks
+- Redis caching for feeds, profiles, rate-limits
+- SQS/SNS/EventBridge for pipelines and fanout
 
-This platform combines the best features of major social media platforms:
+---
 
-- [Tech Stack](#tech-stack)
+## Architecture
 
-- 🎥 **YouTube-style** video platform with multi-quality streaming
+Clean Architecture layering keeps business logic independent of AWS and frameworks.
 
-- 🐦 **Twitter-style** social feeds with real-time updates- [Project Structure](#project-structure)- [Overview](#-overview)
+```text
+┌─────────────────────────────────────┐
+│ INTERFACES (API/Events/WS)         │ GraphQL (AppSync), REST (API GW), WebSocket
+├─────────────────────────────────────┤
+│ APPLICATION (Use Cases/Services)   │ Orchestrates workflows, DTOs, validation
+├─────────────────────────────────────┤
+│ DOMAIN (Entities/Value Objects)    │ Pure business rules and invariants
+├─────────────────────────────────────┤
+│ INFRASTRUCTURE (Adapters)          │ DynamoDB, S3, Redis, SQS/SNS, IVS, etc.
+└─────────────────────────────────────┘
+```
 
-- 📡 **Twitch-style** live streaming with interactive features
+Single-table DynamoDB (excerpt):
 
-- 🤖 **AI-powered** content moderation and recommendations- [Prerequisites](#prerequisites)- [Architecture](#-architecture)
+```text
+PK                   SK                          EntityType   GSI1PK            GSI1SK
+────────────────────────────────────────────────────────────────────────────────────────
+USER#<userId>        PROFILE                     USER        -                 -
+POST#<postId>        METADATA                    POST        POST              <createdAt>
+POST#<postId>        COMMENT#<commentId>         COMMENT     -                 -
+POST#<postId>        REACTION#<userId>           REACTION    -                 -
+TIMELINE#<userId>    POSTREF#<postId>#<ts>       TIMELINE    -                 -
+HASHTAG#<tag>        POSTREF#<postId>#<ts>       HASHTAG     HASHTAG#<tag>     <createdAt>
+VIDEO#<videoId>      METADATA                    VIDEO       USER#<authorId>   <createdAt>
+```
 
-- 💰 **Complete monetization** with subscriptions and payments
+Event-driven video pipeline (simplified):
 
-- [Getting Started](#getting-started)- [Features](#-features)
+```text
+User Upload → S3 Event → EventBridge → Ingest λ → MediaConvert → Completion Event → Update DB/Cache → Notify
+```
 
-### What Makes It Special
+---
 
-- [Environment Setup](#environment-setup)- [Tech Stack](#-tech-stack)
+## Core Features
 
-- ✅ **Clean Architecture**: Domain-Driven Design (DDD) with CQRS patterns
+- Auth & Users: Cognito + JWT, OAuth providers, MFA, sessions, verification
+- Social Graph: follow/unfollow, blocks, bookmarks, mentions, hashtags, trending
+- Posts & Comments: rich posts, nested comments, reactions, repost/quote
+- Video Platform: chunked uploads, auto-transcoding (240p–4K), subtitles, chapters
+- Live Streaming: low-latency IVS, chat via WebSocket, recording/DVR
+- Recommendations: Personalize integration with heuristic fallback and diversity controls
+- Search & Discovery: OpenSearch indexing, hashtag feeds, autocomplete
+- Notifications: in-app, push/email/SMS via SNS; 20+ event types
+- Analytics: engagement signals (views, likes, watch time), Kinesis/CloudWatch metrics
+- Security & Abuse Controls: rate limiting, input sanitation, content moderation (Rekognition/Comprehend)
 
-- ✅ **Type Safety**: Strict TypeScript with comprehensive type coverage- [Development](#development)- [Project Structure](#-project-structure)
+---
 
-- ✅ **AWS Native**: Leverages 25+ AWS managed services for scalability
+## Tech Stack
 
-- ✅ **Event-Driven**: Async workflows with SQS, SNS, and EventBridge- [Testing](#testing)- [Prerequisites](#-prerequisites)
+- Core: Node.js 20+, TypeScript 5+, pnpm
+- AWS: AppSync, API Gateway, Lambda, DynamoDB, S3, CloudFront, Cognito, ElastiCache (Redis), OpenSearch, MediaConvert, IVS, SNS, SQS, EventBridge, Personalize, Rekognition, Comprehend, Transcribe, CloudWatch, X-Ray, Secrets Manager
+- Tooling: AWS CDK, Amplify CLI, Jest, Playwright, k6, ESLint, Prettier, Husky, LocalStack, Docker
+
+---
+
+## Project Structure (high level)
+
+```text
+src/
+  domain/           # Entities, value-objects, domain services
+  application/      # Use-cases and app services
+  infrastructure/   # AWS/DB/cache/search/media adapters
+  interfaces/       # GraphQL/REST/WebSocket + event handlers
+  ai/               # AI/ML integrations
+  observability/    # logger, metrics, tracing
+  security/         # auth helpers, guards, rate-limits
+  utils/            # errors, validators, helpers
+infrastructure/     # CDK stacks
+amplify/            # Amplify (AppSync, Auth, S3, etc.)
+docs/               # Detailed documentation
+test/               # unit, integration, e2e, performance
+scripts/            # seed/deploy utilities
+```
+
+See also: `docs/PROJECT_SUMMARY.md`, `docs/ARCHITECTURE_DIAGRAMS.md`.
+
+---
+
+## Prerequisites
+
+- Node.js >= 20
+- pnpm >= 8
+- AWS CLI v2 (configured credentials/profile)
+- Amplify CLI >= 12
+- AWS CDK >= 2.120
+- Docker (for LocalStack/OpenSearch/Redis during tests)
+
+Verify locally (PowerShell):
+
+```powershell
+node --version
+pnpm --version
+aws --version
+amplify --version
+cdk --version
+docker --version
+```
+
+---
+
+## Quick Start
+
+```powershell
+# 1) Install dependencies
+pnpm install
+
+# 2) Copy and edit environment variables
+cp .env.example .env
+
+# 3) Start local services (as needed: LocalStack/DynamoDB/Redis/OpenSearch)
+docker-compose up -d
+
+# 4) Run dev API (REST) and TypeScript watch (separate terminals)
+pnpm run dev:api
+pnpm run dev:watch
+
+# 5) Run tests
+pnpm test
+```
+
+For GraphQL/AppSync and Amplify resources, run `amplify init` then `amplify push` when ready to provision.
+
+---
+
+## Environment Variables
+
+Create `.env` from `.env.example` and set at minimum:
+
+```text
+NODE_ENV=development
+AWS_REGION=us-east-1
+DYNAMODB_TABLE_NAME=SocialFlow-Main-dev
+S3_BUCKET_UPLOADS=socialflow-uploads-dev
+S3_BUCKET_TRANSCODED=socialflow-transcoded-dev
+REDIS_HOST=localhost
+REDIS_PORT=6379
+OPENSEARCH_ENDPOINT=http://localhost:9200
+JWT_SECRET=change-me
+JWT_ACCESS_EXPIRY=15m
+JWT_REFRESH_EXPIRY=30d
+```
+
+More variables for MediaConvert, IVS, CloudFront, SQS/SNS, etc. are documented in `.env.example`.
+
+---
+
+## NPM Scripts
+
+- Development
+  - `pnpm run dev:api` — Start REST dev server (`src/interfaces/rest/server.ts`)
+  - `pnpm run dev:watch` — TypeScript watch mode
+  - `pnpm run build` — Compile TypeScript and rewrite paths with tsc-alias
+  - `pnpm start` — Run built server from `dist/`
+
+- Testing
+  - `pnpm test` — Run tests (Jest ESM config)
+  - `pnpm test:unit` / `pnpm test:integration` — Layered test projects
+  - `pnpm test:e2e` — Playwright tests
+  - `pnpm test:watch` — Watch mode
+  - `pnpm test:coverage` — Coverage report (HTML in `coverage/`)
+  - `pnpm docker:test:up` / `pnpm docker:test:down` — Bring up/down test infra
+
+- Linting & Formatting
+  - `pnpm lint` / `pnpm lint:fix`
+  - `pnpm format` / `pnpm format:check`
+  - `pnpm type-check`
+
+- Codegen & Infra
+  - `pnpm generate:graphql` — Amplify/AppSync codegen
+  - `pnpm cdk:synth` `pnpm cdk:diff` `pnpm cdk:deploy` — CDK workflows
+  - `pnpm amplify:init` `pnpm amplify:push` — Amplify provisioning
+
+- Utilities
+  - `pnpm seed` — Seed data via `scripts/seed-data.ts`
+  - `pnpm localstack:start` / `pnpm localstack:stop`
+
+---
+
+## Testing
+
+The repository includes unit, integration, e2e (Playwright), and performance (k6) tests.
+
+```powershell
+# Unit tests
+pnpm test:unit
+
+# Integration tests (ensure docker-compose.test.yml services are up)
+pnpm docker:test:up
+pnpm test:integration
+
+# E2E tests
+pnpm test:e2e
+
+# Coverage
+pnpm test:coverage
+```
+
+More details: `docs/TESTING_COMMANDS.md`.
+
+---
+
+## Deployment
+
+Two provisioning approaches are used:
+
+1. Amplify (AppSync, Auth, S3, etc.)
+
+  ```powershell
+  amplify init
+  amplify push
+  amplify status
+  ```
+
+1. AWS CDK (custom stacks e.g., MediaConvert, OpenSearch, monitoring)
+
+  ```powershell
+  pnpm cdk:bootstrap
+  pnpm cdk:deploy
+  ```
+
+See `docs/DEPLOYMENT.md` and `docs/DEPLOYMENT_COMMANDS.md` for environment-specific steps.
+
+---
+
+## API Documentation
+
+- GraphQL operations, REST endpoints, and WebSocket contracts:
+  - `docs/API_ENDPOINTS.md`
+  - `docs/GRAPHQL_API.md` (and `docs/graphql-api.md`)
+  - `docs/openapi.yaml` (if applicable)
+
+---
+
+## Observability & Security
+
+- Observability: `src/observability/*` (pino logger, EMF metrics, X-Ray tracing)
+- Security: JWT, rate limiting, input validation; content moderation via Rekognition/Comprehend
+- See `docs/SECURITY.md` for the threat model and hardening guidance
+
+---
+
+## Contributing
+
+Contributions are welcome. Please read `docs/CONTRIBUTING.md` for development workflow, code style, and testing guidance.
+
+---
+
+## License
+
+This repository does not include a license file. If you plan to use or distribute this project, add a suitable LICENSE and update this section.
+
+---
+
+## Support
+
+If you run into issues:
+
+- Check the docs in the `docs/` folder
+- Verify environment variables are set (`.env`)
+- Ensure local services are running (`docker-compose up -d`)
+- Run `pnpm type-check && pnpm lint` to catch issues early
+- Open an issue with logs, steps, and environment details
+
+
 
 - ✅ **Serverless-First**: Auto-scaling Lambda functions
 
